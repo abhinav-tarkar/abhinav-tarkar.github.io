@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenFlow</title>
+<meta name="description" content="OpenFlow: free, open-source voice typing for any app that I designed and built. Hold a key, speak, and clean text appears at your cursor. Self-hosted, with no paid APIs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light}
+/* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
+  --accent:#2747d0; --accent-soft:#e3e8fb; --signal:#c77700; --signal-soft:#fbefd9; --good:#13795b;
+  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
+  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
+  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1040px; margin:0 auto}
+h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700}
+h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem); font-weight:650}
+h3{font-size:1.25rem; font-weight:650}
+p{margin:0; max-width:65ch}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+section{padding-block:var(--s8) 0}
+.sec-head{display:grid; gap:var(--s3); margin-bottom:var(--s6)}
+.chip{display:inline-flex; align-items:center; gap:.35em; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em;
+  padding:.2rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface); white-space:nowrap}
+.chip.work{border-color:transparent; background:var(--accent-soft); color:var(--accent)}
+.chip.learn{border-color:transparent; background:var(--signal-soft); color:var(--signal)}
+.btn{display:inline-flex; align-items:center; gap:.4rem; font:600 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
+  border:1px solid var(--accent); background:var(--accent); color:var(--bg); text-decoration:none; cursor:pointer}
+.btn.ghost{background:transparent; color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.chart{width:100%; height:auto; display:block}
+.chart text{fill:var(--muted); font-family:var(--f-mono); font-size:11px}
+.chart .grid{stroke:var(--line); stroke-width:1}
+.src{font-size:.8rem; color:var(--muted)}
+footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
+@media (prefers-reduced-motion: no-preference){ .rise{animation:rise .6s ease-out both} @keyframes rise{from{transform:translateY(8px)}to{transform:none}} }
+
+:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
+.back:hover{color:var(--ink)}
+.phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6); border-bottom:1px solid var(--line)}
+.phead .lede{font-size:1.12rem; color:var(--muted)}
+.kpis{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:var(--s5); padding-block:var(--s6)}
+.kpi{display:grid; gap:var(--s1); align-content:start}
+.kpi b{font-family:var(--f-mono); font-size:1.7rem; font-weight:600; color:var(--accent); line-height:1.1; font-variant-numeric:tabular-nums}
+.kpi.warn b{color:var(--signal)}
+.kpi span{font-size:.86rem; color:var(--muted)}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:var(--s5); display:grid; gap:var(--s3); min-width:0}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:var(--s5)}
+.prose{display:grid; gap:var(--s4)}
+.prose h2{margin-top:var(--s7)}
+.prose ul, .prose ol{margin:0; padding-left:1.2rem; display:grid; gap:var(--s2); max-width:68ch}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:.92rem; min-width:520px}
+th, td{text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+.callout{border-left:3px solid var(--signal); background:var(--signal-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
+.story{font-family:var(--f-mono); font-size:.88rem; background:var(--accent-soft); padding:var(--s3) var(--s4); border-radius:8px}
+@media (max-width:760px){ .grid2{grid-template-columns:1fr} }
+
+.video{background:#0b1023; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); aspect-ratio:16/9}
+.video video{width:100%; height:100%; display:block}
+.links{display:flex; gap:var(--s3); flex-wrap:wrap}
+.feat{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:var(--s4)}
+.feat .panel p{font-size:.94rem; color:var(--muted)}
+.shots{display:grid; grid-template-columns:1fr 1fr; gap:var(--s4)}
+.shots figure{margin:0; display:grid; gap:var(--s2)}
+.shots img{width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+.shots figcaption{font-size:.85rem; color:var(--muted)}
+.decisions{display:grid; gap:var(--s4)}
+.decisions .panel h3{font-size:1.05rem}
+.decisions .panel p{font-size:.94rem}
+pre.code{margin:0; overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:var(--s4); font:.85rem/1.6 var(--f-mono)}
+@media (max-width:760px){ .shots{grid-template-columns:1fr} }
+</style>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← Back to portfolio</a>
+  <header class="phead">
+    <div class="eyebrow">Project 05 · Built and released · Free and open source</div>
+    <h1>OpenFlow: free voice typing that works in any app</h1>
+    <p class="lede">Voice typing tools save hours of typing, but the good ones are monthly subscriptions that process your voice on someone else's servers. I designed and built an open-source alternative: hold a key, speak, and clean, well-formatted text appears at your cursor in Slack, Gmail, a code editor or a terminal. It runs on your own hardware with free models, so it costs nothing per use.</p>
+    <div class="links"><a class="btn" href="demo.html">Try the interactive demo</a><a class="btn ghost" href="https://github.com/abhinavspambox/openflow">View the code on GitHub</a></div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><b>₹0</b><span>in API fees: every model is open source and runs on your own machine</span></div>
+    <div class="kpi"><b>200</b><span>people speaking at the same moment in the automated load test, with zero errors (stand-in models; real speed depends on your GPU)</span></div>
+    <div class="kpi"><b>39</b><span>automated tests, including a worker crashing mid-job</span></div>
+    <div class="kpi"><b>3 modes</b><span>dictation, editing selected text and voice commands, picked automatically</span></div>
+  </div>
+
+  <a href="demo.html"><img src="demo.jpg" alt="OpenFlow demo: a Gmail draft being rewritten professionally while the floating OpenFlow pill shows it is working" width="1440" height="630" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius)"></a>
+  <p class="src" style="margin-top:var(--s2)">The interactive demo runs in the browser with scripted speech: pick an app, hold the button and watch the text appear. The real app needs the backend running (see below).</p>
+
+  <div class="prose">
+    <h2>The problem</h2>
+    <ul>
+      <li><b>Typing is the bottleneck.</b> People speak roughly three times faster than they type, but raw speech-to-text is full of "um", false starts and run-on sentences, so it needs editing anyway.</li>
+      <li><b>Paid tools charge per person, every month,</b> and send audio to the cloud, which rules them out for many companies and for anything confidential.</li>
+      <li><b>Free tools stop at transcription.</b> They don't clean up speech, can't edit text you've selected, and don't adapt to whether you're writing an email or a terminal command.</li>
+    </ul>
+
+    <h2>What I built</h2>
+  </div>
+  <div class="feat" style="margin-top:var(--s5)">
+    <div class="panel"><h3>Smart dictation</h3><p>Removes filler words, resolves corrections ("3, actually 4 PM" becomes "4 PM") and turns spoken lists into bullet points.</p></div>
+    <div class="panel"><h3>Edit what's selected</h3><p>Highlight text and say "make this more professional" or "translate to Hindi". The selection is replaced with the result.</p></div>
+    <div class="panel"><h3>Voice commands</h3><p>"Draft an email to the team…" or "write a regex for an Indian mobile number" produces the finished result, not a transcript.</p></div>
+    <div class="panel"><h3>Fits the app you're in</h3><p>It reads which app is in front. Chat stays casual, email gets a greeting and sign-off, and a terminal gets a single command.</p></div>
+    <div class="panel"><h3>Private by design</h3><p>Silence is cut on your own computer before anything is sent, and the server is yours. No account, no telemetry, no third-party API.</p></div>
+    <div class="panel"><h3>Built for a whole team</h3><p>One GPU server batches everyone's audio and text generation together, so 200+ people can talk at the same time. Add servers to grow.</p></div>
+  </div>
+
+  <div class="prose">
+    <h2>Product decisions</h2>
+  </div>
+  <div class="decisions" style="margin-top:var(--s5)">
+    <div class="panel"><h3>Hold to talk, never always listening</h3><p>A microphone that's always on is a trust problem. Holding a key makes recording deliberate and visible. A double-tap switches to hands-free for long dictation, and a short accidental tap is ignored instead of sending anything.</p></div>
+    <div class="panel"><h3>No mode switching for the user</h3><p>People shouldn't have to tell the tool whether they're dictating, editing or giving a command. One instruction set decides from context: selected text means edit, an instruction means command, anything else is dictation.</p></div>
+    <div class="panel"><h3>Fail safe rather than fail loud</h3><p>Typing the wrong text into someone's email is worse than typing nothing. Results that arrive after a reconnect are discarded, the clipboard is restored after pasting, and when the server is overloaded it says "busy" instead of making everyone wait.</p></div>
+    <div class="panel"><h3>Free to run, honest about hardware</h3><p>No paid API anywhere, but serving a team needs one 24 GB graphics card. For a single person, a laptop setup with smaller models is included and costs nothing beyond the computer.</p></div>
+  </div>
+
+  <div class="prose">
+    <h2>How it's built</h2>
+    <ul>
+      <li>About 2,200 lines of Python: a desktop app (hotkeys, on-device voice detection, paste at the cursor, a floating status pill), a WebSocket server and inference workers.</li>
+      <li>Open-source models: Whisper large-v3-turbo for speech recognition, Qwen2.5-7B served by vLLM for clean-up and commands, with an Ollama fallback for laptops and optional Kokoro text-to-speech.</li>
+      <li>Throughput comes from batching: audio from many users is transcribed in one GPU pass, and vLLM generates text for hundreds of requests together.</li>
+      <li>Reliability: if a worker crashes, another takes over its unfinished jobs within seconds. The test suite proves it by killing a worker mid-job.</li>
+      <li>39 automated tests and continuous integration on every change: unit tests, end-to-end tests against real server processes, a 200-user load test and a Docker build.</li>
+    </ul>
+
+    <h2 id="run">Run it yourself</h2>
+    <p>Server: Docker and an NVIDIA GPU (or the CPU profile on any laptop). Desktop app: Python 3.10 or newer on Windows, macOS or Linux.</p>
+  </div>
+  <pre class="code" style="margin-top:var(--s4)">git clone https://github.com/abhinavspambox/openflow.git
+cd openflow
+docker compose --profile gpu up -d --build    # or: --profile cpu
+cd client && pip install -r requirements.txt
+python app.py                                 # hold Ctrl+Space and speak</pre>
+
+  <footer>OpenFlow is free and open source under the MIT licence. <a href="https://github.com/abhinavspambox/openflow">Source code on GitHub</a>.</footer>
+</div>
+</body>
+</html>

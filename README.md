@@ -22,8 +22,9 @@ Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, eve
 - [Discovery plans](projects/card-pulse/index.html#discovery): hypotheses, how each will be tested and what would change my mind, plus an interview guide.
 - [SQL workbench](sql/index.html): all datasets in SQLite with six queries (joins, CTEs, window functions). Run `python sql/run.py`.
 
-## Open-source product
+## Open-source products
 
+- [OpenFlow](projects/openflow/): free, open-source voice typing for any app. Hold a key, speak, and clean text appears at the cursor; select text to edit it by voice. Self-hosted open-source models (Whisper, Qwen2.5 on vLLM), no paid APIs, tested with 200 people speaking at once. [Interactive demo](projects/openflow/demo.html); code at [abhinavspambox/openflow](https://github.com/abhinavspambox/openflow).
 - [Munshi CRM](projects/munshi-crm/): a free, open-source sales CRM I designed and built. It captures every website signup as a lead, follows up automatically and tracks deals to the end. Demo video on the page; code at [abhinavspambox/munshi-crm](https://github.com/abhinavspambox/munshi-crm).
 
 ## Case studies

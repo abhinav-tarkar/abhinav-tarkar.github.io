@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenFlow live demo</title>
+<meta name="description" content="Interactive demo of OpenFlow, a free and open-source voice typing tool: hold a key, speak, and clean text appears at your cursor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident product demo, plain words, nothing decorative.
+   IDEA: a real desktop with the OpenFlow pill floating over it; you drive it.
+   PICTURE: the mock desktop window on a full-width signal-green band.
+   COLOUR and TYPE: white, ink, signal green band; Space Grotesk titles, Inter body, mono for protocol.
+   LAYOUT: headline across, demo band full bleed, ruled figure row, then protocol log + how to run. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mute:light-dark(#5b5f6a,#9fb3a7);
+--green:#00a862;--band:light-dark(#00a862,#0b5c38);--mist:light-dark(#eafaf2,#0d2419);--rule:light-dark(#dfe3e8,#1f3a2c);
+--win:light-dark(#ffffff,#121a16);--win2:light-dark(#f5f6f8,#18221d);--sel:light-dark(#cfe8ff,#22476b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+.lede{color:var(--mute);max-width:66ch;margin:14px 0 0}
+.note{font-size:13px;color:var(--mute)}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+/* demo band */
+.stage{background:var(--band);padding-block:clamp(24px,3.5vw,48px)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.win{background:var(--win);border-radius:14px;box-shadow:0 24px 60px -20px #0006,0 0 0 1px #0000001a;overflow:hidden;position:relative;min-height:470px;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--win2);border-bottom:1px solid var(--rule);overflow-x:auto}
+.dots{display:flex;gap:6px;margin-right:6px;flex:none}.dots i{width:11px;height:11px;border-radius:50%;background:#d0d4da}
+.tab{flex:none;border:0;background:none;color:var(--mute);font:500 14px Inter,sans-serif;padding:8px 12px;border-radius:8px;cursor:pointer;min-height:36px}
+.tab[aria-selected=true]{background:var(--win);color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.tab:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.app{flex:1;padding:18px 20px 96px;display:flex;flex-direction:column;gap:10px}
+.hist{display:flex;flex-direction:column;gap:8px}
+.msg{font-size:15px}.msg b{font-weight:600;margin-right:6px}
+.chan{font:600 13px Inter;color:var(--mute)}
+.compose{margin-top:auto;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-height:92px;white-space:pre-wrap;font-size:15px;background:var(--win)}
+.compose.code,.compose.term{font-family:"JetBrains Mono",monospace;font-size:13.5px}
+.compose.term{background:#0e1311;color:#d7f5e4;border-color:#0e1311}
+.app.term{background:#0e1311;color:#d7f5e4}.app.term .msg{font-family:"JetBrains Mono",monospace;font-size:13px}
+mark{background:var(--sel);color:inherit;border-radius:3px}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--green);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* pill */
+.pill{position:absolute;left:50%;bottom:22px;transform:translate(-50%,12px);opacity:0;transition:.18s;display:flex;align-items:center;gap:10px;
+background:#16181d;color:#e8e8e8;border-radius:999px;padding:0 16px;height:46px;min-width:210px;box-shadow:0 10px 30px -8px #000a;pointer-events:none}
+.pill.on{opacity:1;transform:translate(-50%,0)}
+.pill .dot{width:10px;height:10px;border-radius:50%;background:var(--c,#8a8f98);flex:none}
+.bars{display:flex;align-items:center;gap:2px;height:30px}.bars span{width:4px;height:30px;border-radius:2px;background:var(--c);transform:scaleY(.1)}
+.pill .lbl{font-size:14px;white-space:nowrap}
+/* side */
+.side{background:var(--win);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 0 1px #0000001a}
+.scen{display:flex;flex-direction:column;gap:8px}
+.sc{display:block;text-align:left;border:1px solid var(--rule);background:var(--win);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;font:15px/1.35 Inter,sans-serif;min-height:44px}
+.sc[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset}
+.tag{display:inline-block;font:600 12px Inter;padding:2px 8px;border-radius:99px;background:var(--mist);color:var(--ink);margin-bottom:4px}
+.said{background:var(--mist);border-radius:10px;padding:12px;font-size:15px;min-height:64px}
+.said .w{opacity:.35;transition:opacity .15s}.said .w.on{opacity:1}
+.talk{border:0;border-radius:14px;min-height:64px;background:#0b0b10;color:#fff;font:600 17px "Space Grotesk",sans-serif;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+:root[data-theme=dark] .talk{background:#e8f3ec;color:#0b0b10}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .talk{background:#e8f3ec;color:#0b0b10}}
+.talk.hot{background:#ff4d6d;color:#fff}
+.reset{border:1px solid var(--rule);background:none;color:var(--ink);border-radius:10px;min-height:44px;font:500 15px Inter;cursor:pointer}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.figs div{padding:14px 16px 16px 0}.figs div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.figs b{display:block;font:600 clamp(26px,3.2vw,40px)/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:clamp(28px,4vw,48px)}
+.log{background:#0e1311;color:#cfe9da;border-radius:12px;padding:14px;height:340px;overflow:auto;font:12.5px/1.6 "JetBrains Mono",monospace}
+.log .o{color:#7fd8a8}.log .i{color:#9cc3ff}.log .x{color:#8a9a91}
+ol{padding-left:1.2em;margin:0}ol li{margin-bottom:12px}
+pre{background:var(--mist);border-radius:8px;padding:10px 12px;margin:6px 0 0}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}
+.win{min-height:330px}.app{padding-bottom:84px}.side{padding:14px;gap:10px}
+.scen{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.sc{flex:none;width:min(78%,300px);scroll-snap-align:start}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){padding-left:0;border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--rule)}.win{min-height:420px}.app{padding:14px 14px 90px}}
+@media(prefers-reduced-motion:reduce){.caret{animation:none}.pill{transition:none}}
+</style>
+</head>
+<body>
+<header class="band wrap">
+  <p class="note" style="margin:0 0 18px"><a href="index.html" style="color:inherit">← OpenFlow project page</a> · <a href="https://github.com/abhinavspambox/openflow" style="color:inherit">Code on GitHub</a></p>
+  <h1>Hold to talk, let go, and clean text appears at the cursor</h1>
+  <p class="lede">Pick an app and a scenario, then hold the button (or <b>Ctrl+Space</b> on a keyboard) while the line is “spoken”. Double-tap for hands-free; a third press stops. The pill, the three modes and the WebSocket messages behave like the real client.</p>
+  <p class="note">This runs entirely in your browser: speech and model replies are scripted samples, timings are simulated. The real app needs the OpenFlow backend running.</p>
+</header>
+
+<section class="stage band">
+  <div class="wrap demo">
+    <div class="win" id="win">
+      <div class="bar" role="tablist" aria-label="Apps"><div class="dots"><i></i><i></i><i></i></div><span id="tabs" style="display:contents"></span></div>
+      <div class="app" id="app"></div>
+      <div class="pill" id="pill" aria-live="polite"><i class="dot"></i><div class="bars" id="bars"></div><span class="lbl" id="plbl"></span></div>
+    </div>
+    <aside class="side">
+      <div class="scen" id="scen"></div>
+      <div><div class="note" style="margin-bottom:6px">What you say</div><div class="said" id="said"></div></div>
+      <button class="talk" id="talk">Hold to talk</button>
+      <button class="reset" id="reset">Reset this app</button>
+    </aside>
+  </div>
+</section>
+
+<section class="band wrap">
+  <div class="figs" aria-label="Last run, simulated">
+    <div><b id="f1">–</b><span>speech sent after VAD</span></div>
+    <div><b id="f2">–</b><span>Whisper batch</span></div>
+    <div><b id="f3">–</b><span>first LLM token</span></div>
+    <div><b id="f4">–</b><span>release → text typed</span></div>
+  </div>
+  <p class="note">Figures for the last run, simulated within the ranges a 24 GB GPU gives at light load. Silence is cut on your machine before any audio is sent.</p>
+
+  <div class="two">
+    <div>
+      <h2>What goes over the wire</h2>
+      <div class="log" id="log" aria-live="off"><span class="x">Messages appear here when you talk.</span></div>
+    </div>
+    <div>
+      <h2>Run the real one</h2>
+      <ol>
+        <li>Get the code and start the backend on a GPU box (or <code>--profile cpu</code> on a laptop).<pre><code>git clone https://github.com/abhinavspambox/openflow.git
+cd openflow
+docker compose --profile gpu up -d --build</code></pre></li>
+        <li>Install and start the desktop client.<pre><code>cd client && pip install -r requirements.txt
+python app.py</code></pre></li>
+        <li>Hold <b>Ctrl+Space</b> in any app and speak. Select text first to edit it instead.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const APPS=[
+ {id:'slack',name:'Slack',ctx:'Slack | #launch',kind:'chat',head:'# launch',
+  hist:[['Meera','Is the build green yet?'],['Arjun','Last tests are running now']],
+  scen:[
+   {mode:'Dictation',said:'um so yeah the build is uh green let\'s ship at 3 actually no 4 pm today',pre:'',sel:'',out:'The build is green, let\'s ship at 4 PM today.'},
+   {mode:'Dictation',said:'things for tomorrow um update the changelog uh ping design and book the demo room',pre:'',sel:'',out:'Things for tomorrow:\n• Update the changelog\n• Ping design\n• Book the demo room'},
+   {mode:'Edit',said:'translate to Hindi',pre:'',sel:'Running 10 minutes late, start without me',out:'10 मिनट देर से पहुँच रहा हूँ, मेरे बिना शुरू कर दो।'}]},
+ {id:'mail',name:'Gmail',ctx:'Gmail | Compose',kind:'mail',head:'To: Priya Nair · Subject: Q3 numbers',
+  hist:[],
+  scen:[
+   {mode:'Edit',said:'make this more professional',pre:'',sel:'hey can u send the q3 numbers by fri thx',out:'Hi Priya,\n\nCould you please send the Q3 numbers by Friday?\n\nThank you,\nSam'},
+   {mode:'Command',said:'draft an email to the team saying the offsite moves to Thursday same time same place',pre:'',sel:'',out:'Hi team,\n\nQuick update: the offsite is moving to Thursday. Same time, same place.\n\nSee you there,\nSam'}]},
+ {id:'code',name:'VS Code',ctx:'Code | utils.py',kind:'code',head:'utils.py',
+  hist:[],
+  scen:[
+   {mode:'Command',said:'write a regex that matches an Indian mobile number',pre:'PHONE_RE = r"',sel:'',out:'^(?:\\+91[\\-\\s]?)?[6-9]\\d{9}$'},
+   {mode:'Edit',said:'handle the empty list case and add a docstring',pre:'',sel:'def avg(xs):\n    return sum(xs) / len(xs)',out:'def avg(xs):\n    """Return the mean of xs, or 0.0 for an empty list."""\n    if not xs:\n        return 0.0\n    return sum(xs) / len(xs)'}]},
+ {id:'term',name:'Terminal',ctx:'gnome-terminal | ~/openflow',kind:'term',head:'',
+  hist:[['$','git status --short'],['',' M backend/worker.py']],
+  scen:[
+   {mode:'Command',said:'find all python files changed in the last day',pre:'$ ',sel:'',out:'find . -name "*.py" -mtime -1'},
+   {mode:'Command',said:'show which process is using port 8000',pre:'$ ',sel:'',out:'lsof -i :8000'}]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ai=0,si=0,typed='',selGone=false,state='idle',said=0,timer=null,logLines=[];
+let downT=0,lastTap=0,handsFree=false,ignoreUp=false,uid='';
+const COL={listening:'#ff4d6d',handsfree:'#ff9f1c',thinking:'#4cc9f0',done:'#38d39f',idle:'#8a8f98'};
+
+$('bars').innerHTML=Array.from({length:24},()=>'<span></span>').join('');
+const bars=[...$('bars').children];
+
+function renderTabs(){
+  $('tabs').innerHTML=APPS.map((a,i)=>`<button class="tab" role="tab" aria-selected="${i===ai}" data-i="${i}">${a.name}</button>`).join('');
+}
+function renderScen(){
+  const a=APPS[ai];
+  $('scen').innerHTML=a.scen.map((s,i)=>`<button class="sc" aria-pressed="${i===si}" data-i="${i}"><span class="tag">${s.mode}</span><br>“${esc(s.said)}”</button>`).join('');
+  $('said').innerHTML=a.scen[si].said.split(' ').map((w,i)=>`<span class="w${i<said?' on':''}">${esc(w)}</span>`).join(' ');
+}
+function renderApp(){
+  const a=APPS[ai],s=a.scen[si],el=$('app');
+  el.className='app'+(a.kind==='term'?' term':'');
+  const hist=a.hist.map(([w,t])=>`<div class="msg">${w?`<b>${esc(w)}</b>`:''}${esc(t)}</div>`).join('');
+  const sel=s.sel&&!selGone?`<mark>${esc(s.sel)}</mark>`:'';
+  const caret=state==='streaming'||state==='idle'||state==='done'?'<span class="caret"></span>':'';
+  el.innerHTML=(a.head?`<div class="chan">${esc(a.head)}</div>`:'')+`<div class="hist">${hist}</div>`+
+    `<div class="compose ${a.kind}" aria-label="Text field in ${a.name}">${esc(s.pre)}${sel}${esc(typed)}${caret}</div>`;
+}
+function renderAll(){renderTabs();renderScen();renderApp()}
+
+function log(dir,txt){
+  logLines.push(`<span class="${dir==='→'?'o':dir==='←'?'i':'x'}">${dir} ${esc(txt)}</span>`);
+  if(logLines.length>60)logLines.shift();
+  $('log').innerHTML=logLines.join('\n');$('log').scrollTop=1e9;
+}
+function pill(st,label){
+  const p=$('pill');p.style.setProperty('--c',COL[st]||'#fff');
+  p.classList.toggle('on',st!=='idle');$('plbl').textContent=label||'';
+  $('bars').style.display=(st==='listening'||st==='handsfree'||st==='thinking')?'flex':'none';
+}
+function tick(){
+  const t=performance.now()/1000;
+  bars.forEach((b,i)=>{
+    let h=.1;
+    if(state==='listening'||state==='handsfree'){const speaking=said<APPS[ai].scen[si].said.split(' ').length;h=speaking&&!reduce?.2+.8*Math.abs(Math.sin(t*9+i*1.7)*Math.sin(t*3.1+i*.6)):.12}
+    else if(state==='thinking'||state==='streaming')h=reduce?.3:.25+.25*(Math.sin(t*6-i*.45)+1);
+    b.style.transform=`scaleY(${h.toFixed(3)})`;
+  });
+  requestAnimationFrame(tick);
+}
+
+function reset(){clearInterval(timer);state='idle';typed='';selGone=false;said=0;handsFree=false;pill('idle');setTalk();renderAll()}
+function setTalk(){const b=$('talk');b.classList.toggle('hot',state==='listening'||state==='handsfree');
+  b.textContent=state==='handsfree'?'Hands-free: press to stop':state==='listening'?'Listening… release to send':'Hold to talk'}
+
+function startRec(hf){
+  if(state==='thinking'||state==='streaming')return;
+  typed='';selGone=false;said=0;
+  state=hf?'handsfree':'listening';uid=Math.random().toString(16).slice(2,8);
+  pill(state,hf?'':'');setTalk();renderAll();
+  log('→',`{"type":"start","uid":"${uid}"}`);
+  const words=APPS[ai].scen[si].said.split(' ');
+  clearInterval(timer);
+  timer=setInterval(()=>{if(said<words.length){said++;renderScen();if(said%3===0)log('→','<binary PCM16 speech burst, 8192 bytes>')}},reduce?60:230);
+}
+function cancelRec(){clearInterval(timer);state='idle';said=0;log('→',`{"type":"cancel","uid":"${uid}"}`);log('·','short tap ignored (double-tap within 350 ms for hands-free)');pill('idle');setTalk();renderScen();renderApp()}
+function stopRec(){
+  clearInterval(timer);
+  const a=APPS[ai],s=a.scen[si],words=s.said.split(' ');said=words.length;renderScen();
+  const speech=(words.length*0.34+0.3);
+  log('→','<binary PCM16 speech burst, final flush>');
+  log('→',JSON.stringify({type:'stop',uid,mode:'dictate',active_app:a.ctx,selected_text:s.sel,language:null}));
+  state='thinking';pill('thinking','');setTalk();renderApp();
+  const stt=Math.round(110+Math.random()*90),ttft=Math.round(70+Math.random()*80);
+  const t0=performance.now();
+  setTimeout(()=>log('←',`{"type":"queued","uid":"${uid}","audio_s":${speech.toFixed(2)}}`),60);
+  setTimeout(()=>log('←',JSON.stringify({type:'transcript',uid,text:s.said})),60+stt);
+  setTimeout(()=>{
+    state='streaming';pill('thinking','');
+    if(s.sel)selGone=true;
+    const chunks=s.out.match(/[\s\S]{1,4}/g)||[];let k=0,n=0;
+    const iv=setInterval(()=>{
+      typed+=chunks[k++];renderApp();
+      if(n++<6)log('←',JSON.stringify({type:'token',uid,text:chunks[k-1]}));else if(n===7)log('·','… more tokens …');
+      if(k>=chunks.length){clearInterval(iv);const total=Math.round(performance.now()-t0);
+        state='done';pill('done','Typed');setTalk();renderApp();
+        log('←',JSON.stringify({type:'done',uid,text:s.out.slice(0,40)+(s.out.length>40?'…':''),timings:{stt_ms:stt,llm_ttft_ms:ttft}}));
+        $('f1').textContent=speech.toFixed(1)+' s';$('f2').textContent=stt+' ms';$('f3').textContent=ttft+' ms';$('f4').textContent=total+' ms';
+        setTimeout(()=>{if(state==='done'){state='idle';pill('idle')}},1200);}
+    },reduce?5:22);
+  },60+stt+ttft);
+}
+
+/* same state machine as client/hotkeys.py */
+function press(){
+  const now=performance.now();
+  if(state==='thinking'||state==='streaming')return;
+  if(handsFree){handsFree=false;ignoreUp=true;stopRec();return}
+  if(now-lastTap<350){handsFree=true;ignoreUp=true;lastTap=0;startRec(true);return}
+  downT=now;startRec(false);
+}
+function release(){
+  if(ignoreUp){ignoreUp=false;return}
+  if(handsFree||state!=='listening')return;
+  if(performance.now()-downT<220){lastTap=performance.now();cancelRec()}else stopRec();
+}
+
+const talk=$('talk');let ptr=false;
+talk.addEventListener('pointerdown',e=>{e.preventDefault();ptr=true;try{talk.setPointerCapture(e.pointerId)}catch(_){}press()});
+['pointerup','pointercancel'].forEach(ev=>talk.addEventListener(ev,()=>{if(ptr){ptr=false;release()}}));
+talk.addEventListener('contextmenu',e=>e.preventDefault());
+talk.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat&&!e.ctrlKey){e.preventDefault();press()}});
+talk.addEventListener('keyup',e=>{if((e.key===' '||e.key==='Enter')&&!e.ctrlKey){e.preventDefault();release()}});
+let combo=false;
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.ctrlKey){e.preventDefault();if(!combo&&!e.repeat){combo=true;press()}}});
+addEventListener('keyup',e=>{if(combo&&(e.code==='Space'||e.key==='Control')){e.preventDefault();combo=false;release()}});
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b||state==='thinking'||state==='streaming')return;ai=+b.dataset.i;si=0;reset()});
+$('scen').addEventListener('click',e=>{const b=e.target.closest('.sc');if(!b||state==='thinking'||state==='streaming')return;si=+b.dataset.i;reset()});
+$('reset').addEventListener('click',()=>{if(state!=='thinking'&&state!=='streaming')reset()});
+
+reset();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

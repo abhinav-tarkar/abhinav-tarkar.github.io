@@ -185,7 +185,7 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
         <div class="st-row"><span>Credit-card LOP cases</span><span>end-to-end</span></div>
         <div class="st-row"><span>Public-data product projects</span><span>3</span></div>
         <div class="st-row"><span>Clickable prototype</span><span>1</span></div>
-        <div class="st-row"><span>Open-source product shipped</span><span>1</span></div>
+        <div class="st-row"><span>Open-source products shipped</span><span>2</span></div>
         <div class="st-row"><span>SQL queries on the data</span><span>6</span></div>
         <div class="st-row"><span>Business case studies</span><span>2</span></div>
       </div>
@@ -276,8 +276,26 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
   </section>
 
   <section id="built">
-    <div class="sec-head"><div class="eyebrow">Built and released · free and open source</div><h2>A product I designed, built and shipped end to end</h2></div>
+    <div class="sec-head"><div class="eyebrow">Built and released · free and open source</div><h2>Products I designed, built and shipped end to end</h2></div>
     <div class="projects">
+      <article class="proj">
+        <div class="body">
+          <div class="meta"><span class="chip work">Voice AI</span><span class="chip">Open source, MIT</span><span class="chip">Python · Whisper · vLLM</span></div>
+          <h3>OpenFlow: free voice typing that works in any app</h3>
+          <dl class="kv">
+            <dt>Problem</dt><dd>Voice typing tools that clean up speech are monthly subscriptions that send your voice to the cloud; free ones only transcribe.</dd>
+            <dt>Product</dt><dd>Hold a key, speak, and clean text appears at your cursor. Select text and say "make this formal" to edit it, or ask for an email or a command.</dd>
+            <dt>Decision</dt><dd>No paid API anywhere: open-source models on your own hardware, with hold-to-talk instead of an always-on microphone.</dd>
+            <dt>Built</dt><dd>About 2,200 lines of Python and 39 automated tests, including 200 people speaking at once and a worker crashing mid-job.</dd>
+          </dl>
+          <div class="links"><a class="btn" href="projects/openflow/index.html">Try the demo</a><a class="btn ghost" href="https://github.com/abhinavspambox/openflow">Code</a></div>
+        </div>
+        <div class="figure">
+          <div class="statline"><div><span class="stat mono">200</span><small>people speaking at once in the load test</small></div><div><span class="stat mono" style="color:var(--signal)">₹0</span><small>in API fees</small></div></div>
+          <a href="projects/openflow/index.html"><img src="projects/openflow/demo.jpg" alt="OpenFlow rewriting a Gmail draft while its floating pill shows progress" width="1440" height="630" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px"></a>
+          <p class="src">The OpenFlow interactive demo, with scripted speech.</p>
+        </div>
+      </article>
       <article class="proj">
         <div class="body">
           <div class="meta"><span class="chip work">Sales CRM</span><span class="chip">Open source, MIT</span><span class="chip">Node.js · SQLite</span></div>
