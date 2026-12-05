@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenPage Studio</title>
+<meta name="description" content="OpenPage Studio: a free, open-source website builder I designed and built. Visual editing, free AI helpers and static export to free hosting, with no account, paywall or lock-in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light}
+/* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
+  --accent:#2747d0; --accent-soft:#e3e8fb; --signal:#c77700; --signal-soft:#fbefd9; --good:#13795b;
+  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
+  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
+  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1040px; margin:0 auto}
+h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700}
+h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem); font-weight:650}
+h3{font-size:1.25rem; font-weight:650}
+p{margin:0; max-width:65ch}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+section{padding-block:var(--s8) 0}
+.sec-head{display:grid; gap:var(--s3); margin-bottom:var(--s6)}
+.chip{display:inline-flex; align-items:center; gap:.35em; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em;
+  padding:.2rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface); white-space:nowrap}
+.chip.work{border-color:transparent; background:var(--accent-soft); color:var(--accent)}
+.chip.learn{border-color:transparent; background:var(--signal-soft); color:var(--signal)}
+.btn{display:inline-flex; align-items:center; gap:.4rem; font:600 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
+  border:1px solid var(--accent); background:var(--accent); color:var(--bg); text-decoration:none; cursor:pointer}
+.btn.ghost{background:transparent; color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.chart{width:100%; height:auto; display:block}
+.chart text{fill:var(--muted); font-family:var(--f-mono); font-size:11px}
+.chart .grid{stroke:var(--line); stroke-width:1}
+.src{font-size:.8rem; color:var(--muted)}
+footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
+@media (prefers-reduced-motion: no-preference){ .rise{animation:rise .6s ease-out both} @keyframes rise{from{transform:translateY(8px)}to{transform:none}} }
+
+:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
+.back:hover{color:var(--ink)}
+.phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6); border-bottom:1px solid var(--line)}
+.phead .lede{font-size:1.12rem; color:var(--muted)}
+.kpis{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:var(--s5); padding-block:var(--s6)}
+.kpi{display:grid; gap:var(--s1); align-content:start}
+.kpi b{font-family:var(--f-mono); font-size:1.7rem; font-weight:600; color:var(--accent); line-height:1.1; font-variant-numeric:tabular-nums}
+.kpi.warn b{color:var(--signal)}
+.kpi span{font-size:.86rem; color:var(--muted)}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:var(--s5); display:grid; gap:var(--s3); min-width:0}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:var(--s5)}
+.prose{display:grid; gap:var(--s4)}
+.prose h2{margin-top:var(--s7)}
+.prose ul, .prose ol{margin:0; padding-left:1.2rem; display:grid; gap:var(--s2); max-width:68ch}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:.92rem; min-width:520px}
+th, td{text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+.callout{border-left:3px solid var(--signal); background:var(--signal-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
+.story{font-family:var(--f-mono); font-size:.88rem; background:var(--accent-soft); padding:var(--s3) var(--s4); border-radius:8px}
+@media (max-width:760px){ .grid2{grid-template-columns:1fr} }
+
+.video{background:#0b1023; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); aspect-ratio:16/9}
+.video video{width:100%; height:100%; display:block}
+.links{display:flex; gap:var(--s3); flex-wrap:wrap}
+.feat{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:var(--s4)}
+.feat .panel p{font-size:.94rem; color:var(--muted)}
+.shots{display:grid; grid-template-columns:1fr 1fr; gap:var(--s4)}
+.shots figure{margin:0; display:grid; gap:var(--s2)}
+.shots img{width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+.shots figcaption{font-size:.85rem; color:var(--muted)}
+.decisions{display:grid; gap:var(--s4)}
+.decisions .panel h3{font-size:1.05rem}
+.decisions .panel p{font-size:.94rem}
+pre.code{margin:0; overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:var(--s4); font:.85rem/1.6 var(--f-mono)}
+@media (max-width:760px){ .shots{grid-template-columns:1fr} }
+</style>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← Back to portfolio</a>
+  <header class="phead">
+    <div class="eyebrow">Project 06 · Built and released · Free and open source</div>
+    <h1>OpenPage Studio: a free website builder with no paywall</h1>
+    <p class="lede">Small businesses and first-time founders need a simple website, but most builders lock the useful parts (custom domains, removing branding, exporting your own files, AI help) behind a monthly plan. I designed and built an open-source alternative. You design a site visually, get writing help from free AI models, and export clean files you can host for free on GitHub Pages, Cloudflare Pages or Netlify.</p>
+    <div class="links"><a class="btn" href="app/">Open the builder</a><a class="btn ghost" href="https://github.com/abhinavspambox/abhinavspambox.github.io/tree/main/projects/openpage-studio/app">View the code on GitHub</a></div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><b>₹0</b><span>to build, use and host: free tools, free AI options and free static hosting</span></div>
+    <div class="kpi"><b>0</b><span>runtime dependencies and no build step; plain JavaScript that runs as soon as it's served</span></div>
+    <div class="kpi"><b>10</b><span>responsive sections, 4 starter templates and 7 colour themes</span></div>
+    <div class="kpi"><b>16</b><span>automated tests, plus browser tests at desktop and phone sizes</span></div>
+  </div>
+
+  <a href="app/"><img src="demo.jpg" alt="OpenPage Studio: the section library on the left, a live preview of a landing page in the middle and the hero section's editing panel on the right" width="1440" height="900" style="width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius)"></a>
+  <p class="src" style="margin-top:var(--s2)">The builder with a section selected. It runs fully in your browser: open it, click any part of the preview and start editing. Your work is saved on your own device.</p>
+
+  <div class="prose">
+    <h2>The problem</h2>
+    <ul>
+      <li><b>"Free" plans hold back the essentials.</b> A custom domain, removing the builder's branding and exporting your own files usually need a paid plan, so the monthly cost starts on day one.</li>
+      <li><b>Lock-in.</b> Many hosted builders can't export a site you can host elsewhere, so leaving means starting again.</li>
+      <li><b>Blank-page anxiety.</b> Beginners struggle most with what to write and whether the page is any good, and AI writing help is typically a paid add-on.</li>
+    </ul>
+
+    <h2>What I built</h2>
+  </div>
+  <div class="feat" style="margin-top:var(--s5)">
+    <div class="panel"><h3>Click to edit</h3><p>Ten ready-made sections: navbar, hero, features, gallery, pricing, testimonials, FAQ, call to action, contact form and footer. Click any of them in the live preview to change text, links, icons and images, and check how it looks on desktop, tablet and mobile.</p></div>
+    <div class="panel"><h3>One theme for the whole site</h3><p>Colours, Google Fonts, corner radius and spacing update every section at once, and a live contrast check warns before text becomes hard to read.</p></div>
+    <div class="panel"><h3>Free AI, your choice</h3><p>Generate a whole page from a description, rewrite a section or get a review. Choose a model on your own computer (Ollama), one that runs inside the browser, or the free tiers of Gemini and OpenRouter. A basic offline mode needs no AI at all.</p></div>
+    <div class="panel"><h3>Site check</h3><p>Instant checks for colour contrast, SEO (title, description, headings, image alt text), layout and broken links, many with a one-click fix.</p></div>
+    <div class="panel"><h3>Full control when you want it</h3><p>Edit any section's HTML, add your own CSS or switch on Tailwind. Beginners never have to see code, and developers are never stuck.</p></div>
+    <div class="panel"><h3>Export and host free</h3><p>Download clean HTML, CSS and a few lines of JavaScript, with step-by-step guides for Netlify, GitHub Pages and Cloudflare Pages. The contact form works on free hosting too.</p></div>
+  </div>
+
+  <div class="prose">
+    <h2>Product decisions</h2>
+  </div>
+  <div class="decisions" style="margin-top:var(--s5)">
+    <div class="panel"><h3>Local-first: no account, no server</h3><p>Projects save automatically in the browser, with undo and backup files. There's no sign-up step to drop off at and no server cost that would later need a paid plan.</p></div>
+    <div class="panel"><h3>AI changes words, never code</h3><p>Model replies are treated as text that must fit each section's fields. The AI can't add scripts, raw HTML or image links, so a bad or malicious reply can't break the site or put anything harmful on it. A test feeds in exactly that kind of reply to prove it.</p></div>
+    <div class="panel"><h3>Bring your own free model</h3><p>Free AI tiers change often and have rate limits, so no single provider is required. Each option has a "List models" button, and the offline helper means the product still works when every free tier is busy.</p></div>
+    <div class="panel"><h3>Exports a beginner can read</h3><p>Exported sites use plain CSS with named colour variables instead of a framework. Icons are built into the page, so the site needs no extra scripts and is easy to edit later in any text editor.</p></div>
+  </div>
+
+  <div class="prose">
+    <h2>How it's built</h2>
+    <ul>
+      <li>About 3,800 lines of plain JavaScript and CSS, split into small modules. Each section is one file of about 50 lines, so contributors can add a new one easily.</li>
+      <li>Projects are stored in the browser's database (IndexedDB). The preview runs in a sandboxed frame that updates in place as you type.</li>
+      <li>Free resources: Lucide icons (bundled, so they work offline), Google Fonts, and Openverse photo search, which needs no key and saves image credits automatically.</li>
+      <li>Export is a zip file created in the browser by a small built-in zip writer, with uploaded images saved as separate files.</li>
+      <li>16 automated tests, including safe handling of user and AI text, contrast fixes and zip validity. Browser tests cover editing, undo, themes, export and the phone layout.</li>
+    </ul>
+
+    <h2 id="run">Run it yourself</h2>
+    <p>Any computer with Python or Node.js. No install and no build step.</p>
+  </div>
+  <pre class="code" style="margin-top:var(--s4)">git clone https://github.com/abhinavspambox/abhinavspambox.github.io.git
+cd abhinavspambox.github.io/projects/openpage-studio/app
+python3 -m http.server 8080      # then open http://localhost:8080
+node tests/run.mjs               # run the tests</pre>
+
+  <footer>OpenPage Studio is free and open source under the MIT licence. <a href="https://github.com/abhinavspambox/abhinavspambox.github.io/tree/main/projects/openpage-studio/app">Source code on GitHub</a>.</footer>
+</div>
+</body>
+</html>
