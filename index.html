@@ -149,7 +149,7 @@ section{padding-block:clamp(64px,9vw,120px) 0}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Abhinav Tarkar, back to top"><b>A</b>Abhinav Tarkar</a>
     <nav class="links" aria-label="Sections">
-      <a href="#work">Work</a><a href="#why">Why product</a><a href="#cases">Case studies</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      <a href="#work">Work</a><a href="#why">Why product</a><a href="#cases">Case studies</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="cv/Abhinav-Tarkar-CV.pdf" download>CV ↓</a>
     </nav>
     <button class="theme" id="themeBtn" type="button" aria-label="Switch light or dark theme">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -167,8 +167,9 @@ section{padding-block:clamp(64px,9vw,120px) 0}
 .typed b{color:var(--ink); font-weight:600}
 .caret{display:inline-block; width:2px; height:1.15em; background:var(--accent); vertical-align:-.2em; margin-left:2px; animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-.lede{font-size:1.12rem; color:var(--muted); margin-top:20px}
-.cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:30px}
+.lede{font-size:1.1rem; color:var(--muted); margin-top:26px}
+.lede b{color:var(--ink); font-weight:600}
+.cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
 .role{display:flex; gap:8px; flex-wrap:wrap; margin-top:26px}
 .statement{padding:24px; transform-style:preserve-3d; overflow:hidden}
 .statement::after{content:""; position:absolute; left:0; right:0; top:0; height:4px; background:linear-gradient(90deg,var(--accent),var(--accent-2) 62%,var(--signal))}
@@ -181,6 +182,7 @@ section{padding-block:clamp(64px,9vw,120px) 0}
 .st-total .mono{font-size:.75rem; color:var(--muted); letter-spacing:.08em; text-transform:uppercase}
 .st-total b{font:700 1.12rem var(--f-display)}
 @media (max-width:900px){.hero{grid-template-columns:1fr}}
+@media (max-width:520px){.hero h1{font-size:2.05rem} .typed{font-size:.95rem; margin-top:14px} .cta{margin-top:20px} .cta .btn{flex:1 1 auto; justify-content:center}}
 </style>
 <div class="wrap">
   <div class="hero">
@@ -188,11 +190,11 @@ section{padding-block:clamp(64px,9vw,120px) 0}
       <span class="chip dot reveal">Open to Product Analyst · APM · Product Ops roles</span>
       <h1 class="reveal" style="--d:.08s; margin-top:22px">I've worked the <span class="grad">back office</span> of a credit card. Now I want to design the <span class="grad">front</span>.</h1>
       <div class="typed reveal" style="--d:.16s" aria-live="polite"><span>I build</span><b id="typed">payments products</b><span class="caret" aria-hidden="true"></span></div>
-      <p class="lede reveal" style="--d:.22s">I'm Abhinav Kumar Tarkar, a mechanical engineer turned banking operations professional. At Axis Bank I processed credit-card loan products against SLAs; before that I handled 500+ customer conversations a month. I turn what breaks in operations into product decisions, back them with public data, and ship the tools myself.</p>
-      <div class="cta reveal" style="--d:.3s">
+      <div class="cta reveal" style="--d:.22s">
         <a class="btn magnetic" href="#work">See my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost magnetic" href="#contact">Get in touch</a>
+        <a class="btn ghost magnetic" href="cv/Abhinav-Tarkar-CV.pdf" download>Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
       </div>
+      <p class="lede reveal" style="--d:.3s">I'm Abhinav Kumar Tarkar. I processed credit-card loan products at <b>Axis Bank</b> and handled <b>500+ customer conversations a month</b> before that. Now I turn what breaks in operations into products, back them with public data, and ship them myself.</p>
       <div class="role reveal" style="--d:.36s"><span class="chip">📍 Noida, India</span><span class="chip">Open to Mumbai · Bengaluru · Gurugram</span><span class="chip">English · Hindi</span></div>
     </div>
 
@@ -260,6 +262,13 @@ section{padding-block:clamp(64px,9vw,120px) 0}
 .stat.amber{color:var(--signal)}
 .statline small{color:var(--muted); font-size:.8rem; max-width:24ch}
 .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:6px}
+.more{border-top:1px dashed var(--line); padding-top:10px}
+.more summary{cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:6px; min-height:32px; font:600 .82rem var(--f-mono); color:var(--accent)}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+"; display:grid; place-items:center; width:18px; height:18px; border-radius:6px; background:var(--accent-soft)}
+.more[open] summary::before{content:"−"}
+.more .kv{margin-top:10px}
+.seeall{display:flex; justify-content:center; margin-top:26px}
 .actions .btn{min-height:40px; padding:.5rem .95rem; font-size:.88rem}
 .src{font-size:.78rem; color:var(--muted)}
 .chart{width:100%; height:auto; display:block}
@@ -283,7 +292,8 @@ section{padding-block:clamp(64px,9vw,120px) 0}
       <p>Free tools people can use today, product proposals built on public RBI and NPCI data, the datasets behind them, and how I break down a business.</p>
     </div>
     <div class="filters reveal" role="group" aria-label="Filter projects">
-      <button type="button" data-filter="all" aria-pressed="true">All<span id="n-all"></span></button>
+      <button type="button" data-filter="pin" aria-pressed="true">Top picks<span id="n-pin"></span></button>
+      <button type="button" data-filter="all" aria-pressed="false">All<span id="n-all"></span></button>
       <button type="button" data-filter="product" aria-pressed="false">Shipped products<span id="n-product"></span></button>
       <button type="button" data-filter="payments" aria-pressed="false">Payments product<span id="n-payments"></span></button>
       <button type="button" data-filter="data" aria-pressed="false">Data &amp; SQL<span id="n-data"></span></button>
@@ -293,7 +303,7 @@ section{padding-block:clamp(64px,9vw,120px) 0}
     <div class="grid" id="projects">
 
       <!-- Expert Copilot (featured) -->
-      <article class="card proj feature reveal" data-cat="product" data-tilt>
+      <article class="card proj feature reveal" data-cat="product" data-pin data-tilt>
         <a class="media" href="https://abhinavspambox.github.io/expert-copilot-app/" aria-label="Open Expert Copilot">
           <span class="chip work badge">New · live app</span>
           <img src="projects/expert-copilot/demo.jpg" alt="Expert Copilot workspace auditing a GST invoice: intake, PASS/WARNING/FAIL checklist and sign-off panels" width="1440" height="900" loading="lazy">
@@ -304,9 +314,11 @@ section{padding-block:clamp(64px,9vw,120px) 0}
           <dl class="kv">
             <dt>Problem</dt><dd>GST invoices, rental agreements and insurance claims need an expert's checklist. Junior staff miss rules, and one wrong GSTIN costs the buyer input tax credit.</dd>
             <dt>Product</dt><dd>Pick a playbook, paste or upload a document, and every rule comes back PASS, WARNING or FAIL with the exact line it relies on. The operator signs off and prints a client report.</dd>
+          </dl>
+          <details class="more"><summary>More detail</summary><dl class="kv">
             <dt>Decision</dt><dd>Code checks what code can (GSTIN checksum, invoice number, IGST vs CGST+SGST); AI only makes judgement calls, and any quote it cites that isn't in the document is flagged.</dd>
             <dt>Built</dt><dd>Free AI tiers with automatic fallback, 3 ready playbooks, a no-code playbook builder and 17 automated tests.</dd>
-          </dl>
+          </dl></details>
           <div class="statline"><div><span class="stat mono" data-count="16">16</span><small>GST &amp; MSME rules checked per invoice</small></div><div><span class="stat amber mono">₹0</span><small>to run, on free AI tiers</small></div></div>
           <div class="actions"><a class="btn" href="https://abhinavspambox.github.io/expert-copilot-app/">Open the app</a></div>
         </div>
@@ -321,8 +333,10 @@ section{padding-block:clamp(64px,9vw,120px) 0}
           <dl class="kv">
             <dt>Problem</dt><dd>Voice typing tools that clean up speech are monthly subscriptions that send your voice to the cloud; free ones only transcribe.</dd>
             <dt>Product</dt><dd>Hold a key, speak, and clean text appears at your cursor. Select text and say "make this formal" to edit it.</dd>
-            <dt>Built</dt><dd>About 2,200 lines of Python and 39 automated tests, including 200 people speaking at once.</dd>
           </dl>
+          <details class="more"><summary>More detail</summary><dl class="kv">
+            <dt>Built</dt><dd>About 2,200 lines of Python and 39 automated tests, including 200 people speaking at once.</dd>
+          </dl></details>
           <div class="statline"><div><span class="stat mono" data-count="200">200</span><small>people speaking at once in the load test</small></div><div><span class="stat amber mono">₹0</span><small>in API fees</small></div></div>
           <div class="actions"><a class="btn" href="projects/openflow/index.html">Try the demo</a><a class="btn ghost" href="https://github.com/abhinavspambox/openflow">Code</a></div>
         </div>
@@ -337,8 +351,10 @@ section{padding-block:clamp(64px,9vw,120px) 0}
           <dl class="kv">
             <dt>Problem</dt><dd>Small businesses lose website signups in inboxes and spreadsheets, and the follow-up depends on someone remembering.</dd>
             <dt>Product</dt><dd>One script tag captures every website form as a lead, then automatic follow-ups, a pipeline, online quotes and booking pages carry it to a won deal.</dd>
-            <dt>Decision</dt><dd>Free for any number of users. I designed licence keys and paid plans, then removed them: the smallest teams need it most.</dd>
           </dl>
+          <details class="more"><summary>More detail</summary><dl class="kv">
+            <dt>Decision</dt><dd>Free for any number of users. I designed licence keys and paid plans, then removed them: the smallest teams need it most.</dd>
+          </dl></details>
           <div class="statline"><div><span class="stat mono">0</span><small>runtime dependencies</small></div><div><span class="stat amber mono" data-count="26">26</span><small>automated tests</small></div></div>
           <div class="actions"><a class="btn" href="projects/munshi-crm/index.html">Watch the demo</a><a class="btn ghost" href="https://github.com/abhinavspambox/munshi-crm">Code</a></div>
         </div>
@@ -353,8 +369,10 @@ section{padding-block:clamp(64px,9vw,120px) 0}
           <dl class="kv">
             <dt>Problem</dt><dd>Website builders keep custom domains, file export and AI help behind monthly plans, and many sites can't be moved elsewhere.</dd>
             <dt>Product</dt><dd>Click-to-edit sections, one theme for the whole site, free AI writing help and a site check, then export clean files to host for free.</dd>
-            <dt>Decision</dt><dd>No account and no server. AI can only change words, never code, so a bad reply can't break a site.</dd>
           </dl>
+          <details class="more"><summary>More detail</summary><dl class="kv">
+            <dt>Decision</dt><dd>No account and no server. AI can only change words, never code, so a bad reply can't break a site.</dd>
+          </dl></details>
           <div class="statline"><div><span class="stat mono" data-count="10">10</span><small>ready-made responsive sections</small></div><div><span class="stat amber mono">₹0</span><small>to build, use and host</small></div></div>
           <div class="actions"><a class="btn" href="projects/openpage-studio/app/">Open the builder</a><a class="btn ghost" href="projects/openpage-studio/index.html">Project page</a><a class="btn ghost" href="https://github.com/abhinavspambox/openpage-studio">Code</a></div>
         </div>
@@ -369,15 +387,17 @@ section{padding-block:clamp(64px,9vw,120px) 0}
           <dl class="kv">
             <dt>Problem</dt><dd>Saving a video from an X post as a GIF takes several apps, and keyboard GIF tabs only search their own libraries.</dd>
             <dt>Product</dt><dd>Paste a post link, then trim, crop and caption it into a GIF on your own device. Keep a searchable library and send GIFs from the share sheet or a keyboard picker.</dd>
-            <dt>Decision</dt><dd>No backend at all: conversion runs in the browser and the library lives on the device, so it costs the same for 1 user or 100,000.</dd>
           </dl>
+          <details class="more"><summary>More detail</summary><dl class="kv">
+            <dt>Decision</dt><dd>No backend at all: conversion runs in the browser and the library lives on the device, so it costs the same for 1 user or 100,000.</dd>
+          </dl></details>
           <div class="statline"><div><span class="stat mono">0</span><small>servers or accounts</small></div><div><span class="stat amber mono">₹0</span><small>for 100,000 users</small></div></div>
           <div class="actions"><a class="btn" href="https://abhinavspambox.github.io/gifkeep/">Open the app</a><a class="btn ghost" href="https://github.com/abhinavspambox/gifkeep">Code</a></div>
         </div>
       </article>
 
       <!-- Card Pulse -->
-      <article class="card proj reveal" data-cat="payments">
+      <article class="card proj reveal" data-cat="payments" data-pin>
         <div class="media chartbox">
           <div class="statline"><div><span class="stat mono">+7.4%</span><small>cards outstanding, Jan → Sep 2026</small></div><div><span class="stat amber mono">−5.0%</span><small>monthly spend per card</small></div></div>
           <div id="c1"></div>
@@ -387,11 +407,13 @@ section{padding-block:clamp(64px,9vw,120px) 0}
           <div class="meta"><span class="chip work">Activation</span><span class="chip">RBI card statistics</span><span class="chip">Jan–Sep 2026</span></div>
           <h3>Card Pulse: banks are issuing cards faster than people use them</h3>
           <dl class="kv">
-            <dt>Signal</dt><dd>India added 8.65 million credit cards between January and September 2026, but monthly spend per card slipped from ₹17,145 to ₹16,281.</dd>
             <dt>Problem</dt><dd>New cardholders aren't building a habit. Each dormant card costs the bank acquisition spend and earns nothing.</dd>
             <dt>Product</dt><dd>A 90-day activation journey: a first-spend nudge, a category-based welcome offer and a UPI-linked option for small daily payments.</dd>
-            <dt>Next</dt><dd>10 interviews with new cardholders who rarely use their card. Guide and hypotheses ready.</dd>
           </dl>
+          <details class="more"><summary>More detail</summary><dl class="kv">
+            <dt>Signal</dt><dd>India added 8.65 million credit cards between January and September 2026, but monthly spend per card slipped from ₹17,145 to ₹16,281.</dd>
+            <dt>Next</dt><dd>10 interviews with new cardholders who rarely use their card. Guide and hypotheses ready.</dd>
+          </dl></details>
           <div class="actions"><a class="btn" href="projects/card-pulse/index.html">Open dashboard</a><a class="btn ghost" href="projects/card-pulse/index.html#discovery">Discovery plan</a><a class="btn ghost" href="https://github.com/abhinavspambox/card-pulse">Code</a></div>
         </div>
       </article>
@@ -407,17 +429,19 @@ section{padding-block:clamp(64px,9vw,120px) 0}
           <div class="meta"><span class="chip work">Payments strategy</span><span class="chip">NPCI UPI statistics</span><span class="chip">Jan–Oct 2026</span></div>
           <h3>UPI × Credit: where card issuers should meet small-ticket spending</h3>
           <dl class="kv">
-            <dt>Signal</dt><dd>UPI hit a record 25.47 billion transactions in October 2026 while its average ticket fell to about ₹1,238. Every month it moves roughly 14× the value of all credit-card spending.</dd>
             <dt>Problem</dt><dd>Everyday spending happens at the QR code, but only RuPay credit cards can run on UPI. Issuers on other networks miss that frequency.</dd>
             <dt>Product</dt><dd>A "credit on QR" proposition for a premium issuer: a RuPay companion card, rewards tuned for sub-₹2,000 spends and one shared credit limit.</dd>
-            <dt>Next</dt><dd>A fake-door test of the riskiest belief: do premium cardholders want rewards on small QR payments?</dd>
           </dl>
+          <details class="more"><summary>More detail</summary><dl class="kv">
+            <dt>Signal</dt><dd>UPI hit a record 25.47 billion transactions in October 2026 while its average ticket fell to about ₹1,238. Every month it moves roughly 14× the value of all credit-card spending.</dd>
+            <dt>Next</dt><dd>A fake-door test of the riskiest belief: do premium cardholders want rewards on small QR payments?</dd>
+          </dl></details>
           <div class="actions"><a class="btn" href="projects/upi-credit/index.html">Open dashboard</a><a class="btn ghost" href="projects/upi-credit/index.html#discovery">Discovery plan</a><a class="btn ghost" href="https://github.com/abhinavspambox/upi-credit">Code</a></div>
         </div>
       </article>
 
       <!-- Complaint Radar -->
-      <article class="card proj reveal" data-cat="payments">
+      <article class="card proj reveal" data-cat="payments" data-pin>
         <div class="media chartbox">
           <div class="statline"><div><span class="stat amber mono">17.15%</span><small>share of ombudsman complaints, credit cards</small></div><div><span class="stat mono">+20.0%</span><small>credit-card complaints, year on year</small></div></div>
           <div id="c3"></div>
@@ -427,11 +451,13 @@ section{padding-block:clamp(64px,9vw,120px) 0}
           <div class="meta"><span class="chip work">Customer experience</span><span class="chip">RBI Ombudsman report</span><span class="chip">FY 2024-25</span></div>
           <h3>Complaint Radar: designing credit-card disputes out of the ombudsman queue</h3>
           <dl class="kv">
-            <dt>Signal</dt><dd>Credit cards became the second-largest complaint category at the RBI Ombudsman in FY25, with 50,811 complaints, up 20% in a year.</dd>
             <dt>Problem</dt><dd>Customers escalate when they can't see what is happening to a dispute, refund or charge. I answered these questions every day in customer care.</dd>
             <dt>Product</dt><dd>An in-app dispute tracker with stage-by-stage status, SLA countdowns and automatic refund of credit balances.</dd>
-            <dt>Built</dt><dd>A clickable prototype of the tracker, with a 5-task usability test plan.</dd>
           </dl>
+          <details class="more"><summary>More detail</summary><dl class="kv">
+            <dt>Signal</dt><dd>Credit cards became the second-largest complaint category at the RBI Ombudsman in FY25, with 50,811 complaints, up 20% in a year.</dd>
+            <dt>Built</dt><dd>A clickable prototype of the tracker, with a 5-task usability test plan.</dd>
+          </dl></details>
           <div class="actions"><a class="btn" href="projects/complaint-radar/prototype.html">Try the prototype</a><a class="btn ghost" href="projects/complaint-radar/index.html">Open dashboard</a><a class="btn ghost" href="https://github.com/abhinavspambox/complaint-radar">Code</a></div>
         </div>
       </article>
@@ -499,6 +525,7 @@ section{padding-block:clamp(64px,9vw,120px) 0}
         </div>
       </article>
     </div>
+    <div class="seeall"><button type="button" class="btn ghost" id="seeAll">See all 12 projects</button></div>
   </div>
 </section>
 
@@ -682,6 +709,7 @@ footer .row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wra
       <div>
         <div class="cline"><span class="mono" id="em">abhinavspambox@gmail.com</span><button class="copy" type="button" data-copy="em">Copy</button></div>
         <div class="socials">
+          <a href="cv/Abhinav-Tarkar-CV.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a>
           <a href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11.2 22 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21h-4z"/></svg>LinkedIn</a>
           <a href="https://github.com/abhinavspambox" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
           <a href="https://x.com/tarkar_abhinavv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.9-6.4L6.3 22H3.2l7.3-8.4L1 2h6.3l4.4 5.9zm-1.1 18h1.7L6.3 3.9H4.5z"/></svg>X</a>
@@ -841,7 +869,7 @@ footer .row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wra
   // Sticky nav state, scroll progress and active section link
   const nav=document.getElementById("nav"), bar=document.getElementById("progress");
   const links=[...document.querySelectorAll(".links a")];
-  const sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const sections=links.filter(a=>a.getAttribute("href").startsWith("#")).map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
   let ticking=false;
   const onScroll=()=>{
     const y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
@@ -860,14 +888,19 @@ footer .row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wra
   const setFilter=f=>{
     btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===f)));
     grid.forEach(p=>{
-      const show=f==="all"||p.dataset.cat===f;
+      const show=f==="all"||(f==="pin"?p.hasAttribute("data-pin"):p.dataset.cat===f);
       p.classList.toggle("hide",!show);
       if(show){p.classList.add("in"); p.querySelectorAll(".chart").forEach(c=>c.classList.add("drawn"));}
     });
     if(f!=="all") drawCharts();
   };
+  const seeAll=document.getElementById("seeAll");
   btns.forEach(b=>b.addEventListener("click",()=>setFilter(b.dataset.filter)));
-  const counts={all:grid.length}; grid.forEach(p=>counts[p.dataset.cat]=(counts[p.dataset.cat]||0)+1);
+  seeAll.addEventListener("click",()=>{ setFilter("all"); });
+  const syncSeeAll=()=>{ seeAll.parentElement.hidden = !btns[0] || btns[0].getAttribute("aria-pressed")!=="true"; };
+  btns.forEach(b=>b.addEventListener("click",syncSeeAll)); seeAll.addEventListener("click",syncSeeAll);
+  const counts={all:grid.length, pin:grid.filter(p=>p.hasAttribute("data-pin")).length}; grid.forEach(p=>counts[p.dataset.cat]=(counts[p.dataset.cat]||0)+1);
+  setFilter("pin"); syncSeeAll();
   Object.keys(counts).forEach(k=>{const s=document.getElementById("n-"+k); if(s) s.textContent=counts[k];});
   document.querySelectorAll('a[href="#cases"]').forEach(a=>a.addEventListener("click",e=>{
     e.preventDefault(); setFilter("case"); document.getElementById("work").scrollIntoView({behavior:reduce?"auto":"smooth"});
@@ -886,6 +919,18 @@ footer .row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wra
   // Duplicate marquee content for a seamless loop
   const track=document.getElementById("track"); track.innerHTML+=track.innerHTML;
   track.querySelectorAll("span").forEach((s,i)=>{ if(i>=track.children.length/2) s.setAttribute("aria-hidden","true"); });
+
+  // Free visitor analytics (optional). Sign up at https://www.goatcounter.com (free, no card),
+  // then put your site code here, e.g. "abhinav". Leave empty to turn analytics off.
+  const GOATCOUNTER_CODE = "";
+  if (GOATCOUNTER_CODE) {
+    const g=document.createElement("script"); g.async=true; g.src="https://gc.zgo.at/count.js";
+    g.dataset.goatcounter=`https://${GOATCOUNTER_CODE}.goatcounter.com/count`; document.head.appendChild(g);
+    // Also count CV downloads as their own event.
+    document.querySelectorAll('a[href$=".pdf"]').forEach(a=>a.addEventListener("click",()=>{
+      try{ window.goatcounter && window.goatcounter.count({path:"cv-download", title:"CV download", event:true}); }catch(e){}
+    }));
+  }
 
   // Copy email
   document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{

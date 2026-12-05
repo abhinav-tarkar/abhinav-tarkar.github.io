@@ -51,7 +51,15 @@ Each project also lives in its own repository: [card-pulse](https://github.com/a
 
 ## Website features
 
-The home page is one dependency-free HTML file: aurora background, glass cards with a cursor spotlight and gentle 3D tilt, scroll-reveal animations, count-up stats, self-drawing charts, a project filter, and a light/dark theme switch that remembers the choice. All motion turns off for visitors who prefer reduced motion. Hosted free on GitHub Pages.
+The home page is one dependency-free HTML file: aurora background, glass cards with a cursor spotlight and gentle 3D tilt, scroll-reveal animations, count-up stats, self-drawing charts, a project filter that opens on three pinned "Top picks", collapsible project details, and a light/dark theme switch that remembers the choice. All motion turns off for visitors who prefer reduced motion. Hosted free on GitHub Pages.
+
+## CV
+
+[Download the one-page CV (PDF)](cv/Abhinav-Tarkar-CV.pdf). Its source is `cv/cv.html`: edit it, open it in Chrome and use Print → Save as PDF (A4) to regenerate.
+
+## Visitor analytics (free, optional)
+
+The home page has a ready slot for [GoatCounter](https://www.goatcounter.com) (free, no card, privacy-friendly). Sign up, then set `GOATCOUNTER_CODE` near the end of `index.html` to your site code. CV downloads are counted as their own event.
 
 ## Run locally
 
