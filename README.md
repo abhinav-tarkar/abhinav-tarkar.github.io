@@ -24,6 +24,7 @@ Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, eve
 
 ## Open-source products
 
+- [GIF Keep](https://abhinavspambox.github.io/gifkeep/): free, open-source tool that turns videos from public X (Twitter) posts into GIFs right in the browser (FFmpeg.wasm), keeps a personal GIF library and sends GIFs to any chat through the phone's share menu. No server, no account. Code at [abhinavspambox/gifkeep](https://github.com/abhinavspambox/gifkeep).
 - [OpenFlow](projects/openflow/): free, open-source voice typing for any app. Hold a key, speak, and clean text appears at the cursor; select text to edit it by voice. Self-hosted open-source models (Whisper, Qwen2.5 on vLLM), no paid APIs, tested with 200 people speaking at once. [Interactive demo](projects/openflow/demo.html); code at [abhinavspambox/openflow](https://github.com/abhinavspambox/openflow).
 - [OpenPage Studio](projects/openpage-studio/): a free, open-source website builder. Click-to-edit sections, one theme for the whole site, free AI writing help (Ollama, in-browser models, Gemini or OpenRouter free tiers) and a contrast and SEO check, then export clean HTML/CSS to host for free on GitHub Pages, Cloudflare or Netlify. No account, no paywall. [Open the builder](projects/openpage-studio/app/); code at [abhinavspambox/openpage-studio](https://github.com/abhinavspambox/openpage-studio).
 - [Munshi CRM](projects/munshi-crm/): a free, open-source sales CRM I designed and built. It captures every website signup as a lead, follows up automatically and tracks deals to the end. Demo video on the page; code at [abhinavspambox/munshi-crm](https://github.com/abhinavspambox/munshi-crm).
@@ -42,7 +43,7 @@ Figures were compiled from press reports of official releases. To verify or refr
 
 ## Standalone repositories
 
-Each project also lives in its own repository: [card-pulse](https://github.com/abhinavspambox/card-pulse) · [upi-credit](https://github.com/abhinavspambox/upi-credit) · [complaint-radar](https://github.com/abhinavspambox/complaint-radar) · [sql-workbench](https://github.com/abhinavspambox/sql-workbench) · [india-payments-data](https://github.com/abhinavspambox/india-payments-data) · [munshi-crm](https://github.com/abhinavspambox/munshi-crm)
+Each project also lives in its own repository: [card-pulse](https://github.com/abhinavspambox/card-pulse) · [upi-credit](https://github.com/abhinavspambox/upi-credit) · [complaint-radar](https://github.com/abhinavspambox/complaint-radar) · [sql-workbench](https://github.com/abhinavspambox/sql-workbench) · [india-payments-data](https://github.com/abhinavspambox/india-payments-data) · [munshi-crm](https://github.com/abhinavspambox/munshi-crm) · [openpage-studio](https://github.com/abhinavspambox/openpage-studio) · [openflow](https://github.com/abhinavspambox/openflow) · [gifkeep](https://github.com/abhinavspambox/gifkeep)
 
 ## Run locally
 
