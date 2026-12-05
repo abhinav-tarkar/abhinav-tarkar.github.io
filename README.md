@@ -22,7 +22,11 @@ Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, eve
 - [Discovery plans](projects/card-pulse/index.html#discovery): hypotheses, how each will be tested and what would change my mind, plus an interview guide.
 - [SQL workbench](sql/index.html): all datasets in SQLite with six queries (joins, CTEs, window functions). Run `python sql/run.py`.
 
-## Open-source products
+## Products I've shipped
+
+- [Expert Copilot](https://abhinavspambox.github.io/expert-copilot-app/): a guided compliance workspace that lets a non-specialist audit GST invoices, rental agreements and insurance claims like an expert. Every rule comes back PASS, WARNING or FAIL with the exact line it relies on; code checks GSTINs and tax types exactly, free AI tiers handle judgement calls with automatic fallback. Free to use; source private.
+
+### Open source
 
 - [GIF Keep](https://abhinavspambox.github.io/gifkeep/): free, open-source tool that turns videos from public X (Twitter) posts into GIFs right in the browser (FFmpeg.wasm), keeps a personal GIF library and sends GIFs to any chat through the phone's share menu. No server, no account. Code at [abhinavspambox/gifkeep](https://github.com/abhinavspambox/gifkeep).
 - [OpenFlow](projects/openflow/): free, open-source voice typing for any app. Hold a key, speak, and clean text appears at the cursor; select text to edit it by voice. Self-hosted open-source models (Whisper, Qwen2.5 on vLLM), no paid APIs, tested with 200 people speaking at once. [Interactive demo](projects/openflow/demo.html); code at [abhinavspambox/openflow](https://github.com/abhinavspambox/openflow).
@@ -45,6 +49,10 @@ Figures were compiled from press reports of official releases. To verify or refr
 
 Each project also lives in its own repository: [card-pulse](https://github.com/abhinavspambox/card-pulse) · [upi-credit](https://github.com/abhinavspambox/upi-credit) · [complaint-radar](https://github.com/abhinavspambox/complaint-radar) · [sql-workbench](https://github.com/abhinavspambox/sql-workbench) · [india-payments-data](https://github.com/abhinavspambox/india-payments-data) · [munshi-crm](https://github.com/abhinavspambox/munshi-crm) · [openpage-studio](https://github.com/abhinavspambox/openpage-studio) · [openflow](https://github.com/abhinavspambox/openflow) · [gifkeep](https://github.com/abhinavspambox/gifkeep)
 
+## Website features
+
+The home page is one dependency-free HTML file: aurora background, glass cards with a cursor spotlight and gentle 3D tilt, scroll-reveal animations, count-up stats, self-drawing charts, a project filter, and a light/dark theme switch that remembers the choice. All motion turns off for visitors who prefer reduced motion. Hosted free on GitHub Pages.
+
 ## Run locally
 
 ```bash
@@ -56,7 +64,7 @@ python sql/run.py               # builds sql/portfolio.db and prints all query r
 ## Structure
 
 ```
-index.html                     portfolio home page
+index.html                     portfolio home page (single file, no build step)
 projects/card-pulse/           dashboard + data + analysis
 projects/upi-credit/
 projects/complaint-radar/       (+ prototype.html)
