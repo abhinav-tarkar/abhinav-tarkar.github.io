@@ -1,79 +1,89 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Abhinav Kumar Tarkar — CV</title>
-<!-- Source for cv/Abhinav-Tarkar-CV.pdf. Edit this file, then re-export to PDF (A4, no margins scaling). -->
+<html lang="en"><head><meta charset="utf-8"><title>Abhinav Kumar Tarkar — Resume</title>
+<!-- Source for cv/Abhinav-Tarkar-CV.pdf. Harvard OCS resume format: one serif font (TeX Gyre Termes, a free Times New Roman equivalent),
+     black text, centred name and contact line, bold section headings with a rule, action-verb bullets, no pronouns. Print to PDF (A4). -->
 <style>
-@page{size:A4; margin:12mm 14mm}
+@font-face{font-family:"Termes CV"; src:url("fonts/texgyretermes-regular.ttf") format("truetype"); font-weight:400; font-style:normal}
+@font-face{font-family:"Termes CV"; src:url("fonts/texgyretermes-bold.ttf") format("truetype"); font-weight:700; font-style:normal}
+@font-face{font-family:"Termes CV"; src:url("fonts/texgyretermes-italic.ttf") format("truetype"); font-weight:400; font-style:italic}
+@font-face{font-family:"Termes CV"; src:url("fonts/texgyretermes-bolditalic.ttf") format("truetype"); font-weight:700; font-style:italic}
+@page{size:A4; margin:13mm 15mm}
 *{box-sizing:border-box}
-body{margin:0; font:10.4pt/1.42 "Inter","Segoe UI",Arial,sans-serif; color:#111a2e}
-h1{font:800 21pt/1.05 "Sora","Segoe UI",Arial,sans-serif; margin:0; letter-spacing:-.02em}
-.role{font-weight:600; color:#2747d0; margin-top:3px; font-size:11pt}
-.contact{margin-top:5px; color:#4a5570; font-size:9.6pt}
-.contact a{color:#4a5570; text-decoration:none}
-h2{font:700 10pt "Sora","Segoe UI",Arial,sans-serif; text-transform:uppercase; letter-spacing:.08em; color:#2747d0; margin:11px 0 5px; padding-bottom:3px; border-bottom:1.5px solid #dfe4f2}
+body{margin:0; font-family:"Termes CV","Times New Roman",serif; font-size:11pt; line-height:1.24; color:#000}
+a{color:#000}
+h1{font-size:17pt; font-weight:700; text-align:center; margin:0}
+.contact{text-align:center; margin-top:3px}
+.contact a{text-decoration:underline}
+.contact a.mail{text-decoration:none}
+h2{font-size:11pt; font-weight:700; text-transform:uppercase; margin:10px 0 4px; padding-bottom:1px; border-bottom:1px solid #000}
 p{margin:0}
-.job{margin-bottom:6px}
-.jh{display:flex; justify-content:space-between; gap:8px; font-weight:700}
-.jh span{font-weight:500; color:#4a5570; white-space:nowrap}
-ul{margin:3px 0 0; padding-left:15px}
-li{margin:1.5px 0}
-.cols{display:grid; grid-template-columns:1fr 1fr; gap:0 18px}
-.proj b{color:#111a2e}
-.muted{color:#4a5570}
-.skills div{margin:2px 0}
-.skills b{display:inline-block; min-width:64px}
+.row{display:flex; justify-content:space-between; gap:10px}
+.row span{white-space:nowrap}
+.org{font-weight:700}
+.title{font-style:italic}
+.entry{margin-bottom:5px}
+h3{font-size:11pt; font-weight:700; font-style:italic; margin:4px 0 0}
+ul{margin:1px 0 0; padding-left:16px}
+li{margin:1px 0}
+.nw{white-space:nowrap}
+.skills p{margin:1.5px 0}
 </style></head>
 <body>
 <header>
   <h1>Abhinav Kumar Tarkar</h1>
-  <div class="role">Aspiring Product Manager · Payments &amp; Cards</div>
-  <div class="contact">Noida, India (open to Mumbai, Bengaluru, Gurugram) · <a href="mailto:abhinavspambox@gmail.com">abhinavspambox@gmail.com</a> · <a href="https://abhinavspambox.github.io/">abhinavspambox.github.io</a> · <a href="https://www.linkedin.com/in/abhinavtarkar/">linkedin.com/in/abhinavtarkar</a> · <a href="https://github.com/abhinavspambox">github.com/abhinavspambox</a></div>
+  <div class="contact">Noida, India • +91 99977 63028 • <a class="mail" href="mailto:abhinavspambox@gmail.com">abhinavspambox@gmail.com</a> • <a href="https://www.linkedin.com/in/abhinavtarkar/">LinkedIn</a> • <a href="https://abhinavspambox.github.io/">Portfolio</a> • <a href="https://github.com/abhinavspambox">GitHub</a></div>
 </header>
 
 <h2>Summary</h2>
-<p>Banking operations professional and mechanical engineer targeting Product Analyst, APM and Product Operations roles in cards and payments. I turn what breaks in operations into product decisions, back them with public RBI/NPCI data, and build working products myself. Available immediately.</p>
+<p>Banking operations professional targeting Product Analyst, Associate Product Manager and Product Operations roles in fintech, cards and payments. Turns customer pain points into product decisions, backs them with data analysis, and ships working products end to end. Available immediately.</p>
 
-<h2>Experience</h2>
-<div class="job">
-  <div class="jh">Assistant Manager, Retail Operations · Axis Bank<span>Feb 2026 – Jun 2026</span></div>
+<h2>Work Experience</h2>
+<div class="entry">
+  <div class="row"><span class="org">Axis Bank</span><span>Feb 2026 – Jun 2026</span></div>
+  <div class="title">Assistant Manager, Retail Operations</div>
   <ul>
-    <li>Processed and validated Loan-on-Product (LOP) cases linked to credit cards end to end, within defined SLAs.</li>
-    <li>Worked with credit, operations and service teams to improve turnaround within compliance requirements.</li>
-    <li>Built MIS reports for leadership in advanced Excel and CRM tools.</li>
+    <li>Processed and validated credit-card Loan-on-Product (EMI) cases end to end within SLAs.</li>
+    <li>Partnered with credit, operations and service teams to improve turnaround time and compliance.</li>
+    <li>Built MIS reports and dashboards for leadership in advanced Excel.</li>
   </ul>
 </div>
-<div class="job">
-  <div class="jh">Customer Care Executive · iEnergizer<span>Apr 2022 – Jun 2024</span></div>
+<div class="entry">
+  <div class="row"><span class="org">iEnergizer</span><span>Apr 2022 – Jun 2024</span></div>
+  <div class="title">Customer Care Executive</div>
   <ul>
-    <li>Managed 500+ customer interactions a month across email and phone while meeting quality and turnaround benchmarks.</li>
-    <li>Cut average response time by 30% by restructuring workflow priorities and channel allocation.</li>
-    <li>Coordinated escalations across technical, billing and operations teams in Zendesk.</li>
-    <li>Mentored 7–8 associates; ranked among top CSAT performers.</li>
+    <li>Managed 500+ customer interactions a month by email and phone, meeting quality and turnaround targets.</li>
+    <li>Reduced average response time by 30% by restructuring workflow priorities and channel allocation.</li>
+    <li>Resolved cross-team escalations and was recognised as a top CSAT performer.</li>
   </ul>
 </div>
 
-<h2>Payments product work (public RBI / NPCI data)</h2>
-<ul class="proj">
-  <li><b>Card Pulse</b> — cards outstanding +7.4% but spend per card −5% (Jan–Sep 2026); proposed a 90-day activation journey.</li>
-  <li><b>UPI × Credit</b> — UPI at 25.47B transactions (Oct 2026); proposed a “credit on QR” RuPay companion card with a fake-door test.</li>
-  <li><b>Complaint Radar</b> — card complaints at the RBI Ombudsman +20% in FY25; built a clickable dispute-tracker prototype and usability test plan.</li>
+<h2>Projects</h2>
+<h3>Products designed and shipped</h3>
+<ul>
+  <li><b>Expert Copilot:</b> Built a tool that helps a junior operator check GST invoices, rental agreements and insurance claims like an expert.</li>
+  <li><b>OpenFlow:</b> Built free voice typing for any app; tested with 200 people speaking at once.</li>
+  <li><b>Munshi CRM:</b> Built a free tool that turns website signups into leads, follow-ups and won deals for small businesses.</li>
+  <li><b>OpenPage Studio:</b> Launched a free website builder with click-to-edit sections and no paywall.</li>
+  <li><b>GIF Keep:</b> Built a tool that turns videos from X posts into GIFs to save and share in any chat app.</li>
 </ul>
-
-<h2>Products designed, built and shipped</h2>
-<ul class="proj">
-  <li><b>Expert Copilot</b> — GST invoice, rental and insurance checks with PASS / WARNING / FAIL and the exact line cited; rule engine + free AI with fallback.</li>
-  <li><b>OpenFlow</b> — open-source voice typing for any app on self-hosted Whisper and vLLM; load-tested with 200 concurrent speakers.</li>
-  <li><b>Munshi CRM</b> — open-source CRM that turns website signups into leads, follow-ups and won deals; zero dependencies.</li>
-  <li><b>OpenPage Studio</b> and <b>GIF Keep</b> — open-source website builder and in-browser video-to-GIF app; no paywall, no backend.</li>
+<h3>Payments product work (public RBI and NPCI data)</h3>
+<ul>
+  <li><b>Card Pulse:</b> Found cards outstanding rose 7.4% while spend per card fell 5% (Jan–Sep 2026); proposed a <span class="nw">90-day</span> activation journey.</li>
+  <li><b>UPI × Credit:</b> Analysed UPI’s 25.47 billion transactions in Oct 2026; proposed a “credit on QR” card for a premium issuer.</li>
+  <li><b>Complaint Radar:</b> Tracked a 20% rise in RBI Ombudsman credit-card complaints in FY25; designed a dispute tracker and usability test.</li>
+  <li><b>Case studies:</b> Wrote case studies on CRED’s path from rewards app to lender and American Express in a <span class="nw">UPI-first</span> India.</li>
 </ul>
 
 <h2>Skills</h2>
 <div class="skills">
-  <div><b>Product</b> Problem framing, user journeys, PRDs &amp; user stories, RICE prioritisation, clickable prototypes</div>
-  <div><b>Data</b> Advanced Excel &amp; MIS, KPI &amp; funnel metrics; building SQL and Python</div>
-  <div><b>Domain</b> Credit-card lifecycle, Loan-on-Product (EMI), SLAs &amp; escalations, RBI compliance basics, UPI</div>
-  <div><b>Tools</b> Zendesk &amp; CRM, JavaScript, GitHub Pages</div>
+  <p><b>Product:</b> Product management, user research, customer journey mapping, PRDs and user stories, prioritisation (RICE), prototyping, usability testing</p>
+  <p><b>Data and analysis:</b> SQL, advanced Excel, data analysis, MIS reporting, KPI and funnel metrics, experiment design</p>
+  <p><b>Payments and banking:</b> Credit-card lifecycle, Loan-on-Product (EMI), UPI and digital payments, RBI compliance, GST and MSME rules</p>
+  <p><b>Business:</b> Stakeholder management, cross-functional coordination, SLAs and escalations, customer experience</p>
+  <p><b>Languages:</b> English, Hindi</p>
 </div>
 
 <h2>Education</h2>
-<p><b>B.Tech, Mechanical Engineering</b>, GLA University, Mathura · 2020 <span class="muted">· Languages: English, Hindi</span></p>
+<div class="row"><span class="org">GLA University, Mathura</span><span>2020</span></div>
+<div class="title">Bachelor of Technology (B.Tech), Mechanical Engineering</div>
 </body></html>
