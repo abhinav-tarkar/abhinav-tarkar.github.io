@@ -32,6 +32,13 @@ Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, eve
 - [OpenPage Studio](projects/openpage-studio/): a free, open-source website builder. Click-to-edit sections, one theme for the whole site, free AI writing help (Ollama, in-browser models, Gemini or OpenRouter free tiers) and a contrast and SEO check, then export clean HTML/CSS to host for free on GitHub Pages, Cloudflare or Netlify. No account, no paywall. [Open the builder](projects/openpage-studio/app/); code at [abhinavspambox/openpage-studio](https://github.com/abhinavspambox/openpage-studio).
 - [Munshi CRM](projects/munshi-crm/): a free, open-source sales CRM I designed and built. It captures every website signup as a lead, follows up automatically and tracks deals to the end. Demo video on the page; code at [abhinavspambox/munshi-crm](https://github.com/abhinavspambox/munshi-crm).
 
+### In development
+
+Built and tested, not deployed yet:
+
+- **OpenInspect**: a free, open-source (MIT), self-hosted tool that analyzes websites, Android apps, source code and screenshots you're allowed to inspect, explains how they're built, and rebuilds the interface as original React, Next.js or HTML code. Local AI through Ollama, no paid APIs; 106 automated tests. Public hosting and code coming next.
+- **Buy Me a Tofu**: a free, open-source (MIT), India-first way for creators to receive support by UPI, cards or netbanking with no platform fee; money goes straight to the creator's own Razorpay account or UPI ID. 18 languages. Code at [abhinavspambox/buy-me-a-tofu](https://github.com/abhinavspambox/buy-me-a-tofu); launch pending a production database and payment setup.
+
 ## Case studies
 
 - [CRED](case-studies/cred.html): can a rewards app for good borrowers become a profitable lender?
@@ -46,7 +53,7 @@ Figures were compiled from press reports of official releases. To verify or refr
 
 ## Standalone repositories
 
-Each project also lives in its own repository: [card-pulse](https://github.com/abhinavspambox/card-pulse) · [upi-credit](https://github.com/abhinavspambox/upi-credit) · [complaint-radar](https://github.com/abhinavspambox/complaint-radar) · [sql-workbench](https://github.com/abhinavspambox/sql-workbench) · [india-payments-data](https://github.com/abhinavspambox/india-payments-data) · [munshi-crm](https://github.com/abhinavspambox/munshi-crm) · [openpage-studio](https://github.com/abhinavspambox/openpage-studio) · [openflow](https://github.com/abhinavspambox/openflow)
+Each project also lives in its own repository: [card-pulse](https://github.com/abhinavspambox/card-pulse) · [upi-credit](https://github.com/abhinavspambox/upi-credit) · [complaint-radar](https://github.com/abhinavspambox/complaint-radar) · [sql-workbench](https://github.com/abhinavspambox/sql-workbench) · [india-payments-data](https://github.com/abhinavspambox/india-payments-data) · [munshi-crm](https://github.com/abhinavspambox/munshi-crm) · [openpage-studio](https://github.com/abhinavspambox/openpage-studio) · [openflow](https://github.com/abhinavspambox/openflow) · [buy-me-a-tofu](https://github.com/abhinavspambox/buy-me-a-tofu)
 
 ## Website features
 

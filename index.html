@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#fdfdfc">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Abhinav Tarkar · Product Portfolio">
-<meta property="og:description" content="Payments product work on public RBI/NPCI data, plus free products I built and shipped: Expert Copilot, OpenFlow, Munshi CRM and OpenPage Studio.">
+<meta property="og:description" content="Payments product work on public RBI/NPCI data, plus free products I built and shipped: Expert Copilot, OpenFlow, Munshi CRM and OpenPage Studio, with OpenInspect and Buy Me a Tofu in development.">
 <meta property="og:url" content="https://abhinavspambox.github.io/">
 <meta property="og:image" content="https://abhinavspambox.github.io/docs/screenshot.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -148,6 +148,7 @@ section{padding-top:clamp(72px,10vw,128px)}
       <div class="row"><span>Credit-card LOP cases</span><span>end-to-end</span></div>
       <div class="row"><span>Public-data product projects</span><span>3</span></div>
       <div class="row"><span>Products shipped (3 open source)</span><span>4</span></div>
+      <div class="row"><span>Products in development</span><span>2</span></div>
       <div class="row"><span>SQL queries on the data</span><span>6</span></div>
       <div class="row"><span>Business case studies</span><span>2</span></div>
       <div class="glance-foot"><span class="muted">next due</span><span>Product Manager role</span></div>
@@ -188,6 +189,7 @@ section{padding-top:clamp(72px,10vw,128px)}
 .codebox .k{color:var(--ink)} .codebox .f{color:var(--accent)} .codebox .c{color:var(--signal)}
 .body{display:grid; gap:12px; align-content:start}
 .badge{font:500 .78rem var(--f-mono); color:var(--good)}
+.badge.building{color:var(--signal)}
 .kv{display:grid; grid-template-columns:auto 1fr; gap:6px 16px; font-size:.95rem; margin:0}
 .kv dt{font-size:.85rem; color:var(--muted); padding-top:.1rem}
 .kv dd{margin:0}
@@ -223,7 +225,7 @@ section{padding-top:clamp(72px,10vw,128px)}
     <div class="filters" role="group" aria-label="Filter projects">
       <button type="button" data-filter="pin" aria-pressed="true">top picks<span id="n-pin"></span></button>
       <button type="button" data-filter="all" aria-pressed="false">all<span id="n-all"></span></button>
-      <button type="button" data-filter="product" aria-pressed="false">shipped products<span id="n-product"></span></button>
+      <button type="button" data-filter="product" aria-pressed="false">products<span id="n-product"></span></button>
       <button type="button" data-filter="payments" aria-pressed="false">payments product<span id="n-payments"></span></button>
       <button type="button" data-filter="data" aria-pressed="false">data &amp; sql<span id="n-data"></span></button>
       <button type="button" data-filter="case" aria-pressed="false">case studies<span id="n-case"></span></button>
@@ -257,6 +259,7 @@ section{padding-top:clamp(72px,10vw,128px)}
       <article class="proj" data-cat="product">
         <a class="media" href="projects/openflow/index.html" aria-label="OpenFlow project page"><img src="projects/openflow/demo.jpg" alt="OpenFlow rewriting a Gmail draft while its floating pill shows progress" width="1440" height="630" loading="lazy"></a>
         <div class="body">
+          <span class="badge">● live demo · self-hosted app</span>
           <div><span class="tag">Voice AI</span><span class="tag">Open source, MIT</span><span class="tag">Python · Whisper · vLLM</span></div>
           <h3>OpenFlow: free voice typing that works in any app</h3>
           <dl class="kv">
@@ -275,6 +278,7 @@ section{padding-top:clamp(72px,10vw,128px)}
       <article class="proj" data-cat="product">
         <a class="media" href="projects/munshi-crm/index.html" aria-label="Munshi CRM project page"><img src="projects/munshi-crm/shots/dashboard.jpg" alt="Munshi CRM dashboard with leads, pipeline and tasks" width="1440" height="900" loading="lazy"></a>
         <div class="body">
+          <span class="badge">● live demo · self-hosted app</span>
           <div><span class="tag">Sales CRM</span><span class="tag">Open source, MIT</span><span class="tag">Node.js · SQLite</span></div>
           <h3>Munshi CRM: a free CRM that turns website signups into sales</h3>
           <dl class="kv">
@@ -293,6 +297,7 @@ section{padding-top:clamp(72px,10vw,128px)}
       <article class="proj" data-cat="product">
         <a class="media" href="projects/openpage-studio/index.html" aria-label="OpenPage Studio project page"><img src="projects/openpage-studio/demo.jpg" alt="OpenPage Studio editor with a section library, live landing-page preview and editing panel" width="1440" height="900" loading="lazy"></a>
         <div class="body">
+          <span class="badge">● live app</span>
           <div><span class="tag">Website builder</span><span class="tag">Open source, MIT</span><span class="tag">JavaScript · free AI</span></div>
           <h3>OpenPage Studio: a free website builder with no paywall</h3>
           <dl class="kv">
@@ -304,6 +309,45 @@ section{padding-top:clamp(72px,10vw,128px)}
           </dl></details>
           <div class="statline"><div><span class="stat">10</span><small>ready-made responsive sections</small></div><div><span class="stat amber">₹0</span><small>to build, use and host</small></div></div>
           <div class="actions"><a class="btn small" href="projects/openpage-studio/app/">open the builder</a><a class="btn small ghost" href="projects/openpage-studio/index.html">project page</a><a class="btn small ghost" href="https://github.com/abhinavspambox/openpage-studio">code</a></div>
+        </div>
+      </article>
+
+      <!-- OpenInspect -->
+      <article class="proj" data-cat="product">
+        <div class="media"><img src="projects/openinspect/demo.jpg" alt="OpenInspect home screen: analyze websites, Android apps and source code, then rebuild them as original code" width="1440" height="900" loading="lazy"></div>
+        <div class="body">
+          <span class="badge building">◐ building · not deployed yet</span>
+          <div><span class="tag">Developer tool</span><span class="tag">Open source, MIT</span><span class="tag">Python · Next.js · local AI</span></div>
+          <h3>OpenInspect: understand how an app is built, then rebuild it with original code</h3>
+          <dl class="kv">
+            <dt>Problem</dt><dd>Inspection and AI rebuild tools that explain how a website, Android app or codebase is put together sit behind subscriptions and paid AI APIs.</dd>
+            <dt>Product</dt><dd>Analyze a site, APK, source code or screenshots you're allowed to inspect, read a report on structure, design and tech, then generate an original React, Next.js or HTML version to edit and export.</dd>
+          </dl>
+          <details class="more"><summary>more detail</summary><dl class="kv">
+            <dt>Decision</dt><dd>Self-hosted with a free local model through Ollama, so nobody needs an AI subscription. Every finding is labelled detected or estimated, and generated code uses placeholder content instead of copying the original.</dd>
+            <dt>Status</dt><dd>Version 1.0 is built and passes all its tests. Next: public hosting and a public code repository.</dd>
+          </dl></details>
+          <div class="statline"><div><span class="stat">106</span><small>automated tests</small></div><div><span class="stat amber">₹0</span><small>in AI and API fees</small></div></div>
+        </div>
+      </article>
+
+      <!-- Buy Me a Tofu -->
+      <article class="proj" data-cat="product">
+        <a class="media" href="https://github.com/abhinavspambox/buy-me-a-tofu" aria-label="Buy Me a Tofu code"><img src="projects/buy-me-a-tofu/demo.jpg" alt="Buy Me a Tofu home page: Good things happen when we support each other" width="1440" height="900" loading="lazy"></a>
+        <div class="body">
+          <span class="badge building">◐ building · not deployed yet</span>
+          <div><span class="tag">Creator payments</span><span class="tag">Open source, MIT</span><span class="tag">Next.js · Supabase · Razorpay · UPI</span></div>
+          <h3>Buy Me a Tofu: India-first creator support with no platform fee</h3>
+          <dl class="kv">
+            <dt>Problem</dt><dd>Creator tip platforms take a cut of every payment and are built around cards, not UPI, which is how most people in India pay.</dd>
+            <dt>Product</dt><dd>A creator page anyone can support with UPI, cards or netbanking without an account. Money goes straight to the creator's own Razorpay account or UPI ID, with a dashboard and receipts.</dd>
+          </dl>
+          <details class="more"><summary>more detail</summary><dl class="kv">
+            <dt>Decision</dt><dd>The platform never holds money. A payment counts only after the server checks the gateway's signature and re-fetches it from the gateway.</dd>
+            <dt>Status</dt><dd>All features are built and tested. Next: connect a production database and payment account, then launch.</dd>
+          </dl></details>
+          <div class="statline"><div><span class="stat">18</span><small>languages, incl. 10 Indian</small></div><div><span class="stat amber">0%</span><small>platform fee</small></div></div>
+          <div class="actions"><a class="btn small ghost" href="https://github.com/abhinavspambox/buy-me-a-tofu">code</a></div>
         </div>
       </article>
 
