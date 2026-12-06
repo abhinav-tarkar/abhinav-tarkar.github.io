@@ -7,7 +7,7 @@
 <meta name="description" content="Can a rewards app for people who pay their card bills on time become a profitable lending business?">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light}
 /* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
@@ -62,6 +62,32 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
 :root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
 .back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
 .back:hover{color:var(--ink)}
+</style>
+<style id="minimal-theme">
+/* Minimal paper & ink theme shared with the home page: overrides the tokens above.
+   Same fonts, quiet lowercase labels, no entrance animation. */
+:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
+  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --radius:8px; --subtle:#f4f3ef;
+  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c} }
+:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600; letter-spacing:-.02em}
+.eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
+table th{text-transform:lowercase; letter-spacing:0}
+/* ink instead of bright blue for text, numbers and buttons (blue stays in the charts) */
+body a{color:inherit; text-decoration-color:var(--line)}
+body a:hover{text-decoration-color:currentColor}
+body .kpi b{color:var(--ink); font-weight:500}
+body .btn{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:500}
+body .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+body .btn:hover{filter:none}
+body .btn.ghost:hover{border-color:var(--ink)}
+body .chip.work{background:var(--subtle); color:var(--ink)}
+body .answer{border-left-color:var(--ink); background:transparent}
+.rise{animation:none}
+a{text-underline-offset:3px}
 </style>
 </head>
 <body>
