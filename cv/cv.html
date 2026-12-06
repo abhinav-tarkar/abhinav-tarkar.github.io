@@ -7,21 +7,21 @@
 @font-face{font-family:"Termes CV"; src:url("fonts/texgyretermes-bold.ttf") format("truetype"); font-weight:700; font-style:normal}
 @font-face{font-family:"Termes CV"; src:url("fonts/texgyretermes-italic.ttf") format("truetype"); font-weight:400; font-style:italic}
 @font-face{font-family:"Termes CV"; src:url("fonts/texgyretermes-bolditalic.ttf") format("truetype"); font-weight:700; font-style:italic}
-@page{size:A4; margin:13mm 15mm}
+@page{size:A4; margin:11mm 14mm}
 *{box-sizing:border-box}
-body{margin:0; font-family:"Termes CV","Times New Roman",serif; font-size:11pt; line-height:1.24; color:#000}
+body{margin:0; font-family:"Termes CV","Times New Roman",serif; font-size:10.5pt; line-height:1.2; color:#000}
 a{color:#000}
 h1{font-size:17pt; font-weight:700; text-align:center; margin:0}
 .contact{text-align:center; margin-top:3px}
 .contact a{text-decoration:underline}
 .contact a.mail{text-decoration:none}
-h2{font-size:11pt; font-weight:700; text-transform:uppercase; margin:10px 0 4px; padding-bottom:1px; border-bottom:1px solid #000}
+h2{font-size:10.5pt; font-weight:700; text-transform:uppercase; margin:8px 0 3px; padding-bottom:1px; border-bottom:1px solid #000}
 p{margin:0}
 .row{display:flex; justify-content:space-between; gap:10px}
 .row span{white-space:nowrap}
 .org{font-weight:700}
 .title{font-style:italic}
-.entry{margin-bottom:5px}
+.entry{margin-bottom:4px}
 h3{font-size:11pt; font-weight:700; font-style:italic; margin:4px 0 0}
 ul{margin:1px 0 0; padding-left:16px}
 li{margin:1px 0}
@@ -35,52 +35,69 @@ li{margin:1px 0}
 </header>
 
 <h2>Summary</h2>
-<p>Banking operations professional targeting Product Analyst, Associate Product Manager and Product Operations roles in fintech, cards and payments. Turns customer pain points into product decisions, backs them with data analysis, and ships working products end to end. Available immediately.</p>
+<p>Banking operations professional targeting Product Analyst and Associate Product Manager roles in fintech, cards and payments. Ships full-stack products backed by data analysis. Available immediately.</p>
 
 <h2>Work Experience</h2>
 <div class="entry">
   <div class="row"><span class="org">Axis Bank</span><span>Feb 2026 – Jun 2026</span></div>
   <div class="title">Assistant Manager, Retail Operations</div>
   <ul>
-    <li>Processed and validated credit-card Loan-on-Product (EMI) cases end to end within SLAs.</li>
-    <li>Partnered with credit, operations and service teams to improve turnaround time and compliance.</li>
-    <li>Built MIS reports and dashboards for leadership in advanced Excel.</li>
+    <li>Processed and validated 800+ credit-card Loan-on-Product (EMI) cases a month in the bank’s CRM, 80% within SLA.</li>
+    <li>Partnered with cross-functional credit, operations and service teams to resolve exceptions and improve compliance.</li>
+    <li>Built MIS reports and leadership dashboards in advanced Excel to track case volumes, TAT and SLA adherence.</li>
   </ul>
 </div>
 <div class="entry">
   <div class="row"><span class="org">iEnergizer</span><span>Apr 2022 – Jun 2024</span></div>
   <div class="title">Customer Care Executive</div>
   <ul>
-    <li>Managed 500+ customer interactions a month by email and phone, meeting quality and turnaround targets.</li>
-    <li>Reduced average response time by 30% by restructuring workflow priorities and channel allocation.</li>
-    <li>Resolved cross-team escalations and was recognised as a top CSAT performer.</li>
+    <li>Handled 500+ customer tickets and calls a month in Zendesk with a 95% average quality-audit score.</li>
+    <li>Reduced average response time by 30% by re-prioritising the case queue and rebalancing workload across channels.</li>
+    <li>Resolved cross-team escalations end to end; recognised as a top CSAT performer.</li>
   </ul>
 </div>
 
 <h2>Projects</h2>
-<h3>Products designed and shipped</h3>
-<ul>
-  <li><b>Expert Copilot:</b> Built a tool that helps a junior operator check GST invoices, rental agreements and insurance claims like an expert.</li>
-  <li><b>OpenFlow:</b> Built free voice typing for any app; tested with 200 people speaking at once.</li>
-  <li><b>Munshi CRM:</b> Built a free tool that turns website signups into leads, follow-ups and won deals for small businesses.</li>
-  <li><b>OpenPage Studio:</b> Launched a free website builder with click-to-edit sections and no paywall.</li>
-  <li><b>GIF Keep:</b> Built a tool that turns videos from X posts into GIFs to save and share in any chat app.</li>
-</ul>
-<h3>Payments product work (public RBI and NPCI data)</h3>
-<ul>
-  <li><b>Card Pulse:</b> Found cards outstanding rose 7.4% while spend per card fell 5% (Jan–Sep 2026); proposed a <span class="nw">90-day</span> activation journey.</li>
-  <li><b>UPI × Credit:</b> Analysed UPI’s 25.47 billion transactions in Oct 2026; proposed a “credit on QR” card for a premium issuer.</li>
-  <li><b>Complaint Radar:</b> Tracked a 20% rise in RBI Ombudsman credit-card complaints in FY25; designed a dispute tracker and usability test.</li>
-  <li><b>Case studies:</b> Wrote case studies on CRED’s path from rewards app to lender and American Express in a <span class="nw">UPI-first</span> India.</li>
-</ul>
+<div class="entry">
+  <div class="row"><span class="org">Expert Copilot</span><span class="title">Next.js, TypeScript, Cloudflare</span></div>
+  <ul>
+    <li>Spotted that small firms pay experts for routine GST invoice, rental agreement and insurance claim checks; built a copilot that lets a junior operator do them with an expert checklist and sign-off.</li>
+    <li>Used fixed rules, not AI, for tax logic (GSTIN checks, IGST vs CGST + SGST) so every result is auditable; AI only drafts, with citations verified and personal data redacted.</li>
+    <li>Kept running cost at zero by chaining free AI tiers (Gemini, Groq, OpenRouter) with an offline demo mode.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="org">OpenFlow</span><span class="title">Python, Whisper, vLLM, Docker</span></div>
+  <ul>
+    <li>Built a free, self-hosted voice-typing tool for any app, as paid tools charge per user and send audio to the cloud, ruling them out for confidential work.</li>
+    <li>Designed for trust: hold-to-talk, never always listening; silence trimmed on device; stale results discarded.</li>
+    <li>Removed mode switching: it infers from context whether the user is dictating, editing or giving a command.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="org">Munshi CRM</span><span class="title">Node.js, SQLite, REST API</span></div>
+  <ul>
+    <li>Built a free CRM that captures every website signup as a scored lead and tracks it to a won deal, so small businesses stop losing leads.</li>
+    <li>Made follow-up emails stop on a reply, unsubscribe or sale to protect customer trust; replaced PDF quotes with links customers accept online.</li>
+    <li>Dropped planned paid tiers so the smallest teams could adopt it; added India DPDP Act consent tools.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="org">Payments analytics (public RBI and NPCI data)</span><span class="title">SQL, Python</span></div>
+  <ul>
+    <li><b>UPI × Credit:</b> Found UPI moves 13.5–15.2× the value of card spend each month; proposed a “credit on QR” RuPay card, with a north-star metric and fraud, delinquency and reward-cost guardrails.</li>
+    <li><b>Complaint Radar:</b> Analysed a 20% rise in RBI Ombudsman credit-card complaints in FY25; scoped an in-app dispute tracker with SLA countdown, a clickable prototype and a usability test plan.</li>
+    <li><b>SQL workbench:</b> Modelled RBI and NPCI datasets in SQLite; wrote queries with joins, CTEs and window functions (LAG, RANK) for trend and issuer-ranking analysis.</li>
+  </ul>
+</div>
 
 <h2>Skills</h2>
 <div class="skills">
-  <p><b>Product:</b> Product management, user research, customer journey mapping, PRDs and user stories, prioritisation (RICE), prototyping, usability testing</p>
-  <p><b>Data and analysis:</b> SQL, advanced Excel, data analysis, MIS reporting, KPI and funnel metrics, experiment design</p>
-  <p><b>Payments and banking:</b> Credit-card lifecycle, Loan-on-Product (EMI), UPI and digital payments, RBI compliance, GST and MSME rules</p>
-  <p><b>Business:</b> Stakeholder management, cross-functional coordination, SLAs and escalations, customer experience</p>
-  <p><b>Languages:</b> English, Hindi</p>
+  <p><b>Tools:</b> SQL, advanced Excel, Zendesk, CRM systems, AI-assisted development (vibe coding)</p>
+  <p><b>Data and analysis:</b> Data analysis, MIS reporting, KPI and funnel metrics, experiment design</p>
+  <p><b>Product:</b> Product management, user research, customer journey mapping, PRDs, user stories, RICE prioritisation, prototyping, usability testing</p>
+  <p><b>Payments and banking:</b> Credit-card lifecycle, Loan-on-Product (EMI), UPI payments, RBI compliance, GST rules</p>
+  <p><b>Business:</b> Stakeholder management, SLAs, customer experience · <b>Languages:</b> English, Hindi</p>
 </div>
 
 <h2>Education</h2>
