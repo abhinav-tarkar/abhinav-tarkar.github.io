@@ -3,7 +3,7 @@
 Portfolio website of **Abhinav Kumar Tarkar**, aspiring Product Manager in payments and cards (Noida, India).
 Banking operations at Axis Bank (credit-card Loan-on-Product processing) and customer experience at iEnergizer, turned into data-led product work.
 
-**Live site:** https://abhinavspambox.github.io/
+**Live site:** https://abhinav-tarkar.github.io/
 
 ![Portfolio home page](docs/screenshot.png)
 
@@ -24,20 +24,20 @@ Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, eve
 
 ## Products I've shipped
 
-- [Expert Copilot](https://abhinavspambox.github.io/expert-copilot-app/): a guided compliance workspace that lets a non-specialist audit GST invoices, rental agreements and insurance claims like an expert. Every rule comes back PASS, WARNING or FAIL with the exact line it relies on; code checks GSTINs and tax types exactly, free AI tiers handle judgement calls with automatic fallback. Free to use; source private.
+- [Expert Copilot](https://abhinav-tarkar.github.io/expert-copilot-app/): a guided compliance workspace that lets a non-specialist audit GST invoices, rental agreements and insurance claims like an expert. Every rule comes back PASS, WARNING or FAIL with the exact line it relies on; code checks GSTINs and tax types exactly, free AI tiers handle judgement calls with automatic fallback. Free to use; source private.
 
 ### Open source
 
-- [OpenFlow](projects/openflow/): free, open-source voice typing for any app. Hold a key, speak, and clean text appears at the cursor; select text to edit it by voice. Self-hosted open-source models (Whisper, Qwen2.5 on vLLM), no paid APIs, tested with 200 people speaking at once. [Interactive demo](projects/openflow/demo.html); code at [abhinavspambox/openflow](https://github.com/abhinavspambox/openflow).
-- [OpenPage Studio](projects/openpage-studio/): a free, open-source website builder. Click-to-edit sections, one theme for the whole site, free AI writing help (Ollama, in-browser models, Gemini or OpenRouter free tiers) and a contrast and SEO check, then export clean HTML/CSS to host for free on GitHub Pages, Cloudflare or Netlify. No account, no paywall. [Open the builder](projects/openpage-studio/app/); code at [abhinavspambox/openpage-studio](https://github.com/abhinavspambox/openpage-studio).
-- [Munshi CRM](projects/munshi-crm/): a free, open-source sales CRM I designed and built. It captures every website signup as a lead, follows up automatically and tracks deals to the end. Demo video on the page; code at [abhinavspambox/munshi-crm](https://github.com/abhinavspambox/munshi-crm).
+- [OpenFlow](projects/openflow/): free, open-source voice typing for any app. Hold a key, speak, and clean text appears at the cursor; select text to edit it by voice. Self-hosted open-source models (Whisper, Qwen2.5 on vLLM), no paid APIs, tested with 200 people speaking at once. [Interactive demo](projects/openflow/demo.html); code at [abhinav-tarkar/openflow](https://github.com/abhinav-tarkar/openflow).
+- [OpenPage Studio](projects/openpage-studio/): a free, open-source website builder. Click-to-edit sections, one theme for the whole site, free AI writing help (Ollama, in-browser models, Gemini or OpenRouter free tiers) and a contrast and SEO check, then export clean HTML/CSS to host for free on GitHub Pages, Cloudflare or Netlify. No account, no paywall. [Open the builder](projects/openpage-studio/app/); code at [abhinav-tarkar/openpage-studio](https://github.com/abhinav-tarkar/openpage-studio).
+- [Munshi CRM](projects/munshi-crm/): a free, open-source sales CRM I designed and built. It captures every website signup as a lead, follows up automatically and tracks deals to the end. Demo video on the page; code at [abhinav-tarkar/munshi-crm](https://github.com/abhinav-tarkar/munshi-crm).
 
 ### In development
 
 Built and tested, not deployed yet:
 
 - **OpenInspect**: a free, open-source (MIT), self-hosted tool that analyzes websites, Android apps, source code and screenshots you're allowed to inspect, explains how they're built, and rebuilds the interface as original React, Next.js or HTML code. Local AI through Ollama, no paid APIs; 106 automated tests. Public hosting and code coming next.
-- **Buy Me a Tofu**: a free, open-source (MIT), India-first way for creators to receive support by UPI, cards or netbanking with no platform fee; money goes straight to the creator's own Razorpay account or UPI ID. 18 languages. Code at [abhinavspambox/buy-me-a-tofu](https://github.com/abhinavspambox/buy-me-a-tofu); launch pending a production database and payment setup.
+- **Buy Me a Tofu**: a free, open-source (MIT), India-first way for creators to receive support by UPI, cards or netbanking with no platform fee; money goes straight to the creator's own Razorpay account or UPI ID. 18 languages. Code at [abhinav-tarkar/buy-me-a-tofu](https://github.com/abhinav-tarkar/buy-me-a-tofu); launch pending a production database and payment setup.
 
 ## Case studies
 
@@ -54,7 +54,7 @@ Figures were compiled from press reports of official releases. To verify or refr
 
 ## Standalone repositories
 
-Each project also lives in its own repository: [card-pulse](https://github.com/abhinavspambox/card-pulse) · [upi-credit](https://github.com/abhinavspambox/upi-credit) · [complaint-radar](https://github.com/abhinavspambox/complaint-radar) · [sql-workbench](https://github.com/abhinavspambox/sql-workbench) · [india-payments-data](https://github.com/abhinavspambox/india-payments-data) · [munshi-crm](https://github.com/abhinavspambox/munshi-crm) · [openpage-studio](https://github.com/abhinavspambox/openpage-studio) · [openflow](https://github.com/abhinavspambox/openflow) · [buy-me-a-tofu](https://github.com/abhinavspambox/buy-me-a-tofu)
+Each project also lives in its own repository: [card-pulse](https://github.com/abhinav-tarkar/card-pulse) · [upi-credit](https://github.com/abhinav-tarkar/upi-credit) · [complaint-radar](https://github.com/abhinav-tarkar/complaint-radar) · [sql-workbench](https://github.com/abhinav-tarkar/sql-workbench) · [india-payments-data](https://github.com/abhinav-tarkar/india-payments-data) · [munshi-crm](https://github.com/abhinav-tarkar/munshi-crm) · [openpage-studio](https://github.com/abhinav-tarkar/openpage-studio) · [openflow](https://github.com/abhinav-tarkar/openflow) · [buy-me-a-tofu](https://github.com/abhinav-tarkar/buy-me-a-tofu)
 
 ## Website features
 

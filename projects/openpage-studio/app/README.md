@@ -19,14 +19,14 @@ HTML/CSS/JS that you can host for free on GitHub Pages, Cloudflare Pages or Netl
 
 It's plain JavaScript (ES modules) with **zero runtime dependencies and no build step**. Fork it, open it, and it runs.
 
-**Try it live:** https://abhinavspambox.github.io/projects/openpage-studio/app/ · [Project page](https://abhinavspambox.github.io/projects/openpage-studio/)
+**Try it live:** https://abhinav-tarkar.github.io/projects/openpage-studio/app/ · [Project page](https://abhinav-tarkar.github.io/projects/openpage-studio/)
 
 ---
 
 ## Quick start
 
 ```bash
-git clone https://github.com/abhinavspambox/openpage-studio.git
+git clone https://github.com/abhinav-tarkar/openpage-studio.git
 cd openpage-studio
 python3 -m http.server 8080      # or: npx serve .
 # open http://localhost:8080
