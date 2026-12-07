@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <script>
   /* Set theme before paint (no flash). Stored choice wins, otherwise follow the system. */
+  document.documentElement.classList.add("js");
   (function(){
     try{ var t=localStorage.getItem("theme"); if(t==="light"||t==="dark") document.documentElement.setAttribute("data-theme",t); }catch(e){}
   })();
@@ -74,6 +75,79 @@ section{padding-top:clamp(72px,10vw,128px)}
 .btn.small{min-height:36px; padding:.4rem .8rem; font-size:.86rem}
 .ic{width:16px; height:16px; flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- boxed sections, reveal and small motion ---------- */
+:root{--page:#f2f1ec}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--page:#0b0b0a} }
+:root[data-theme="dark"]{--page:#0b0b0a}
+body{background:var(--page)}
+section{padding-top:clamp(16px,2.4vw,24px)}
+main > section:first-of-type{padding-top:clamp(40px,6vw,72px)}
+.panel{position:relative; isolation:isolate; background:var(--bg); border:1px solid var(--line); border-radius:22px; padding:clamp(22px,4vw,44px);
+  transition:border-color .3s ease, box-shadow .3s ease}
+.panel + .panel{margin-top:clamp(16px,2.4vw,24px)}
+.panel::before{content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .35s ease;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%), color-mix(in srgb, var(--accent) 8%, transparent), transparent 62%)}
+.panel:hover{border-color:color-mix(in srgb, var(--ink) 18%, var(--line)); box-shadow:0 18px 40px -30px rgba(0,0,0,.35)}
+.panel:hover::before{opacity:1}
+.panel .label{display:inline-flex; align-items:center; gap:7px; width:max-content; padding:4px 11px 4px 8px; border:1px solid var(--line); border-radius:999px; font-size:.84rem; background:var(--page)}
+.li{width:16px; height:16px; flex:none; color:var(--ink)}
+.js .reveal{opacity:0; transform:translateY(22px)}
+.js .reveal.in{opacity:1; transform:none; transition:opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in .li{animation:pop .7s cubic-bezier(.3,1.6,.5,1) .25s both}
+.panel:hover .li{animation:wiggle .6s ease}
+@keyframes pop{0%{transform:scale(.3) rotate(-30deg)}100%{transform:none}}
+@keyframes wiggle{25%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
+/* boxed items inside panels */
+.bridge, .steps li{border-top:0; padding:18px; border-radius:16px; background:var(--page); transition:transform .25s ease, box-shadow .25s ease}
+.bridge:hover, .steps li:hover{transform:translateY(-3px); box-shadow:0 14px 26px -20px rgba(0,0,0,.45)}
+.bridges{gap:14px} .steps{gap:14px}
+.reveal.in .bic{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.reveal.in .bridge:nth-child(2) .bic{animation-delay:.12s} .reveal.in .bridge:nth-child(3) .bic{animation-delay:.24s}
+.bridge:hover .bic{animation:wiggle .6s ease}
+.steps .n{display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--bg); border:1px solid var(--line); transition:background .25s, color .25s}
+.steps li:hover .n{background:var(--ink); color:var(--bg)}
+.proj{transition:transform .25s ease}
+.proj:hover{transform:translateY(-3px)}
+.proj .media{transition:box-shadow .25s ease}
+.proj:hover .media{box-shadow:0 16px 30px -22px rgba(0,0,0,.5)}
+/* button and link icons */
+.btn .ic{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.btn[href="#work"]:hover .ic{transform:translateX(4px)}
+.btn[download]:hover .ic{animation:drop .7s ease}
+@keyframes drop{0%,100%{transform:none}40%{transform:translateY(3px)}70%{transform:translateY(-1px)}}
+.socials a svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.socials a:hover svg{transform:translateY(-3px) rotate(-8deg) scale(1.12)}
+.theme svg{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.theme:hover svg{transform:rotate(25deg)}
+.theme.spin svg{transform:rotate(200deg)}
+.brand b{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover b{transform:rotate(-10deg) scale(1.08)}
+.open::before{box-shadow:0 0 0 0 color-mix(in srgb, var(--good) 60%, transparent); animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb, var(--good) 55%, transparent)}80%,100%{box-shadow:0 0 0 7px transparent}}
+footer .vc::before{animation:ping 2.2s ease-out infinite}
+/* compact experience */
+.xp{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(20px,4vw,48px); align-items:start}
+.tl{list-style:none; margin:0; padding:0; position:relative}
+.tl::before{content:""; position:absolute; left:70px; top:8px; bottom:8px; width:1px; background:var(--line)}
+.tl li{display:grid; grid-template-columns:58px minmax(0,1fr); gap:34px; padding:9px 0; position:relative}
+.tl li::before{content:""; position:absolute; left:66px; top:15px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--ink); transform:scale(0); transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.reveal.in .tl li::before{transform:none}
+.reveal.in .tl li:nth-child(2)::before{transition-delay:.12s} .reveal.in .tl li:nth-child(3)::before{transition-delay:.24s} .reveal.in .tl li:nth-child(4)::before{transition-delay:.36s}
+.tl .when{font:500 .8rem var(--f-mono); color:var(--muted); padding-top:2px}
+.tl b{display:block; font-weight:500; font-size:.95rem}
+.tl span:not(.when){display:block; color:var(--muted); font-size:.9rem}
+.tools{padding:18px; border-radius:16px; background:var(--page)}
+.tools h3{font-size:.85rem; font-weight:500; color:var(--muted); margin-bottom:10px}
+.chips{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.chips li{font-size:.82rem; padding:4px 10px; border-radius:999px; background:var(--bg); border:1px solid var(--line); transition:transform .2s ease, border-color .2s}
+.chips li:hover{transform:translateY(-2px); border-color:var(--ink)}
+@media (max-width:820px){.xp{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1; transform:none}
+  .li,.bic,.btn .ic,.socials a svg,.theme svg,.brand b,.open::before,footer .vc::before,.bridge,.steps li,.proj,.chips li{animation:none!important; transition:none!important}
+  .tl li::before{transform:none}
+}
 </style>
 </head>
 <body>
@@ -270,9 +344,9 @@ section{padding-top:clamp(72px,10vw,128px)}
 @media (max-width:520px){.kv{grid-template-columns:1fr; gap:0} .kv dd{margin-bottom:8px}}
 </style>
 <section id="work">
-  <div class="wrap">
+  <div class="wrap"><div class="panel reveal">
     <div class="sec-head">
-      <span class="label">work</span>
+      <span class="label"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M9 8V5h6v3"/><path d="M4 13h16"/></svg>work</span>
       <h2>Products I've shipped, and the payments problems I'd solve next</h2>
       <p>The short version of each project. Open one for the problem, the data and what I'd measure.</p>
     </div>
@@ -549,7 +623,7 @@ section{padding-top:clamp(72px,10vw,128px)}
       </article>
     </div>
     <div class="seeall"><button type="button" class="btn ghost" id="seeAll">see all 14, including other things I built</button></div>
-  </div>
+  </div></div>
 </section>
 
 <!-- ============ WHY PRODUCT + PROCESS ============ -->
@@ -566,8 +640,8 @@ section{padding-top:clamp(72px,10vw,128px)}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
 </style>
 <section id="why">
-  <div class="wrap">
-    <div class="sec-head"><span class="label">why product</span><h2>Three things I bring that most PM candidates learn on the job</h2></div>
+  <div class="wrap"><div class="panel reveal">
+    <div class="sec-head"><span class="label"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/></svg>why product</span><h2>Three things I bring that most PM candidates learn on the job</h2></div>
     <div class="bridges">
       <div class="bridge">
         <svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg><div class="from">operations → product</div><h3>I know where processes break</h3>
@@ -583,14 +657,16 @@ section{padding-top:clamp(72px,10vw,128px)}
       </div>
     </div>
 
-    <div class="sec-head" style="margin-top:clamp(64px,9vw,104px)"><span class="label">how i work</span><h2>From a number in a report to something people can click</h2></div>
+    </div>
+    <div class="panel reveal" id="how">
+    <div class="sec-head"><span class="label"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h4a4 4 0 0 0 4-4v0a4 4 0 0 0-4-4h0a4 4 0 0 1-4-4V8"/></svg>how i work</span><h2>From a number in a report to something people can click</h2></div>
     <ol class="steps">
       <li><span class="n">01</span><h3>Find the signal</h3><p class="muted">Start with public data and one surprising number. Card base up 7.4%, spend per card down 5%.</p><a href="#work">3 dashboards</a></li>
       <li><span class="n">02</span><h3>Check it with people</h3><p class="muted">Write down what I believe, how I'll test it and what would change my mind.</p><a href="projects/card-pulse/index.html#discovery">Interview guide</a></li>
       <li><span class="n">03</span><h3>Prototype the fix</h3><p class="muted">Build the smallest clickable or working version and a task-based test plan.</p><a href="projects/complaint-radar/prototype.html">Dispute tracker prototype</a></li>
       <li><span class="n">04</span><h3>Measure it</h3><p class="muted">One north-star metric, input metrics and guardrails, queried from the data.</p><a href="sql/index.html">SQL workbench</a></li>
     </ol>
-  </div>
+  </div></div>
 </section>
 
 <!-- ============ CASE STUDIES anchor (cards live in Work, filtered) ============ -->
@@ -614,83 +690,19 @@ section{padding-top:clamp(72px,10vw,128px)}
 @media (max-width:520px){.toolkit{grid-template-columns:1fr}}
 </style>
 <section id="experience">
-  <div class="wrap">
-    <div class="sec-head"><span class="label">experience</span><h2>Where the product instincts came from</h2></div>
-    <div>
-      <div class="job">
-        <div class="when">Feb 2026 – Jun 2026</div>
-        <div>
-          <h3>Assistant Manager, Retail Operations · Axis Bank</h3>
-          <ul>
-            <li>Took about 50 client calls a day on credit-card EMI requests and queries, within quality benchmarks.</li>
-            <li>Processed and validated Loan-on-Product (LOP) cases linked to credit cards end to end, within defined SLAs.</li>
-            <li>Worked with credit, operations and service delivery teams to improve turnaround and client satisfaction.</li>
-            <li>Built MIS reports for leadership in advanced Excel and CRM tools.</li>
-          </ul>
-          <p class="pm">Product lens: requirements, compliance constraints, cross-functional delivery.</p>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when">Jul 2024 – Jan 2026</div>
-        <div>
-          <h3>Career break</h3>
-          <ul>
-            <li>Took time away for family and health reasons, and used it to upskill in product management, SQL and data analysis.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when">Apr 2022 – Jun 2024</div>
-        <div>
-          <h3>Customer Care Executive · iEnergizer</h3>
-          <ul>
-            <li>Managed 500+ customer interactions a month across email and phone with a 98% average quality-audit score.</li>
-            <li>Cut average response time by 30% by restructuring workflow priorities and channel allocation.</li>
-            <li>Kept audit-ready case histories in Zendesk and coordinated escalations with technical, billing and operations teams.</li>
-            <li>Mentored 7–8 associates on onboarding, process training and quality, and ranked among top CSAT performers.</li>
-          </ul>
-          <p class="pm">Product lens: user research, prioritisation, measuring outcomes.</p>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when">Graduated 2020</div>
-        <div>
-          <h3>B.Tech, Mechanical Engineering · GLA University, Mathura</h3>
-          <p class="pm">Product lens: systems thinking, specifications, testing.</p>
-        </div>
-      </div>
+  <div class="wrap"><div class="panel reveal">
+    <div class="sec-head"><span class="label"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>experience</span><h2>Where the product instincts came from</h2>
+      <p>The short version. Every detail is in my <a href="cv/Abhinav-Tarkar-CV.pdf" download>CV</a>.</p></div>
+    <div class="xp">
+      <ol class="tl">
+        <li><span class="when">2026</span><div><b>Assistant Manager, Retail Operations · Axis Bank</b><span>Credit-card EMI (Loan-on-Product) cases and about 50 client calls a day.</span></div></li>
+        <li><span class="when">2024–26</span><div><b>Career break</b><span>Family and health; upskilled in product, SQL and data.</span></div></li>
+        <li><span class="when">2022–24</span><div><b>Customer Care Executive · iEnergizer</b><span>500+ conversations a month, 98% quality score, response time down 30%.</span></div></li>
+        <li><span class="when">2020</span><div><b>B.Tech, Mechanical Engineering · GLA University</b></div></li>
+      </ol>
+      <div class="tools"><h3>toolkit</h3><ul class="chips"><li>Problem framing</li><li>User journeys</li><li>PRDs &amp; user stories</li><li>RICE prioritisation</li><li>SQL</li><li>Python</li><li>Excel &amp; MIS</li><li>KPI &amp; funnel metrics</li><li>Credit card lifecycle</li><li>Loan-on-Product (EMI)</li><li>RBI compliance basics</li><li>GST invoicing</li><li>Zendesk &amp; CRM</li><li>JavaScript &amp; Node.js</li><li>GitHub Pages &amp; Actions</li><li>Free AI APIs</li></ul></div>
     </div>
-
-    <div class="sec-head" style="margin-top:clamp(64px,9vw,104px)">
-      <span class="label">toolkit</span><h2>What I've used on the job or in these projects</h2>
-    </div>
-    <div class="toolkit">
-      <div><h3>Product</h3>
-        <div class="tk">Problem framing</div>
-        <div class="tk">User journey mapping</div>
-        <div class="tk">PRDs &amp; user stories</div>
-        <div class="tk">Prioritisation (RICE)</div>
-      </div>
-      <div><h3>Data</h3>
-        <div class="tk">SQL: joins, CTEs, window functions</div>
-        <div class="tk">Python, standard library</div>
-        <div class="tk">Advanced Excel &amp; MIS</div>
-        <div class="tk">KPI &amp; funnel metrics</div>
-      </div>
-      <div><h3>Domain</h3>
-        <div class="tk">Credit card lifecycle</div>
-        <div class="tk">Loan-on-Product (EMI)</div>
-        <div class="tk">RBI compliance basics</div>
-        <div class="tk">GST invoicing rules</div>
-      </div>
-      <div><h3>Tools</h3>
-        <div class="tk">Zendesk &amp; CRM</div>
-        <div class="tk">JavaScript, Node.js</div>
-        <div class="tk">GitHub Pages &amp; Actions</div>
-        <div class="tk">Free AI APIs</div>
-      </div>
-    </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- ============ FRAUD DESK (mini-game) ============ -->
@@ -722,10 +734,10 @@ section{padding-top:clamp(72px,10vw,128px)}
 @media (prefers-reduced-motion:reduce){.txn.swipe-ok,.txn.swipe-no{animation:none}}
 </style>
 <section id="play">
-  <div class="wrap">
+  <div class="wrap"><div class="panel reveal">
     <div class="desk">
       <div class="desk-intro">
-        <span class="label">take a break</span>
+        <span class="label"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>take a break</span>
         <h2>Fraud desk: approve or decline 8 card payments</h2>
         <p>Banks make this call millions of times a day. Read each payment, trust your gut, and see how a risk team would have called it.</p>
         <div class="desk-score" aria-live="polite"><span>score <b id="fdScore">0</b>/8</span><span>streak <b id="fdStreak">0</b></span></div>
@@ -733,7 +745,7 @@ section{padding-top:clamp(72px,10vw,128px)}
       </div>
       <div class="txn" id="fdCard" aria-live="polite"></div>
     </div>
-  </div>
+  </div></div>
 </section>
 <script>
 {
@@ -808,8 +820,8 @@ footer .end{display:flex; justify-content:space-between; gap:16px; flex-wrap:wra
 @media (max-width:900px){.contact{grid-template-columns:1fr}}
 </style>
 <section id="contact">
-  <div class="wrap">
-    <span class="label">say hi</span>
+  <div class="wrap"><div class="panel reveal">
+    <span class="label"><svg class="li" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>say hi</span>
     <div class="contact">
       <div>
         <h2>Hiring for payments, cards or banking product?</h2>
@@ -825,7 +837,7 @@ footer .end{display:flex; justify-content:space-between; gap:16px; flex-wrap:wra
         </div>
       </div>
     </div>
-  </div>
+  </div></div>
 </section>
 </main>
 
@@ -1065,6 +1077,18 @@ footer .end{display:flex; justify-content:space-between; gap:16px; flex-wrap:wra
   let counted=false; try{ counted=sessionStorage.getItem("visitCounted")==="1"; }catch(e){}
   fetch(API+(counted?"get/":"hit/")+KEY,{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject())
     .then(j=>{ try{ sessionStorage.setItem("visitCounted","1"); }catch(e){} showCount(j.value); }).catch(()=>{});
+}
+</script>
+<script>
+{
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const panels = [...document.querySelectorAll(".reveal")];
+  if(still || !("IntersectionObserver" in window)) panels.forEach(p=>p.classList.add("in"));
+  else { const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.12, rootMargin:"0px 0px -6% 0px"}); panels.forEach(p=>io.observe(p)); }
+  if(matchMedia("(pointer:fine)").matches){
+    document.querySelectorAll(".panel").forEach(p=>p.addEventListener("pointermove",e=>{ const r=p.getBoundingClientRect(); p.style.setProperty("--mx",(e.clientX-r.left)+"px"); p.style.setProperty("--my",(e.clientY-r.top)+"px"); }));
+  }
+  const tb=document.getElementById("themeBtn"); if(tb) tb.addEventListener("click",()=>{ tb.classList.remove("spin"); void tb.offsetWidth; tb.classList.add("spin"); setTimeout(()=>tb.classList.remove("spin"),600); });
 }
 </script>
 </body>
