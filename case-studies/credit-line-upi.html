@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Credit Line on UPI Case Study and PRDs</title>
+<meta name="description" content="Why Credit Line on UPI stalled, what a bank should build instead, and two PRDs for activation and EMI repayment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light}
+/* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
+  --accent:#2747d0; --accent-soft:#e3e8fb; --signal:#c77700; --signal-soft:#fbefd9; --good:#13795b;
+  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
+  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
+  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1040px; margin:0 auto}
+h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700}
+h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem); font-weight:650}
+h3{font-size:1.25rem; font-weight:650}
+p{margin:0; max-width:65ch}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+section{padding-block:var(--s8) 0}
+.sec-head{display:grid; gap:var(--s3); margin-bottom:var(--s6)}
+.chip{display:inline-flex; align-items:center; gap:.35em; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em;
+  padding:.2rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface); white-space:nowrap}
+.chip.work{border-color:transparent; background:var(--accent-soft); color:var(--accent)}
+.chip.learn{border-color:transparent; background:var(--signal-soft); color:var(--signal)}
+.btn{display:inline-flex; align-items:center; gap:.4rem; font:600 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
+  border:1px solid var(--accent); background:var(--accent); color:var(--bg); text-decoration:none; cursor:pointer}
+.btn.ghost{background:transparent; color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.chart{width:100%; height:auto; display:block}
+.chart text{fill:var(--muted); font-family:var(--f-mono); font-size:11px}
+.chart .grid{stroke:var(--line); stroke-width:1}
+.src{font-size:.8rem; color:var(--muted)}
+footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
+@media (prefers-reduced-motion: no-preference){ .rise{animation:rise .6s ease-out both} @keyframes rise{from{transform:translateY(8px)}to{transform:none}} }
+
+:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
+.back:hover{color:var(--ink)}
+</style>
+<style id="minimal-theme">
+/* Minimal paper & ink theme shared with the home page: overrides the tokens above.
+   Same fonts, quiet lowercase labels, no entrance animation. */
+:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
+  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --radius:8px; --subtle:#f4f3ef;
+  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c} }
+:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600; letter-spacing:-.02em}
+.eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
+table th{text-transform:lowercase; letter-spacing:0}
+/* ink instead of bright blue for text, numbers and buttons (blue stays in the charts) */
+body a{color:inherit; text-decoration-color:var(--line)}
+body a:hover{text-decoration-color:currentColor}
+body .kpi b{color:var(--ink); font-weight:500}
+body .btn{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:500}
+body .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+body .btn:hover{filter:none}
+body .btn.ghost:hover{border-color:var(--ink)}
+body .chip.work{background:var(--subtle); color:var(--ink)}
+body .answer{border-left-color:var(--ink); background:transparent}
+.rise{animation:none}
+a{text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html#cases">← Back to portfolio</a>
+  
+<style>
+.phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6); border-bottom:1px solid var(--line)}
+.phead .lede{font-size:1.12rem; color:var(--muted)}
+.answer{border-left:3px solid var(--accent); background:var(--accent-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
+.prose{display:grid; gap:var(--s4); padding-top:var(--s5)}
+.prose h2{margin-top:var(--s6)}
+.prose ul, .prose ol{margin:0; padding-left:1.2rem; display:grid; gap:var(--s2); max-width:68ch}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:.92rem; min-width:520px}
+th, td{text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+.src{font-size:.82rem; color:var(--muted)}
+</style>
+<style>
+.prose h3{margin-top:var(--s4)}
+.prd{display:grid; gap:var(--s4); padding:var(--s5); border:1px solid var(--line); border-radius:var(--radius); background:var(--surface)}
+.prd .eyebrow{margin-bottom:-.5rem}
+.flowwrap{overflow-x:auto}
+.flow{width:100%; max-width:760px; min-width:620px; display:block}
+.flow text{font-family:var(--f-body); fill:var(--ink); font-size:13px}
+.flow .sub{fill:var(--muted); font-size:11.5px}
+.flow .lbl{fill:var(--muted); font-size:11.5px}
+.flow .box{fill:none; stroke:var(--muted); stroke-width:1.25}
+.flow .emi{fill:var(--accent-soft); stroke:var(--accent); stroke-width:2}
+.flow .ok{fill:none; stroke:var(--good); stroke-width:2}
+.flow .warn{fill:var(--signal-soft); stroke:var(--signal); stroke-width:2}
+.flow .edge{fill:none; stroke:var(--muted); stroke-width:1.25}
+.flow marker path{fill:var(--muted)}
+</style>
+
+<header class="phead">
+  <div class="eyebrow">Case study + PRDs · Payments · Credit on UPI</div>
+  <h1>Credit Line on UPI: why it stalled, and what a bank should build instead</h1>
+  <p class="lede">RBI lets banks attach a pre-approved loan to a customer's UPI ID. Three years on, it carries a sliver of credit on UPI. What should a bank PM do with it?</p>
+</header>
+<div class="prose">
+  <p class="answer"><b>My answer:</b> stop selling it as a card without plastic. Launch an EMI-first credit line for the bank's own salaried customers who have no credit card, and make repayment automatic.</p>
+
+  <h2>What happened</h2>
+  <p>UPI handled 24.51 billion transactions worth ₹29.82 lakh crore in August 2026 (<a href="https://inc42.com/?p=572596">Inc42</a>). Credit Line on UPI (CLOU) is a tiny part of that.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Date</th><th>Event</th></tr></thead>
+    <tbody>
+      <tr><td>15 Oct 2026</td><td>0.4% MDR starts on bank-account UPI payments to merchants above ₹2,000. Credit-linked UPI (RuPay cards and credit lines) is excluded (<a href="https://inc42.com/?p=572596">Inc42</a>)</td></tr>
+      <tr><td>Oct 2025</td><td>CLOU estimated at about ₹500 crore a month in 2024; one major private lender has since paused it (<a href="https://www.business-standard.com/finance/news/unclear-guidelines-hold-back-growth-of-credit-line-on-upi-since-launch-125100500501_1.html">Business Standard</a>)</td></tr>
+      <tr><td>12 Feb 2025</td><td>RBI extends CLOU to small finance banks; customers must give explicit prior consent (<a href="https://www.business-standard.com/finance/personal-finance/rbi-allows-pre-approved-credit-lines-on-upi-from-small-finance-banks-125021300938_1.html">Business Standard</a>)</td></tr>
+      <tr><td>Aug 2024</td><td>Seven banks live: Axis, HDFC, ICICI, Indian Bank, Karnataka Bank, PNB and SBI. CLOU is ₹100–200 crore of ₹10,000 crore in UPI credit, per NPCI's CEO (<a href="https://www.outlookbusiness.com/start-up/news/credit-cannibalism">Outlook Business</a>)</td></tr>
+      <tr><td>Apr 2024</td><td>NPCI weighs a 1–1.2% interchange for CLOU, below the 1.8–2% typical for cards; none defined yet (<a href="https://www.business-standard.com/amp/finance/news/npci-likely-to-look-at-1-1-2-interchange-fee-for-credit-line-on-upi-124042900801_1.html">Business Standard</a>)</td></tr>
+      <tr><td>Sep 2023</td><td>RBI introduces credit lines on UPI for banks and UPI apps</td></tr>
+      <tr><td>2022</td><td>RuPay credit cards allowed on UPI</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>The structural problem</h2>
+  <ul>
+    <li><b>No product identity.</b> Banks can't tell if CLOU is a credit card or a personal loan, and each follows different RBI rules.</li>
+    <li><b>Unclear bureau reporting.</b> Risk teams stay cautious until usage reporting is settled.</li>
+    <li><b>Weak economics.</b> No settled interchange and no established revenue or recovery system. Most banks offer it free through apps like Google Pay, Paytm and Navi.</li>
+    <li><b>Its sibling wins the same job.</b> A RuPay credit card on UPI also pays at any QR, earns rewards and has clear economics. RuPay carries 98–99% of credit on UPI.</li>
+  </ul>
+  <p>The opening: CLOU loses when it copies the card. It can win where a card doesn't fit: customers without a card, small tickets, and spends people want to repay in instalments.</p>
+
+  <h2>Who it is for</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Segment</th><th>Job to be done</th><th>Why CLOU fits better than a card</th></tr></thead>
+    <tbody>
+      <tr><td>New-to-credit salaried customers</td><td>"Cover a mid-month shortfall without borrowing from friends."</td><td>No card application, no plastic, works in the UPI app they already use</td></tr>
+      <tr><td>Card-eligible customers who never applied</td><td>"Buy something now and pay it off over a few months."</td><td>EMI-first design and no annual fee lower the commitment</td></tr>
+      <tr><td>Thin-file customers</td><td>"Build a credit score with small, safe borrowing."</td><td>Small limits that grow with on-time repayment</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Segments are hypotheses for discovery. The bank already sees these customers' salary credits, so it can pre-approve them without a new application.</p>
+
+  <h2>Options</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Option</th><th>Upside</th><th>Downside</th></tr></thead>
+    <tbody>
+      <tr><td>Fold into RuPay on UPI (virtual card)</td><td>Clear rules and card economics</td><td>Excludes customers who don't qualify for or want a card</td></tr>
+      <tr><td><b>EMI-first line for own customers</b></td><td>Clear use case, interest-led revenue, uses data the bank already has</td><td>Needs strong collections and clear bureau reporting</td></tr>
+      <tr><td>Pay-later at checkout via UPI apps</td><td>Fast reach</td><td>Partner owns the relationship and part of the margin</td></tr>
+      <tr><td>Pause CLOU</td><td>No new risk</td><td>Cedes small-ticket credit to fintech lenders</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>My recommendation</h2>
+  <p>Run a 6-month pilot of the EMI-first line. It reaches customers the card business doesn't, so it adds revenue instead of moving it. Money comes from interest, not merchant fees: the new UPI MDR doesn't apply, and any future interchange is upside.</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Metric</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>Monthly active credit-line users who repaid their last due on time</td><td>North star</td></tr>
+      <tr><td>90-day delinquency rate</td><td>Guardrail</td></tr>
+      <tr><td>Complaints per 10,000 active users</td><td>Guardrail</td></tr>
+      <tr><td>Share of spend moving away from the bank's own RuPay cards</td><td>Guardrail</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>PRD 1: Activation and first use</h2>
+  <div class="prd">
+    <div class="eyebrow">Goal</div>
+    <p>A pre-approved customer goes from seeing the offer to a first UPI payment on credit in one session, in under 5 minutes, with the cost understood up front.</p>
+    <div class="eyebrow">Problem</div>
+    <p>Today CLOU sits inside UPI apps as a free, unexplained option. Customers don't know it exists, what it costs, or how it differs from their bank balance.</p>
+    <div class="eyebrow">User flow</div>
+    <ol>
+      <li>Pre-approved offer in the bank's app, with the limit and cost in one line.</li>
+      <li>One-screen key fact statement: interest, fees and an EMI example in rupees.</li>
+      <li>Explicit consent, plus a quick e-KYC check if needed.</li>
+      <li>Separate UPI PIN for the credit line.</li>
+      <li>The line appears in UPI apps, clearly labelled "Credit line", with the bank account as default.</li>
+      <li>After paying: amount used, limit left and due date.</li>
+    </ol>
+    <div class="eyebrow">Requirements</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>A1</td><td>Show the offer only to customers who pass pre-approval rules</td><td>Must</td></tr>
+        <tr><td>A2</td><td>One-screen key fact statement before consent, with an EMI example</td><td>Must</td></tr>
+        <tr><td>A3</td><td>Record explicit consent with time and version of terms</td><td>Must</td></tr>
+        <tr><td>A4</td><td>Separate UPI PIN for the credit line</td><td>Must</td></tr>
+        <tr><td>A5</td><td>Credit line labelled differently from the bank account on every payment screen</td><td>Must</td></tr>
+        <tr><td>A6</td><td>Receipt shows limit used, limit left and due date</td><td>Must</td></tr>
+        <tr><td>A7</td><td>One first-spend nudge after 3 days with no spend</td><td>Should</td></tr>
+        <tr><td>A8</td><td>Limit increase offer after 3 on-time repayments</td><td>Could</td></tr>
+      </tbody>
+    </table></div>
+    <div class="eyebrow">Success metrics (proposed pilot targets)</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>Offer-to-activation rate</td><td class="num">15%</td></tr>
+        <tr><td>First spend within 7 days of activation</td><td class="num">60%</td></tr>
+        <tr><td>Payments reported as made from the wrong source</td><td class="num">&lt;0.5%</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h2>PRD 2: EMI conversion and repayment</h2>
+  <div class="prd">
+    <div class="eyebrow">Goal</div>
+    <p>Every spend is repaid on time, in full or as EMIs the customer chose, with auto-debit doing the work.</p>
+    <div class="eyebrow">Problem</div>
+    <p>At Axis Bank I took about 50 client calls a day on credit-card EMI requests and queries. Converting a purchase to EMI often needed a call or a manual request. If CLOU copies that, it loses its main reason to exist.</p>
+    <div class="flowwrap"><svg class="flow" viewBox="0 0 760 270" role="img" aria-label="Every spend is repaid by auto-debit, in full or as EMIs">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+      <text x="24" y="30" style="font-size:15px;font-weight:600">Every spend is repaid by auto-debit, in full or as EMIs</text>
+      <g class="edge" marker-end="url(#arr)">
+        <path d="M174 90H208" marker-end="url(#arr)"/><path d="M358 90H392" marker-end="url(#arr)"/><path d="M542 90H576" marker-end="url(#arr)"/>
+        <path d="M99 118V192" marker-end="url(#arr)"/><path d="M174 220H283V118" marker-end="url(#arr)"/>
+        <path d="M467 118V192" marker-end="url(#arr)"/><path d="M542 220H576" marker-end="url(#arr)"/>
+      </g>
+      <rect class="box" x="24" y="62" width="150" height="56" rx="8"/><text x="99" y="86" text-anchor="middle" font-weight="600">UPI spend</text><text class="sub" x="99" y="104" text-anchor="middle">on the credit line</text>
+      <rect class="box" x="208" y="62" width="150" height="56" rx="8"/><text x="283" y="86" text-anchor="middle" font-weight="600">Monthly statement</text><text class="sub" x="283" y="104" text-anchor="middle">spends + EMI dues</text>
+      <rect class="box" x="392" y="62" width="150" height="56" rx="8"/><text x="467" y="86" text-anchor="middle" font-weight="600">Auto-debit</text><text class="sub" x="467" y="104" text-anchor="middle">on the due date</text>
+      <rect class="ok" x="576" y="62" width="150" height="56" rx="8"/><text x="651" y="86" text-anchor="middle" font-weight="600">Paid</text><text class="sub" x="651" y="104" text-anchor="middle">limit restored</text>
+      <rect class="emi" x="24" y="192" width="150" height="56" rx="8"/><text x="99" y="216" text-anchor="middle" font-weight="600">Convert to EMI</text><text class="sub" x="99" y="234" text-anchor="middle">within 30 days</text>
+      <rect class="box" x="392" y="192" width="150" height="56" rx="8"/><text x="467" y="216" text-anchor="middle" font-weight="600">Debit fails</text><text class="sub" x="467" y="234" text-anchor="middle">reminders sent</text>
+      <rect class="warn" x="576" y="192" width="150" height="56" rx="8"/><text x="651" y="216" text-anchor="middle" font-weight="600">Past due</text><text class="sub" x="651" y="234" text-anchor="middle">after 3 days</text>
+      <text class="lbl" x="107" y="159">optional</text><text class="lbl" x="220" y="212" text-anchor="middle">EMIs billed</text><text class="lbl" x="475" y="159">low balance</text>
+    </svg></div>
+    <div class="eyebrow">Requirements</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td>E1</td><td>Any spend of ₹2,000 or more can be converted to EMI within 30 days</td><td>Must</td></tr>
+        <tr><td>E2</td><td>Show each tenure (3, 6, 9, 12 months) with monthly amount, total interest and any fee before confirming</td><td>Must</td></tr>
+        <tr><td>E3</td><td>One-tap conversion in the bank app and UPI app, no call or form</td><td>Must</td></tr>
+        <tr><td>E4</td><td>Auto-debit from the linked savings account, set up during activation; customer picks the date</td><td>Must</td></tr>
+        <tr><td>E5</td><td>Reminders 5 days and 1 day before the due date, and on it</td><td>Must</td></tr>
+        <tr><td>E6</td><td>Past due and late fees only after the 3-day window card rules use from 1 April 2027, unless compliance classifies CLOU as a loan</td><td>Must</td></tr>
+        <tr><td>E7</td><td>Pre-close an EMI any time, with any charge shown first</td><td>Should</td></tr>
+        <tr><td>E8</td><td>Ops view of failed conversions and failed debits, with reason codes</td><td>Should</td></tr>
+      </tbody>
+    </table></div>
+    <div class="eyebrow">Success metrics (proposed pilot targets)</div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td>Value converted to EMI / value of eligible spends</td><td class="num">20%</td></tr>
+        <tr><td>Activated users with auto-debit on</td><td class="num">90%</td></tr>
+        <tr><td>Dues paid by the due date</td><td class="num">97%</td></tr>
+        <tr><td>EMI complaints per 10,000 active users a month</td><td class="num">&lt;5</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h2>Risks and discovery plan</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+    <tbody>
+      <tr><td>RBI classifies CLOU differently from the bank's assumption</td><td>Compliance sign-off before launch; fee rules kept configurable</td></tr>
+      <tr><td>New-to-credit users default more than modelled</td><td>Small starting limits, raised only after on-time repayments</td></tr>
+      <tr><td>Card-eligible customers pick CLOU over a RuPay card</td><td>Track the guardrail; offer strong repayers a card upgrade</td></tr>
+      <tr><td>Customers pay from credit by mistake</td><td>Clear labels on every payment screen; bank account as default</td></tr>
+    </tbody>
+  </table></div>
+  <ol>
+    <li>Interview 10 salaried customers without a credit card about mid-month shortfalls.</li>
+    <li>Interview 5 current credit-line users about why they activated and what confused them.</li>
+    <li>Test the key fact statement with 5 users: can they state the monthly EMI and total cost?</li>
+    <li>Review card EMI request data for common tenures, ticket sizes and failure reasons.</li>
+    <li>Agree pilot loss limits and bureau reporting with risk and compliance.</li>
+  </ol>
+  <p class="src">This case study uses public reporting only and is my own analysis. Pilot targets are proposals to validate, not industry benchmarks. It does not reflect any bank's or NPCI's plans.</p>
+</div>
+
+  <footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample and public data only.</p></footer>
+</div>
+</body>
+</html>

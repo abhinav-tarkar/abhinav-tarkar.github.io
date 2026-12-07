@@ -41,6 +41,7 @@ Built and tested, not deployed yet:
 
 ## Case studies
 
+- [Credit Line on UPI](case-studies/credit-line-upi.html): why it stalled, what a bank should build instead, and two PRDs (activation, EMI repayment).
 - [CRED](case-studies/cred.html): can a rewards app for good borrowers become a profitable lender?
 - [American Express in India](case-studies/amex-india.html): winning premium customers in a UPI-first market.
 
