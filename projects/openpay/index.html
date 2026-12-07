@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenPay</title>
+<meta name="description" content="OpenPay: an open-source payment gateway I designed and built, with a double-entry ledger, a drop-in checkout, UPI, card and NetBanking simulators, signed webhooks, settlements and a merchant dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light}
+:root{
+  --bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
+  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --subtle:#f4f3ef; --radius:8px;
+  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c; color-scheme:dark} }
+:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0; -webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1040px; margin:0 auto}
+h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.02em; font-weight:600}
+h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem)}
+h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem)}
+h3{font-size:1.05rem}
+p{margin:0; max-width:65ch}
+a{color:inherit; text-underline-offset:3px; text-decoration-color:var(--line)}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+.eyebrow{color:var(--muted); font-size:.9rem}
+.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
+.back:hover{color:var(--ink)}
+.phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6); border-bottom:1px solid var(--line)}
+.phead .lede{font-size:1.12rem; color:var(--muted)}
+.btn{display:inline-flex; align-items:center; gap:.4rem; font:500 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
+  border:1px solid var(--ink); background:var(--ink); color:var(--bg); text-decoration:none}
+.btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.links{display:flex; gap:var(--s3); flex-wrap:wrap}
+.kpis{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:var(--s5); padding-block:var(--s6)}
+.kpi{display:grid; gap:var(--s1); align-content:start}
+.kpi b{font-family:var(--f-mono); font-size:1.7rem; font-weight:500; line-height:1.1; font-variant-numeric:tabular-nums}
+.kpi span{font-size:.86rem; color:var(--muted)}
+.hero img{width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:var(--radius)}
+.src{font-size:.8rem; color:var(--muted); margin-top:var(--s2)}
+section{padding-top:var(--s7)}
+.prose{display:grid; gap:var(--s4)}
+.prose h2{margin-top:var(--s7)}
+.prose ul{margin:0; padding-left:1.2rem; display:grid; gap:var(--s2); max-width:68ch}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:var(--s5); display:grid; gap:var(--s3); min-width:0}
+.feat{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:var(--s4); margin-top:var(--s5)}
+.feat .panel p, .decisions .panel p{font-size:.94rem; color:var(--muted)}
+.decisions{display:grid; gap:var(--s4); margin-top:var(--s5)}
+.shots{display:grid; grid-template-columns:1fr 1fr; gap:var(--s4)}
+.shots figure{margin:0; display:grid; gap:var(--s2)}
+.shots img{width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:8px; background:var(--surface)}
+.shots figcaption{font-size:.85rem; color:var(--muted)}
+.tablewrap{overflow-x:auto; margin-top:var(--s4)}
+table{border-collapse:collapse; width:100%; font-size:.92rem; min-width:560px}
+th, td{text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-size:.8rem; color:var(--muted); font-weight:500}
+td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+.callout{border-left:3px solid var(--signal); background:var(--signal-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
+code{font-family:var(--f-mono); font-size:.88em}
+pre.code{margin:var(--s4) 0 0; overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:var(--s4); font:.85rem/1.6 var(--f-mono)}
+footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
+@media (max-width:760px){ .shots{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../../index.html">← Back to portfolio</a>
+  <header class="phead">
+    <div class="eyebrow">Built and released · Free and open source</div>
+    <h1>OpenPay: an open-source payment gateway, from checkout to settlement</h1>
+    <p class="lede">Payment gateways look simple from the outside: a checkout opens and the money arrives. Inside, they're a ledger that must never lose a paisa, a state machine that must never skip a step, and retries that must never charge twice. I designed and built a complete gateway to show how those pieces fit together. It's free to run and open source, and every payment goes through a built-in bank simulator, so no real money moves.</p>
+    <div class="links"><a class="btn" href="https://github.com/abhinav-tarkar/openpay">View the code on GitHub</a><a class="btn ghost" href="#run">Run it in two commands</a></div>
+  </header>
+
+  <div class="kpis">
+    <div class="kpi"><b>16</b><span>end-to-end tests against real PostgreSQL and Redis</span></div>
+    <div class="kpi"><b>3</b><span>payment methods simulated: UPI, cards with 3-D Secure, NetBanking</span></div>
+    <div class="kpi"><b>3.8 KB</b><span>drop-in <code>checkout.js</code> a merchant adds with one script tag</span></div>
+    <div class="kpi"><b>₹0</b><span>to run: no paid services or API keys, MIT licence</span></div>
+  </div>
+
+  <figure class="hero" style="margin:0"><img src="demo.jpg" alt="OpenPay merchant dashboard: gross payment volume, success rate, fees and unsettled balance, with a daily volume chart and payment-method mix" width="1440" height="900"></figure>
+  <p class="src">The merchant dashboard on seeded test data: volume, success rate, fees and the balance waiting to settle.</p>
+
+  <div class="prose">
+    <h2>The problem</h2>
+    <ul>
+      <li><b>Money bugs are silent.</b> A balance stored as a single number can drift after a retry, a race or a manual fix, and nothing shows where the difference came from.</li>
+      <li><b>Networks retry.</b> If a phone drops the connection after a customer taps Pay, the app sends the request again. Without protection, the customer is charged twice.</li>
+      <li><b>Learning the rails is hard.</b> Real UPI, card and bank networks need RBI authorisation and PCI-DSS certification, so most people building on payments never see how a gateway works end to end.</li>
+    </ul>
+
+    <h2>What I built</h2>
+  </div>
+  <div class="feat">
+    <div class="panel"><h3>Drop-in checkout</h3><p>One script tag opens a secure checkout window with UPI QR and UPI ID, cards and NetBanking. The merchant gets a signed payment ID back and verifies it on their server.</p></div>
+    <div class="panel"><h3>Bank simulators</h3><p>A simulated UPI app to approve or decline, a 3-D Secure OTP page, and fictional banks for NetBanking. Each sends back a signed response, and the gateway rejects forged ones.</p></div>
+    <div class="panel"><h3>Double-entry ledger</h3><p>Every capture, refund and settlement is a balanced set of debits and credits. Balances are added up from the entries, never stored, so every rupee can be traced.</p></div>
+    <div class="panel"><h3>Merchant dashboard</h3><p>Volume and success rate by method, a searchable transactions list with full timelines, one-click full or partial refunds, payment links, and test and live modes kept apart.</p></div>
+    <div class="panel"><h3>Webhooks that arrive</h3><p>Seven signed events, retried with growing delays if the merchant's server is down, with a log of every attempt and a manual retry button.</p></div>
+    <div class="panel"><h3>Settlements</h3><p>Funds move from the unsettled pool to the merchant's bank on a T+1 schedule or on demand, with downloadable CSV and JSON statements.</p></div>
+  </div>
+
+  <section>
+    <div class="shots">
+      <figure><img src="shots/checkout.jpg" alt="Checkout window on a demo merchant site, card tab with test card numbers" loading="lazy" width="1440" height="900"><figcaption>The checkout on a demo merchant site, with test cards in test mode.</figcaption></figure>
+      <figure><img src="shots/acs.jpg" alt="Simulated 3-D Secure OTP page inside the checkout" loading="lazy" width="1440" height="900"><figcaption>The card issuer's 3-D Secure step, simulated.</figcaption></figure>
+      <figure><img src="shots/upi.jpg" alt="UPI QR code in the checkout, waiting for the customer to approve" loading="lazy" width="1440" height="900"><figcaption>UPI QR with a countdown while the customer approves.</figcaption></figure>
+      <figure><img src="shots/drawer.jpg" alt="Payment detail with fee breakup, refund actions and timeline" loading="lazy" width="1440" height="900"><figcaption>Each payment shows its fee breakup, refunds and full timeline.</figcaption></figure>
+      <figure><img src="shots/ledger.jpg" alt="Ledger journal showing balanced debit and credit entries" loading="lazy" width="1440" height="900"><figcaption>The ledger: every movement is a balanced journal entry.</figcaption></figure>
+      <figure><img src="shots/webhooks.jpg" alt="Webhook endpoints and delivery logs with retry buttons" loading="lazy" width="1440" height="900"><figcaption>Webhook delivery logs with manual retry.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>Where a ₹500 payment goes</h2>
+    <p>A 2% platform fee and 18% GST on that fee, recorded as one balanced entry the moment the payment is captured:</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Account</th><th>Type</th><th style="text-align:right">Debit</th><th style="text-align:right">Credit</th></tr></thead>
+    <tbody>
+      <tr><td>Nodal / escrow account</td><td>asset</td><td class="num">₹500.00</td><td class="num"></td></tr>
+      <tr><td>Unsettled merchant pool</td><td>owed to merchant</td><td class="num"></td><td class="num">₹488.20</td></tr>
+      <tr><td>Platform fee revenue (2%)</td><td>revenue</td><td class="num"></td><td class="num">₹10.00</td></tr>
+      <tr><td>GST payable (18% of fee)</td><td>owed to government</td><td class="num"></td><td class="num">₹1.80</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="prose">
+    <h2>Product decisions</h2>
+  </div>
+  <div class="decisions">
+    <div class="panel"><h3>Let the database refuse bad money</h3><p>Application code has bugs, so the rules also live in PostgreSQL. The database rejects any ledger entry that doesn't balance, any edit or deletion of past entries, and any payment that skips a state, such as going from failed back to captured. Even a mistaken manual query can't break the books.</p></div>
+    <div class="panel"><h3>Make retries safe by design</h3><p>Every request that moves money accepts an idempotency key. A retry with the same key gets the original answer back instead of a second charge. In the tests, six refunds fired at the same payment at once produce exactly the three the balance allows.</p></div>
+    <div class="panel"><h3>Simulate the bank, never imitate one</h3><p>The NetBanking simulator uses fictional banks and asks for no password, so it can't be reused to imitate a real bank's login page. Every simulator page says plainly that no real money moves.</p></div>
+    <div class="panel"><h3>Ship no default secrets</h3><p>A setup script generates fresh random secrets for every installation, Docker refuses to start without them, and the server refuses placeholder values in production. Card numbers and CVVs are checked and then discarded, never stored.</p></div>
+  </div>
+
+  <div class="prose">
+    <h2>How it's built</h2>
+    <ul>
+      <li>A TypeScript API on Fastify, with PostgreSQL for orders, payments and the ledger, and Valkey (the open-source Redis) for idempotency keys, rate limits and job queues.</li>
+      <li>A background worker on BullMQ for webhook retries, the daily T+1 settlement batch and expiring abandoned payments.</li>
+      <li>A Next.js merchant dashboard with Tailwind, Radix and Recharts, plus a sample merchant store that shows the full integration.</li>
+      <li>Every API response and webhook is signed with HMAC-SHA256, and API-key secrets are hashed and encrypted at rest.</li>
+    </ul>
+    <div class="callout"><p><b>No real money moves.</b> Connecting real payment rails needs RBI authorisation and PCI-DSS certification. OpenPay is built for learning, prototyping and as a foundation to connect a licensed payment processor to later.</p></div>
+
+    <h2 id="run">Run it yourself</h2>
+    <p>You need Docker. Then open the dashboard at localhost:3001 (sign in as <code>demo@openpay.dev</code> / <code>demo12345</code>) and the demo store at localhost:4000.</p>
+  </div>
+  <pre class="code">git clone https://github.com/abhinav-tarkar/openpay.git
+cd openpay
+./scripts/setup.sh          # generates .env with random secrets
+docker compose up --build</pre>
+
+  <footer>OpenPay is free and open source under the MIT licence. <a href="https://github.com/abhinav-tarkar/openpay">Source code on GitHub</a>.</footer>
+</div>
+</body>
+</html>
