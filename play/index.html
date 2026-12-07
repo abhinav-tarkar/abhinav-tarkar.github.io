@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud desk · approve or decline 8 card payments · Abhinav Tarkar</title>
+<meta name="description" content="A 1-minute game: approve or decline 8 card payments and see how a bank's risk team would have called them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b5cf6'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='32' font-weight='700' text-anchor='middle' fill='white'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<style>
+:root{--font:"Geist",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--grad:linear-gradient(110deg,#4f6bff,#8b5cf6 55%,#f59e0b);--ease:cubic-bezier(.2,.8,.2,1)}
+[data-theme="dark"]{--bg:#07080c;--panel:#0e1017;--panel2:#141722;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#f4f5f8;--muted:#a3a9b7;--dim:#6f7686;--ok:#34d399;--no:#f87171;color-scheme:dark}
+[data-theme="light"]{--bg:#fafafc;--panel:#fff;--panel2:#f3f4f8;--line:rgba(15,18,30,.08);--line2:rgba(15,18,30,.14);--ink:#0b0d14;--muted:#545b6b;--dim:#8a90a0;--ok:#059669;--no:#dc2626;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:-30% -10% auto;height:80%;background:radial-gradient(40% 50% at 70% 20%,rgba(79,107,255,.35),transparent),radial-gradient(35% 45% at 85% 40%,rgba(139,92,246,.3),transparent);filter:blur(60px);z-index:-1;opacity:.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1000px,100% - 40px);margin-inline:auto}
+header{padding:24px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.back{color:var(--muted);font-size:15px}.back:hover{color:var(--ink)}
+main{flex:1;display:flex;align-items:center;padding:20px 0 60px}
+.desk{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+.label{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:14px}
+h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.04em;line-height:1.04;font-weight:600}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.desk-intro p{color:var(--muted);margin-top:16px;font-size:17px;max-width:26em}
+.desk-score{display:flex;gap:20px;margin-top:28px;font-family:var(--mono);font-size:14px;color:var(--muted)}
+.desk-score b{color:var(--ink);font-size:18px}
+.desk-progress{display:flex;gap:6px;margin-top:16px}
+.desk-progress i{flex:1;height:6px;border-radius:99px;background:var(--line2);transition:background .3s}
+.desk-progress i.now{background:var(--ink)}.desk-progress i.ok{background:var(--ok)}.desk-progress i.no{background:var(--no)}
+.txn{border:1px solid var(--line2);border-radius:24px;background:var(--panel);padding:30px;display:flex;flex-direction:column;gap:18px;box-shadow:0 40px 80px -40px rgba(60,40,160,.5)}
+.txn-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.txn-merchant{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.txn-amt{font-family:var(--mono);font-size:22px;font-weight:500}
+.txn-meta{display:grid;grid-template-columns:74px 1fr;gap:8px 14px;font-size:15.5px}
+.txn-meta dt{color:var(--dim);font-family:var(--mono);font-size:13px;padding-top:2px}
+.txn-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;font:inherit;font-weight:500;cursor:pointer;border:0;background:var(--ink);color:var(--bg);transition:transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn.decline{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.kbd{font-family:var(--mono);font-size:11px;opacity:.6;border:1px solid currentColor;border-radius:5px;padding:0 5px}
+.verdict{padding:14px 16px;border-radius:14px;font-size:15.5px;border:1px solid}
+.verdict.ok{border-color:color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.verdict.no{border-color:color-mix(in srgb,var(--no) 40%,transparent);background:color-mix(in srgb,var(--no) 10%,transparent)}
+.txn .label{margin:0}
+.swipe-ok{animation:ok .5s var(--ease)}.swipe-no{animation:no .45s var(--ease)}
+@keyframes ok{40%{transform:scale(1.015)}}
+@keyframes no{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+:focus-visible{outline:2px solid #8b5cf6;outline-offset:3px}
+@media (max-width:800px){.desk{grid-template-columns:1fr;gap:28px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="back" href="../">← Abhinav Tarkar</a><a class="back" href="../#contact">Contact</a></div></header>
+<main><div class="wrap">
+  <div class="desk">
+    <div class="desk-intro">
+      <span class="label">Fraud desk · 1 minute</span>
+      <h1>Approve or decline <span>8 card payments.</span></h1>
+      <p>Banks make this call millions of times a day. Trust your gut, then see how a risk team would have called it. Keys: A to approve, D to decline.</p>
+      <div class="desk-score" aria-live="polite"><span>score <b id="fdScore">0</b>/8</span><span>streak <b id="fdStreak">0</b></span></div>
+      <div class="desk-progress" id="fdProgress" aria-hidden="true"></div>
+    </div>
+    <div class="txn" id="fdCard" aria-live="polite"></div>
+  </div>
+</div></main>
+<script>
+{
+  const T=[
+    {m:"Swiggy",amt:"₹386",when:"Tue, 8:42 pm",where:"Noida",how:"Saved phone, UPI on credit card",fraud:false,why:"Small, local, usual device and a usual time. Nothing unusual about this one."},
+    {m:"Electronics store",amt:"₹49,999",when:"Sun, 3:12 am",where:"Dubai, UAE",how:"New device, 2 minutes after a ₹1 test charge",fraud:true,why:"A ₹1 test charge, then a big buy abroad at 3 am on a new device is a classic card-testing pattern."},
+    {m:"Electricity bill",amt:"₹2,140",when:"1st of the month, 7:00 am",where:"Online",how:"UPI AutoPay mandate set up last year",fraud:false,why:"A recurring mandate the customer approved, same amount range as every month."},
+    {m:"Gift cards x 5",amt:"₹10,000 each",when:"Fri, 11:05 pm",where:"Online",how:"5 orders in 4 minutes, delivery email changed today",fraud:true,why:"Gift cards are easy to resell. Many in minutes, right after the email changed, points to account takeover."},
+    {m:"IRCTC",amt:"₹1,865",when:"Thu, 11:58 pm",where:"Noida",how:"Saved phone, same card as always",fraud:false,why:"Late, but a normal train ticket on the usual device. Booking near midnight is common in India."},
+    {m:"verify-kyc-update",amt:"₹1",when:"Mon, 2:30 pm",where:"Online",how:"Right after the customer tapped a link in an SMS",fraud:true,why:"Banks never ask for KYC through a ₹1 payment on a link. This is phishing that tests whether the card works."},
+    {m:"Flipkart",amt:"₹23,499",when:"Sat, 1:10 pm",where:"Online",how:"Usual device, delivery to home address, converted to EMI",fraud:false,why:"Bigger than usual, but the device, address and EMI choice all match a planned purchase."},
+    {m:"Petrol pump, then a jeweller",amt:"₹1,200, then ₹82,000",when:"Wed, 6:40 pm and 7:00 pm",where:"Mumbai, then Kolkata",how:"Physical card swiped in both places",fraud:true,why:"Mumbai to Kolkata in 20 minutes is impossible. One of these swipes used a cloned card."}
+  ];
+  const card=document.getElementById("fdCard"), prog=document.getElementById("fdProgress"),
+        sEl=document.getElementById("fdScore"), kEl=document.getElementById("fdStreak");
+  let i=0, score=0, streak=0, answered=false, results=[];
+  const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const bar=()=>{prog.innerHTML=T.map((_,k)=>`<i class="${k<results.length?(results[k]?"ok":"no"):(k===i?"now":"")}"></i>`).join("");};
+  const show=()=>{
+    answered=false; const t=T[i]; bar();
+    card.innerHTML=`<div class="txn-top"><span class="txn-merchant">${esc(t.m)}</span><span class="txn-amt">${esc(t.amt)}</span></div>
+      <dl class="txn-meta"><dt>When</dt><dd>${esc(t.when)}</dd><dt>Where</dt><dd>${esc(t.where)}</dd><dt>Signal</dt><dd>${esc(t.how)}</dd></dl>
+      <div class="txn-actions"><button class="btn" type="button" data-a="approve">Approve<span class="kbd">A</span></button><button class="btn decline" type="button" data-a="decline">Decline<span class="kbd">D</span></button></div>
+      <span class="label" style="margin:0">payment ${i+1} of ${T.length}</span>`;
+  };
+  const answer=a=>{
+    if(answered) return; answered=true; const t=T[i], right=(a==="decline")===t.fraud;
+    results.push(right); if(right){score++;streak++;}else streak=0; sEl.textContent=score; kEl.textContent=streak;
+    card.classList.remove("swipe-ok","swipe-no"); void card.offsetWidth; card.classList.add(right?"swipe-ok":"swipe-no");
+    const last=i===T.length-1;
+    card.querySelector(".txn-actions").outerHTML=`<p class="verdict ${right?"ok":"no"}"><b>${right?"Good call.":"Not quite."}</b> ${t.fraud?"This was fraud.":"This was genuine."} ${esc(t.why)}</p>
+      <div class="txn-actions"><button class="btn" type="button" data-a="${last?"done":"next"}">${last?"See my score":"Next payment"}</button></div>`;
+    card.querySelector("[data-a]").focus({preventScroll:true}); bar();
+  };
+  const finish=()=>{
+    bar(); const msg=score===8?"Perfect desk. A risk team would hire you.":score>=6?"Sharp instincts. You'd catch most of the fraud and annoy few genuine customers.":score>=4?"Not bad. The patterns are learnable: new device, odd hour, impossible travel.":"Fraud is sneaky. Try again and watch the device, timing and location.";
+    card.innerHTML=`<div class="txn-top"><span class="txn-merchant">Shift over</span><span class="txn-amt">${score}/8</span></div>
+      <p>${msg}</p><p style="color:var(--muted);font-size:.9rem">The real job is balancing two costs: fraud you let through, and genuine customers you block. That trade-off is a product decision.</p>
+      <div class="txn-actions"><button class="btn" type="button" data-a="again">Play again</button><a class="btn ghost" href="../#contact">Talk to me about it</a></div>`;
+  };
+  card.addEventListener("click",e=>{const b=e.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a;
+    if(a==="approve"||a==="decline") answer(a);
+    else if(a==="next"){i++; show();}
+    else if(a==="done"){i=T.length; finish();}
+    else if(a==="again"){i=0;score=0;streak=0;results=[];sEl.textContent=0;kEl.textContent=0;show();}
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.target.closest&&e.target.closest("input,textarea")) return;
+    const r=card.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+    if(!answered&&i<T.length&&(e.key==="a"||e.key==="A")) answer("approve");
+    else if(!answered&&i<T.length&&(e.key==="d"||e.key==="D")) answer("decline");
+  });
+  show();
+}
+</script>
+</body>
+</html>
