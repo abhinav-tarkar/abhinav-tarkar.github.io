@@ -264,7 +264,7 @@ footer .vc::before{animation:ping 2.2s ease-out infinite}
       <span class="flip-hint" id="flipHint">tap the card to see its back</span>
     <aside class="picks" aria-label="Selected work">
       <div class="picks-head"><span>selected work</span><span class="mono">2026</span></div>
-      <a class="pick" href="projects/openpay/index.html"><span class="n green">new</span><b>OpenPay</b><small>An open-source payment gateway: checkout, double-entry ledger, webhooks and settlements, ₹0 to run</small></a>
+      <a class="pick" href="projects/openpay/index.html"><span class="n amber">building</span><b>OpenPay</b><small>An open-source payment gateway: checkout, double-entry ledger, webhooks and settlements, ₹0 to run</small></a>
       <a class="pick" href="https://abhinav-tarkar.github.io/expert-copilot-app/"><span class="n green">live</span><b>Expert Copilot</b><small>GST invoice audits: 16 rules checked per invoice, ₹0 to run</small></a>
       <a class="pick" href="projects/complaint-radar/prototype.html"><span class="n amber">+20%</span><b>Complaint Radar</b><small>Credit-card complaints at the RBI Ombudsman rose 20%. A clickable dispute tracker to cut them</small></a>
       <a class="pick" href="case-studies/credit-line-upi.html"><span class="n">1–2%</span><b>Credit Line on UPI</b><small>Its share of credit on UPI. Case study and two PRDs on what a bank should build</small></a>
@@ -368,7 +368,7 @@ footer .vc::before{animation:ping 2.2s ease-out infinite}
           <img src="projects/openpay/demo.jpg" alt="OpenPay merchant dashboard: gross payment volume, success rate, fees and unsettled balance, with a daily volume chart and payment-method mix" width="1440" height="900" loading="lazy">
         </a>
         <div class="body">
-          <span class="badge">● new · open source</span>
+          <span class="badge building">◐ building · not deployed yet</span>
           <div><span class="tag">Payment gateway</span><span class="tag">Open source, MIT</span><span class="tag">TypeScript · PostgreSQL · Next.js</span></div>
           <h3>OpenPay: an open-source payment gateway, from checkout to settlement</h3>
           <dl class="kv">
@@ -377,6 +377,7 @@ footer .vc::before{animation:ping 2.2s ease-out infinite}
           </dl>
           <details class="more"><summary>more detail</summary><dl class="kv">
             <dt>Decision</dt><dd>The money rules also live in the database: it rejects unbalanced ledger entries, edits to past entries and payments that skip a state, so even a bad manual query can't break the books.</dd>
+            <dt>Status</dt><dd>Version 1.0 is built and passes all its tests, and the code is public. Next: host a public demo.</dd>
           </dl></details>
           <div class="statline"><div><span class="stat">16</span><small>end-to-end tests on real PostgreSQL and Redis</small></div><div><span class="stat amber">₹0</span><small>to run, no paid services</small></div></div>
           <div class="actions"><a class="btn small" href="projects/openpay/index.html">project page</a><a class="btn small ghost" href="https://github.com/abhinav-tarkar/openpay">code</a></div>

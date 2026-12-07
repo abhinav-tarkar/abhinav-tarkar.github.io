@@ -28,7 +28,6 @@ Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, eve
 
 ### Open source
 
-- [OpenPay](projects/openpay/): a free, open-source payment gateway I designed and built. Drop-in `checkout.js` for UPI, cards with 3-D Secure and NetBanking against a built-in bank simulator, a double-entry append-only ledger, idempotent APIs, signed webhooks with retries, T+1 settlements and a Next.js merchant dashboard. 16 end-to-end tests; no paid services. Code at [abhinav-tarkar/openpay](https://github.com/abhinav-tarkar/openpay).
 - [OpenFlow](projects/openflow/): free, open-source voice typing for any app. Hold a key, speak, and clean text appears at the cursor; select text to edit it by voice. Self-hosted open-source models (Whisper, Qwen2.5 on vLLM), no paid APIs, tested with 200 people speaking at once. [Interactive demo](projects/openflow/demo.html); code at [abhinav-tarkar/openflow](https://github.com/abhinav-tarkar/openflow).
 - [OpenPage Studio](projects/openpage-studio/): a free, open-source website builder. Click-to-edit sections, one theme for the whole site, free AI writing help (Ollama, in-browser models, Gemini or OpenRouter free tiers) and a contrast and SEO check, then export clean HTML/CSS to host for free on GitHub Pages, Cloudflare or Netlify. No account, no paywall. [Open the builder](projects/openpage-studio/app/); code at [abhinav-tarkar/openpage-studio](https://github.com/abhinav-tarkar/openpage-studio).
 - [Munshi CRM](projects/munshi-crm/): a free, open-source sales CRM I designed and built. It captures every website signup as a lead, follows up automatically and tracks deals to the end. Demo video on the page; code at [abhinav-tarkar/munshi-crm](https://github.com/abhinav-tarkar/munshi-crm).
@@ -37,6 +36,7 @@ Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, eve
 
 Built and tested, not deployed yet:
 
+- **OpenPay**: a free, open-source (MIT) payment gateway. Drop-in `checkout.js` for UPI, cards with 3-D Secure and NetBanking against a built-in bank simulator, a double-entry append-only ledger, idempotent APIs, signed webhooks with retries, T+1 settlements and a Next.js merchant dashboard; 16 end-to-end tests, no paid services. [Project page](projects/openpay/); code at [abhinav-tarkar/openpay](https://github.com/abhinav-tarkar/openpay). Public demo hosting next.
 - **OpenInspect**: a free, open-source (MIT), self-hosted tool that analyzes websites, Android apps, source code and screenshots you're allowed to inspect, explains how they're built, and rebuilds the interface as original React, Next.js or HTML code. Local AI through Ollama, no paid APIs; 106 automated tests. Public hosting and code coming next.
 - **Buy Me a Tofu**: a free, open-source (MIT), India-first way for creators to receive support by UPI, cards or netbanking with no platform fee; money goes straight to the creator's own Razorpay account or UPI ID. 18 languages. Code at [abhinav-tarkar/buy-me-a-tofu](https://github.com/abhinav-tarkar/buy-me-a-tofu); launch pending a production database and payment setup.
 
