@@ -158,12 +158,17 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
     <div class="callout"><p><b>No real money moves.</b> Connecting real payment rails needs RBI authorisation and PCI-DSS certification. OpenPay is built for learning, prototyping and as a foundation to connect a licensed payment processor to later.</p></div>
 
     <h2 id="run">Run it yourself</h2>
-    <p>You need Docker. Then open the dashboard at localhost:3001 (sign in as <code>demo@openpay.dev</code> / <code>demo12345</code>) and the demo store at localhost:4000.</p>
+    <p>You need Docker. The two commands below start everything on your own computer:</p>
+    <ul>
+      <li><b>Merchant dashboard</b> on port 3001: sign in as <code>demo@openpay.dev</code> with password <code>demo12345</code>.</li>
+      <li><b>Demo store</b> on port 4000: buy something and pay with a test card, UPI or a simulated bank.</li>
+      <li><b>API and checkout.js</b> on port 3000.</li>
+    </ul>
   </div>
   <pre class="code">git clone https://github.com/abhinav-tarkar/openpay.git
 cd openpay
 ./scripts/setup.sh          # generates .env with random secrets
-docker compose up --build</pre>
+docker compose up --build   # then open the dashboard, port 3001</pre>
 
   <footer>OpenPay is free and open source under the MIT licence. <a href="https://github.com/abhinav-tarkar/openpay">Source code on GitHub</a>.</footer>
 </div>
