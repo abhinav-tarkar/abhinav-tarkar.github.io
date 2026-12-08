@@ -143,6 +143,7 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
     <div class="panel"><h3>Let the database refuse bad money</h3><p>Application code has bugs, so the rules also live in PostgreSQL. The database rejects any ledger entry that doesn't balance, any edit or deletion of past entries, and any payment that skips a state, such as going from failed back to captured. Even a mistaken manual query can't break the books.</p></div>
     <div class="panel"><h3>Make retries safe by design</h3><p>Every request that moves money accepts an idempotency key. A retry with the same key gets the original answer back instead of a second charge. In the tests, six refunds fired at the same payment at once produce exactly the three the balance allows.</p></div>
     <div class="panel"><h3>Simulate the bank, never imitate one</h3><p>The NetBanking simulator uses fictional banks and asks for no password, so it can't be reused to imitate a real bank's login page. Every simulator page says plainly that no real money moves.</p></div>
+    <div class="panel"><h3>Label simulated money everywhere</h3><p>Test and live modes keep separate keys and data, but both run on the simulator. The dashboard calls live mode "Live (simulated)", and the checkout and payment-link pages show a "Simulated" notice in both modes, so no one is led to type a real card number.</p></div>
     <div class="panel"><h3>Ship no default secrets</h3><p>A setup script generates fresh random secrets for every installation, Docker refuses to start without them, and the server refuses placeholder values in production. Card numbers and CVVs are checked and then discarded, never stored.</p></div>
   </div>
 
@@ -155,7 +156,22 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
       <li>Every API response and webhook is signed with HMAC-SHA256, and API-key secrets are hashed and encrypted at rest.</li>
     </ul>
     <div class="callout"><p><b>Status: early stage.</b> OpenPay is in its initial build phase. The core flows (checkout, the bank simulators, refunds, the ledger, webhooks and settlements) run end to end and are covered by 16 tests, but features and APIs will still change. Next: more features, hardening and a public demo you can try without installing anything.</p></div>
-    <div class="callout"><p><b>No real money moves.</b> Connecting real payment rails needs RBI authorisation and PCI-DSS certification. OpenPay is built for learning, prototyping and as a foundation to connect a licensed payment processor to later.</p></div>
+    <div class="callout"><p><b>No real money moves.</b> Every payment, in test and live mode, goes through the built-in bank simulator. OpenPay is built for learning and prototyping, so running it needs no licence.</p></div>
+
+    <h2 id="regulatory-scope">Where the licence line is</h2>
+    <p>OpenPay's ledger copies a payment aggregator: customers pay into an escrow account, a fee is taken, and the rest is settled to merchants the next day. In India, doing that with real money needs RBI authorisation as a Payment Aggregator, with its net-worth, escrow and merchant due-diligence rules, plus PCI-DSS certification for handling card data. Swapping the simulator for a licensed processor's API doesn't change that if the money still passes through OpenPay's own account.</p>
+    <p>The licence-free route is to change who holds the money. As an orchestration layer, each merchant keeps their own account with a licensed provider such as Razorpay, Cashfree or PayU, which collects and settles the funds directly. OpenPay keeps the checkout, routing, webhooks, dashboard and ledger, and its settlement job becomes reconciliation of the provider's reports.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Payment aggregator (today's model)</th><th>Orchestration layer</th></tr></thead>
+    <tbody>
+      <tr><td>Who collects the money</td><td>OpenPay's escrow account</td><td>The merchant's own account with a licensed provider</td></tr>
+      <tr><td>Who pays the merchant</td><td>OpenPay, on T+1</td><td>The licensed provider, directly</td></tr>
+      <tr><td>Card data</td><td>OpenPay, in PCI-DSS scope</td><td>The provider's hosted fields or tokens</td></tr>
+      <tr><td>RBI authorisation for OpenPay</td><td>Needed</td><td>Not needed; the provider holds it</td></tr>
+    </tbody>
+  </table></div>
+  <div class="prose">
 
     <h2 id="run">Run it yourself</h2>
     <p>You need Docker. The two commands below start everything on your own computer:</p>
