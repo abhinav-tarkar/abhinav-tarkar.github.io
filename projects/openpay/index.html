@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OpenPay</title>
-<meta name="description" content="OpenPay: an open-source payment gateway I designed and built, with a double-entry ledger, a drop-in checkout, UPI, card and NetBanking simulators, signed webhooks, settlements and a merchant dashboard.">
+<meta name="description" content="OpenPay: an open-source payment gateway I designed and built, running on simulated bank rails, with a double-entry ledger, a drop-in checkout, UPI, card and NetBanking simulators, signed webhooks, settlements and a merchant dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -76,7 +76,7 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
 <div class="wrap">
   <a class="back" href="../../index.html">← Back to portfolio</a>
   <header class="phead">
-    <div class="eyebrow">Early stage · still being built · Free and open source</div>
+    <div class="eyebrow">Early stage · Simulated payments, no real money · Free and open source</div>
     <h1>OpenPay: an open-source payment gateway, from checkout to settlement</h1>
     <p class="lede">Payment gateways look simple from the outside: a checkout opens and the money arrives. Inside, they're a ledger that must never lose a paisa, a state machine that must never skip a step, and retries that must never charge twice. I'm designing and building a complete gateway to show how those pieces fit together. It's free to run and open source, and every payment goes through a built-in bank simulator, so no real money moves.</p>
     <div class="links"><a class="btn" href="https://github.com/abhinav-tarkar/openpay">View the code on GitHub</a><a class="btn ghost" href="#run">Run it in two commands</a></div>
@@ -91,6 +91,22 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
 
   <figure class="hero" style="margin:0"><img src="demo.jpg" alt="OpenPay merchant dashboard: gross payment volume, success rate, fees and unsettled balance, with a daily volume chart and payment-method mix" width="1440" height="900"></figure>
   <p class="src">The merchant dashboard on seeded test data: volume, success rate, fees and the balance waiting to settle.</p>
+
+  <div class="prose">
+    <h2 id="real-vs-simulated">What's real and what's simulated</h2>
+    <p>OpenPay is real, working software, but its payments are simulated. Think of a flight simulator: the cockpit and controls all work, but the plane never leaves the ground. No real bank, card network or UPI is connected, so no real money moves.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Real, working software</th><th>Simulated</th></tr></thead>
+    <tbody>
+      <tr><td>The API that merchant sites call, and the drop-in checkout</td><td>The banks, card networks (Visa, MasterCard, RuPay) and UPI that a real gateway connects to</td></tr>
+      <tr><td>Orders, payments, refunds and settlements stored in a real database</td><td>The UPI app, the card's 3-D Secure page and NetBanking logins, shown as simulator pages with fictional banks</td></tr>
+      <tr><td>The double-entry ledger, which refuses unbalanced or edited entries</td><td>Approvals and declines, decided by the simulator from the test card, PIN or button used</td></tr>
+      <tr><td>Signed webhooks with retries, protection against double charges, the payment state machine</td><td>Settlements: ledger entries with a generated reference, not bank transfers</td></tr>
+      <tr><td>The merchant dashboard, API keys, payment links and statements</td><td>"Live" mode: separate keys and data, but the same simulator as test mode</td></tr>
+      <tr><td>16 end-to-end tests against a real database and queue</td><td>Any money: no rupee leaves or reaches a real account</td></tr>
+    </tbody>
+  </table></div>
 
   <div class="prose">
     <h2>The problem</h2>
