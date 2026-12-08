@@ -86,7 +86,7 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
     <div class="kpi"><b>16</b><span>end-to-end tests against real PostgreSQL and Redis</span></div>
     <div class="kpi"><b>3</b><span>payment methods simulated: UPI, cards with 3-D Secure, NetBanking</span></div>
     <div class="kpi"><b>3.8 KB</b><span>drop-in <code>checkout.js</code> a merchant adds with one script tag</span></div>
-    <div class="kpi"><b>₹0</b><span>to run: no paid services or API keys, MIT licence</span></div>
+    <div class="kpi"><b>₹0</b><span>to run: no paid services or API keys, MIT license</span></div>
   </div>
 
   <figure class="hero" style="margin:0"><img src="demo.jpg" alt="OpenPay merchant dashboard: gross payment volume, success rate, fees and unsettled balance, with a daily volume chart and payment-method mix" width="1440" height="900"></figure>
@@ -156,11 +156,11 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
       <li>Every API response and webhook is signed with HMAC-SHA256, and API-key secrets are hashed and encrypted at rest.</li>
     </ul>
     <div class="callout"><p><b>Status: early stage.</b> OpenPay is in its initial build phase. The core flows (checkout, the bank simulators, refunds, the ledger, webhooks and settlements) run end to end and are covered by 16 tests, but features and APIs will still change. Next: more features, hardening and a public demo you can try without installing anything.</p></div>
-    <div class="callout"><p><b>No real money moves.</b> Every payment, in test and live mode, goes through the built-in bank simulator. OpenPay is built for learning and prototyping, so running it needs no licence.</p></div>
+    <div class="callout"><p><b>No real money moves.</b> Every payment, in test and live mode, goes through the built-in bank simulator. OpenPay is built for learning and prototyping, so running it needs no license.</p></div>
 
-    <h2 id="regulatory-scope">Where the licence line is</h2>
+    <h2 id="regulatory-scope">Where the license line is</h2>
     <p>OpenPay's ledger copies a payment aggregator: customers pay into an escrow account, a fee is taken, and the rest is settled to merchants the next day. In India, doing that with real money needs RBI authorisation as a Payment Aggregator, with its net-worth, escrow and merchant due-diligence rules, plus PCI-DSS certification for handling card data. Swapping the simulator for a licensed processor's API doesn't change that if the money still passes through OpenPay's own account.</p>
-    <p>The licence-free route is to change who holds the money. As an orchestration layer, each merchant keeps their own account with a licensed provider such as Razorpay, Cashfree or PayU, which collects and settles the funds directly. OpenPay keeps the checkout, routing, webhooks, dashboard and ledger, and its settlement job becomes reconciliation of the provider's reports.</p>
+    <p>The license-free route is to change who holds the money. As an orchestration layer, each merchant keeps their own account with a licensed provider such as Razorpay, Cashfree or PayU, which collects and settles the funds directly. OpenPay keeps the checkout, routing, webhooks, dashboard and ledger, and its settlement job becomes reconciliation of the provider's reports.</p>
   </div>
   <div class="tablewrap"><table>
     <thead><tr><th></th><th>Payment aggregator (today's model)</th><th>Orchestration layer</th></tr></thead>
@@ -186,7 +186,7 @@ cd openpay
 ./scripts/setup.sh          # generates .env with random secrets
 docker compose up --build   # then open the dashboard, port 3001</pre>
 
-  <footer>OpenPay is free and open source under the MIT licence. <a href="https://github.com/abhinav-tarkar/openpay">Source code on GitHub</a>.</footer>
+  <footer>OpenPay is free and open source under the MIT license. <a href="https://github.com/abhinav-tarkar/openpay">Source code on GitHub</a>.</footer>
 </div>
 </body>
 </html>
