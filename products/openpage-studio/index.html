@@ -54,6 +54,17 @@
     <span class="chip ex">Export .zip ↓</span>
   </div>
 </div></section>
+
+<section class="band sum" id="summary"><div class="wrap">
+  <h2>In 30 seconds</h2>
+  <div class="cols">
+    <div><b>The problem</b><p>Small businesses and students pay monthly for website builders, or get locked into one.</p></div>
+    <div><b>What it does</b><p>A free visual builder with free AI writing help and a site check. Export clean HTML and host it free on GitHub Pages, Cloudflare or Netlify.</p></div>
+    <div><b>Proof</b><p>Live, with no account. Zero runtime dependencies, no build step. MIT licensed.</p></div>
+    <div><b>Who built it</b><p>Abhinav Tarkar, designed and built end to end. <a href="#author">More about me</a>.</p></div>
+  </div>
+</div></section>
+
 <section class="band"><div class="wrap split" style="align-items:center">
   <div><h2>The real builder</h2><p style="margin-top:14px;font-size:17px">Sections on the left, a live preview in the middle, settings on the right. On a phone, the panels slide up as bottom sheets. The page above is an illustration with a sample bakery; this is the actual editor.</p></div>
   <div class="win"><div class="bar"><i></i><i></i><i></i><span>OpenPage Studio · editor</span></div><img src="../../projects/openpage-studio/demo.jpg" alt="OpenPage Studio editor with section list, live preview and properties panel" loading="lazy" width="1440" height="900"></div>
@@ -198,9 +209,10 @@
   </div>
 </div></section>
 
-<section class="band tint" id="start"><div class="wrap split">
+<section class="band tint" id="start"><div class="wrap">
+  <details class="more whole"><summary>Run the builder yourself<small>Clone, serve, host and test · tap to open</small></summary><div class="split">
   <div>
-    <h2>Run the builder yourself</h2>
+    
     <p style="margin-top:14px">ES modules don't load from <code>file://</code>, so serve the folder over HTTP. Any static server works.</p>
     <div class="cb"><span class="lbl">Terminal</span><pre>git clone https://github.com/abhinav-tarkar/openpage-studio.git
 cd openpage-studio
@@ -216,10 +228,12 @@ python3 -m http.server 8080      # or: npx serve .
     <h3 style="margin:22px 0 10px">Run the tests</h3>
     <div class="cb"><span class="lbl">Node 18+</span><pre>node tests/run.mjs</pre></div>
   </div>
+</div></details>
 </div></section>
 
 <section class="band" id="code"><div class="wrap rule">
   <div class="sh"><h2>Small, readable code</h2><p>Plain JavaScript ES modules. A new section is usually one file of about 50 lines; see <code>docs/ADDING_SECTIONS.md</code>. The data model is plain JSON: <code>{ name, theme, meta, sections: [{ id, type, anchor, hidden, props, customHtml }] }</code>.</p></div>
+  <details class="more"><summary>Show the code layout</summary>
   <div class="scroll"><table class="t"><tbody>
     <tr><td><code>index.html</code></td><td>Builder shell</td></tr>
     <tr><td><code>styles/app.css</code></td><td>Builder UI styles, light and dark</td></tr>
@@ -234,6 +248,7 @@ python3 -m http.server 8080      # or: npx serve .
     <tr><td><code>src/ai/</code></td><td>Providers (Ollama, Gemini, OpenRouter, OpenAI-compatible, WebLLM), generation and review, and the no-model fallback</td></tr>
     <tr><td><code>src/ui/</code></td><td>Panels, form fields, pickers, modals, preview iframe</td></tr>
   </tbody></table></div>
+</details>
 </div></section>
 
 <section class="band tint" id="privacy"><div class="wrap split">
@@ -242,6 +257,17 @@ python3 -m http.server 8080      # or: npx serve .
     <p>Network requests happen only when you use:</p>
     <div class="chips"><span>Google Fonts</span><span>The AI provider you choose</span><span>An image search you run</span><span>Lucide CDN, as an icon fallback</span></div>
     <p class="small mute" style="margin-top:16px">Licences: OpenPage Studio is MIT. Lucide icons are ISC. Google Fonts are SIL Open Font License or Apache 2.0. Openverse images carry their own Creative Commons licences, listed in <code>CREDITS.md</code>.</p>
+  </div>
+</div></section>
+
+<section class="band hire" id="author"><div class="wrap">
+  <div>
+    <h2>Built by Abhinav Tarkar</h2>
+    <p>I handled credit-card EMI requests at Axis Bank and worked in customer care before that. Now I turn the problems I saw there into products, and build the first version myself. Open to Associate Product Manager, Product Analyst and Product Ops roles in payments and banking: Delhi NCR, Mumbai, Bengaluru or remote.</p>
+  </div>
+  <div>
+    <div class="row"><a class="btn acc" href="https://abhinav-tarkar.github.io/cv/Abhinav-Tarkar-CV.pdf" target="_blank" rel="noopener">Download my CV ↗</a><a class="btn" href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://abhinav-tarkar.github.io/" target="_blank" rel="noopener">Portfolio ↗</a></div>
+    <p class="mail">Email: abhinavspambox@gmail.com</p>
   </div>
 </div></section>
 

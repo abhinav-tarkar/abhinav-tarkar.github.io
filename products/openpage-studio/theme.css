@@ -75,3 +75,17 @@ h3{font-family:var(--fb);font-weight:700}
 .chip.ex{right:8px;bottom:0;background:#c2187a;color:#fff}
 @media(max-width:900px){.ohero .wrap{grid-template-columns:1fr}}
 @media(max-width:600px){.canvas{padding:52px 4px 40px}.chip.sw{left:0}.hb{grid-template-columns:1fr}.hb .img{min-height:60px}}
+
+/* lower sections: grid paper and stickers */
+.tint{background-color:var(--tint);background-image:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);background-size:28px 28px}
+.sh h2,.sum h2,.hire h2,.split>div>h2{display:inline;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sun) 75%,transparent) 58%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.g3>.card:nth-child(3n+1){rotate:-.8deg}.g3>.card:nth-child(3n+2){rotate:.5deg}.g3>.card:nth-child(3n){rotate:-.3deg}
+.card h3::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--acc);margin-right:8px;border:2px solid var(--line);vertical-align:1px}
+.t th{background:var(--sun);color:#15121a;padding-left:8px;border-bottom:2px solid var(--line)}
+.t td:first-child{padding-left:8px}
+.sum .cols div{border:2px solid var(--line);border-radius:14px;padding:14px;box-shadow:5px 5px 0 var(--line);background:var(--bg)}
+.sum .cols div:nth-child(2){background:light-dark(#fff8d6,#2a2412)}
+details.more>summary{box-shadow:4px 4px 0 var(--line)}
+.hire{background:var(--sun);color:#15121a;border-top:2px solid #15121a}
+.hire .mail{color:#5d5866}
+.hire .btn:not(.acc){background:#fff;color:#15121a;border-color:#15121a}
