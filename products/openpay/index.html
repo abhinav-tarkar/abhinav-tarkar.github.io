@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--acc:light-dark(#1d4ed8,#86a8ff);--tint:light-dark(#eaf0ff,#141b30)">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,9 @@
 <meta property="og:image" content="https://abhinav-tarkar.github.io/projects/openpay/demo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="openpay">
 
@@ -21,21 +22,34 @@
   <a class="btn sm" href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">GitHub ↗</a>
 </div></header>
 
-<section class="band hero" id="top"><div class="wrap">
+<section class="band phero" id="top"><div class="wrap">
   <div>
-    <div class="row" style="margin:0 0 16px"><span class="badge dash">Early stage, work in progress</span><span class="badge acc">MIT licence</span></div>
-    <h1>OpenPay</h1>
-    <p class="tagline">A free, open-source payment gateway that shows how online payments work, from checkout to payout.</p>
-    <p class="lede">The software is real and runs end to end: a drop-in <code>checkout.js</code>, UPI, cards with 3-D Secure and NetBanking, a double-entry ledger, signed webhooks, settlements and a merchant dashboard. The banks are simulated, so no real money ever moves.</p>
-    <div class="row"><a class="btn acc" href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">See the code ↗</a><a class="btn" href="#start">Run it in 2 commands</a></div>
+    <div class="row" style="margin:0 0 18px"><span class="badge acc">Open source · MIT</span><span class="badge dash">Early stage · simulated money</span></div>
+    <h1>Open<span>Pay</span></h1>
+    <p class="tagline">See exactly how online payments work, from checkout to payout, in a gateway you can run for free.</p>
+    <p class="lede">A drop-in <code>checkout.js</code>, UPI, cards with 3-D Secure and NetBanking, a double-entry ledger, signed webhooks, T+1 settlements and a merchant dashboard. The software is real; the banks are simulated, so no real money ever moves.</p>
+    <div class="row" style="margin-top:22px"><a class="btn acc" href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">See the code ↗</a><a class="btn" href="#start">Run it in 2 commands</a></div>
     <div class="stats">
       <div><b>3</b><span>payment methods: UPI, cards, NetBanking</span></div>
       <div><b>16</b><span>end-to-end tests on real Postgres + Redis</span></div>
-      <div><b>3.8 KB</b><span>checkout.js, vanilla TypeScript</span></div>
+      <div><b>₹0</b><span>to run: no SaaS, no API keys to buy</span></div>
     </div>
   </div>
-  <div class="win"><div class="bar"><i></i><i></i><i></i><span>OpenPay · merchant dashboard (test mode)</span></div><img src="../../projects/openpay/demo.jpg" alt="OpenPay merchant dashboard showing payment volume, success rate, fees and unsettled balance" width="1440" height="900"></div>
-</div></section>
+  <div>
+    <div class="console" aria-label="Sample event log for one simulated UPI payment">
+      <div class="hd"><span class="dot"></span><b>Event log</b><span>· test mode · Chai &amp; Co</span></div>
+      <div class="pay"><span class="amt">₹349.00</span><span class="st">captured</span><span class="m">Masala Chai Tin · UPI · simulated bank</span></div>
+      <ol class="ev"><li style="animation-delay:0.35s"><time>10:41:02</time><div><b class="">order.created</b><br><span>order_9A33XWu170 · ₹349.00</span></div></li><li style="animation-delay:0.80s"><time>10:41:09</time><div><b class="">checkout.opened</b><br><span>UPI selected · QR shown</span></div></li><li style="animation-delay:1.25s"><time>10:41:21</time><div><b class="">sim.upi.approved</b><br><span>PIN accepted · HMAC callback ✓</span></div></li><li style="animation-delay:1.70s"><time>10:41:21</time><div><b class="ok">payment.captured</b><br><span>pay_Q2xK8m · ₹349.00</span></div></li><li style="animation-delay:2.15s"><time>10:41:21</time><div><b class="">ledger.posted</b><br><span>DR escrow 34,900 · CR merchant 34,076 · CR fee 698 · CR GST 126</span></div></li><li style="animation-delay:2.60s"><time>10:41:22</time><div><b class="ok">webhook.delivered</b><br><span>payment.captured → 200 OK · attempt 1</span></div></li><li style="animation-delay:3.05s"><time>tomorrow</time><div><b class="">settlement.queued</b><br><span>T+1 batch at 10:00 IST · ₹340.76</span></div></li></ol>
+    </div>
+    <p class="small mute" style="margin-top:10px">Sample events for one simulated payment, using OpenPay's real fee maths: 2% fee plus 18% GST, in paise.</p>
+  </div>
+</div>
+<div class="wrap route" aria-hidden="true"><svg viewBox="0 0 1200 170">
+<line x1="90" y1="70" x2="1110" y2="70" stroke="#2b3757" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
+<g><circle cx="90" cy="70" r="32" fill="#10172a" stroke="#5b8cff" stroke-width="2"/><text x="90" y="75" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#e8edf7">API</text><text x="90" y="132" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="16" font-weight="600" fill="#e8edf7">Merchant order</text><text x="90" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#97a3bd">POST /v1/orders</text></g><g><circle cx="294" cy="70" r="32" fill="#10172a" stroke="#5b8cff" stroke-width="2"/><text x="294" y="75" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#e8edf7">JS</text><text x="294" y="132" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="16" font-weight="600" fill="#e8edf7">checkout.js</text><text x="294" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#97a3bd">UPI · card · NetBanking</text></g><g><circle cx="498" cy="70" r="32" fill="#10172a" stroke="#5b8cff" stroke-width="2"/><text x="498" y="75" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#e8edf7">SIM</text><text x="498" y="132" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="16" font-weight="600" fill="#e8edf7">Bank simulator</text><text x="498" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#97a3bd">3DS OTP · UPI PIN</text></g><g><circle cx="702" cy="70" r="32" fill="#10172a" stroke="#5b8cff" stroke-width="2"/><text x="702" y="75" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#e8edf7">DR|CR</text><text x="702" y="132" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="16" font-weight="600" fill="#e8edf7">Ledger</text><text x="702" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#97a3bd">balanced, append-only</text></g><g><circle cx="906" cy="70" r="32" fill="#10172a" stroke="#5b8cff" stroke-width="2"/><text x="906" y="75" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#e8edf7">HOOK</text><text x="906" y="132" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="16" font-weight="600" fill="#e8edf7">Webhooks</text><text x="906" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#97a3bd">signed · 8 retries</text></g><g><circle cx="1110" cy="70" r="32" fill="#10172a" stroke="#5b8cff" stroke-width="2"/><text x="1110" y="75" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="600" fill="#e8edf7">T+1</text><text x="1110" y="132" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="16" font-weight="600" fill="#e8edf7">Settlement</text><text x="1110" y="154" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#97a3bd">10:00 IST batch</text></g>
+<g><circle r="17" fill="#3ee6a8"/><text y="6" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="17" font-weight="700" fill="#071029">₹</text><animateMotion dur="7s" repeatCount="indefinite" path="M90 70 H1110" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .4 1"/></g>
+</svg></div>
+</section>
 
 <section class="band cost"><div class="wrap">
   <div><div class="big">₹0</div><h2>to run, forever</h2><p>No SaaS dependencies, no API keys to buy and no telemetry. Everything runs on your own machine with Docker.</p></div>
@@ -117,6 +131,7 @@
 <section class="band" id="screens"><div class="wrap" data-gal>
   <div class="sh"><h2>Screens from the running app</h2><p>The demo store "Chai &amp; Co" buys through the drop-in checkout; the merchant watches it land in the dashboard.</p></div>
   <div class="gal">
+    <figure><img src="../../projects/openpay/demo.jpg" alt="Merchant dashboard with volume, success rate, fees and unsettled balance" loading="lazy" width="1440" height="900"><figcaption><b>Merchant dashboard</b>Volume, success rate, fees and unsettled balance at a glance.</figcaption></figure>
     <figure><img src="../../projects/openpay/shots/checkout.jpg" alt="Drop-in checkout on the demo store with card, UPI and NetBanking tabs" loading="lazy" width="1440" height="900"><figcaption><b>Drop-in checkout</b>Card, UPI and NetBanking in one secure iframe on the merchant's own site.</figcaption></figure>
     <figure><img src="../../projects/openpay/shots/acs.jpg" alt="Simulated 3-D Secure OTP page" loading="lazy" width="1440" height="900"><figcaption><b>3-D Secure</b>The simulated issuer asks for an OTP. 123456 passes, 000000 fails, three tries.</figcaption></figure>
     <figure><img src="../../projects/openpay/shots/upi.jpg" alt="UPI QR code with an Open simulated UPI app button" loading="lazy" width="1440" height="900"><figcaption><b>UPI</b>Scan the QR or open the simulated UPI app, then approve with any 4 to 6 digit PIN.</figcaption></figure>
@@ -310,5 +325,6 @@ npm run test:e2e         # 16 end-to-end tests</pre></div>
   <p class="fine">OpenPay is MIT licensed. All payments are simulated. This site is static, hosted free on GitHub Pages, and has no trackers.</p>
 </div></footer>
 <script src="../kit.js"></script>
+<script>{try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelector(".route svg")?.pauseAnimations()}catch(e){}}</script>
 </body>
 </html>

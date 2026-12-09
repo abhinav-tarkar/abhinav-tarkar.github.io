@@ -1,0 +1,77 @@
+/* OpenPage Studio theme
+   VOICE  playful and encouraging: shop owners, students, first-time site makers
+   IDEA   a maker's canvas: grid paper, sticker-like section blocks you drag into a page
+   PICTURE a page being assembled from blocks, one lifted mid-drag, with theme swatches, device toggle, site score and export chips
+   COLOUR white grid paper, hot magenta, sunshine yellow, near-black ink; night: dark canvas
+   TYPE   Syne (display) + DM Sans */
+:root{--fb:"DM Sans",system-ui,sans-serif;--fd:Syne,"DM Sans",system-ui,sans-serif;--fx:100%;--fw:800;--r:14px;--bw:2px;
+  --bg:light-dark(#ffffff,#121016);--ink:light-dark(#15121a,#f4f0f7);--mute:light-dark(#5d5866,#b7b0bf);--hair:light-dark(#ece6ef,#2a2530);
+  --panel:light-dark(#fff6fb,#1b1720);--line:light-dark(#15121a,#f4f0f7);--acc:light-dark(#c2187a,#ff7ac3);--tint:light-dark(#fff3fa,#1a1219);
+  --on-acc:light-dark(#fff,#121016);--sun:#ffd23f;--grid:light-dark(#f1ecf4,#1f1b24)}
+h1,h2{letter-spacing:-.02em}
+h3{font-family:var(--fb);font-weight:700}
+.top{border-bottom:2px solid var(--line)}
+.mk{border-radius:10px;background:var(--sun);color:#15121a;box-shadow:3px 3px 0 var(--line)}
+.btn{border-radius:12px;box-shadow:4px 4px 0 var(--line)}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--line)}
+.btn.acc{border-color:var(--line)}
+.badge{border-radius:8px}
+.card{background:var(--bg);border:2px solid var(--line);box-shadow:6px 6px 0 var(--line)}
+.ticks li::before{width:10px;height:10px;border-radius:3px;top:15px;background:var(--sun);box-shadow:1.5px 1.5px 0 var(--line)}
+.stats b{color:var(--acc)}
+.tint{background:var(--tint)}
+.cost{background:var(--sun);color:#15121a}
+.cost .big{color:#c2187a}
+.cost th,.cost td,.cost tr{border-color:rgba(21,18,26,.25)!important}
+.cost th{border-bottom:2px solid #15121a!important}
+.cost :not(pre)>code{background:rgba(21,18,26,.1)}
+.note{border:2px solid var(--line);border-left-width:8px;border-left-color:var(--acc)}
+.foot{background:#15121a;color:#f4f0f7}
+.foot a:hover{color:var(--sun)}
+.flow li::before{background:var(--sun);height:6px;top:14px;box-shadow:0 1.5px 0 var(--line)}
+.flow li::after{border-radius:8px;border-color:var(--line);background:var(--acc)}
+.gal figure{border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 var(--line)}
+.win{box-shadow:10px 10px 0 var(--acc)}
+.chips span{border-radius:999px}
+
+.ohero{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);background-size:28px 28px;border-bottom:2px solid var(--line)}
+.ohero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ohero h1{font-size:clamp(40px,4.8vw,64px);line-height:1}
+.ohero h1 mark{background:var(--sun);color:#15121a;padding:0 .12em;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ohero .tagline{font-size:clamp(20px,2vw,25px);font-weight:700;margin:18px 0 0;line-height:1.3}
+.ohero .lede{margin:14px 0 0;font-size:17px;max-width:34em;color:var(--mute)}
+.ohero .stats{border-top:2px solid var(--line)}
+.canvas{position:relative;padding:54px 26px 40px 0}
+.page{background:#fff;color:#15121a;border:2px solid #15121a;border-radius:16px;overflow:hidden;box-shadow:10px 10px 0 #15121a}
+.page .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:2px solid #15121a;font:600 12.5px "DM Sans",sans-serif}
+.page .bar i{width:10px;height:10px;border-radius:50%;border:2px solid #15121a}
+.page .bar span{margin-left:auto;display:flex;gap:4px}
+.page .bar b{display:inline-block;width:22px;height:16px;border:2px solid #15121a;border-radius:4px}
+.page .bar b.on{background:var(--sun)}
+.blk{margin:10px;border:2px dashed #d9cfe0;border-radius:12px;padding:12px}
+.nav{display:flex;align-items:center;gap:10px}
+.nav .lg{width:22px;height:22px;border-radius:6px;background:#c2187a}
+.nav s{flex:1}
+.nav u{width:44px;height:8px;border-radius:9px;background:#e9e2ee;text-decoration:none}
+.hb{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;background:linear-gradient(135deg,#ffe6f3,#fff6cc);border-style:solid;border-color:transparent}
+.hb .h{font:800 clamp(16px,1.9vw,24px)/1.05 Syne,sans-serif}
+.hb .ln{height:8px;border-radius:9px;background:#e3d9ea;margin-top:8px}
+.hb .cta{display:inline-block;margin-top:12px;background:#c2187a;color:#fff;font:700 12px "DM Sans",sans-serif;padding:6px 12px;border-radius:8px}
+.hb .img{border-radius:10px;background:linear-gradient(160deg,#c2187a,#ff9bd0 60%,#ffd23f);min-height:96px;position:relative;overflow:hidden}
+.hb .img::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-30%;height:70%;background:#7d0f4f;border-radius:50% 50% 0 0;opacity:.35}
+.ft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ft div{border:2px solid #15121a;border-radius:10px;padding:10px;background:#fff}
+.ft div i{display:block;width:22px;height:22px;border-radius:7px;background:var(--sun);margin-bottom:8px;border:2px solid #15121a}
+.ft div u{display:block;height:7px;border-radius:9px;background:#e9e2ee;margin-top:5px;text-decoration:none}
+.lift{position:relative;z-index:2;background:#fff;border:2px solid #15121a;box-shadow:8px 10px 0 rgba(21,18,26,.85);animation:drag 3.2s ease-in-out infinite}
+.lift .handle{position:absolute;left:-16px;top:50%;translate:0 -50%;width:24px;height:40px;border-radius:8px;background:#15121a;display:grid;place-items:center;color:#fff;font:700 14px/1 sans-serif}
+@keyframes drag{0%,100%{transform:rotate(-2.5deg) translate(14px,-6px)}50%{transform:rotate(-1deg) translate(6px,-2px)}}
+.cursor{position:absolute;right:16%;top:47%;width:26px;z-index:3;animation:drag 3.2s ease-in-out infinite}
+.chip{position:absolute;z-index:3;background:#fff;color:#15121a;border:2px solid #15121a;border-radius:12px;padding:7px 11px;font:700 13px "DM Sans",sans-serif;box-shadow:4px 4px 0 #15121a;white-space:nowrap}
+.chip.sw{left:-10px;top:4px;display:flex;gap:6px;align-items:center}
+.chip.sw i{width:16px;height:16px;border-radius:50%;border:2px solid #15121a}
+.chip.sc{right:0;top:4px}
+.chip.sc b{color:#14804a}
+.chip.ex{right:8px;bottom:0;background:#c2187a;color:#fff}
+@media(max-width:900px){.ohero .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.canvas{padding:52px 4px 40px}.chip.sw{left:0}.hb{grid-template-columns:1fr}.hb .img{min-height:60px}}

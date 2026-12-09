@@ -1,0 +1,47 @@
+/* Buy Me a Tofu theme
+   VOICE  warm, friendly, a little playful: creators and their fans
+   IDEA   a cosy tip jar: a cheerful tofu cube cheering beside a creator's support page on a phone
+   PICTURE original tofu character holding a heart, a phone showing a sample support page, floating hearts and ₹ coins
+   COLOUR soy-orange, peach, chili-pink accent, dark soy brown ink; night: roasted brown
+   TYPE   Fredoka (rounded display) + Nunito */
+:root{--fb:Nunito,system-ui,sans-serif;--fd:Fredoka,Nunito,system-ui,sans-serif;--fx:100%;--fw:600;--r:22px;--bw:2px;
+  --bg:light-dark(#fffaf4,#1c130e);--ink:light-dark(#2b1a10,#fbeee2);--mute:light-dark(#76594a,#c9ae9c);--hair:light-dark(#f0dcc8,#3a2a20);
+  --panel:light-dark(#fff1e2,#261a13);--line:light-dark(#2b1a10,#fbeee2);--acc:light-dark(#a84a12,#ffa45c);--tint:light-dark(#ffe9d2,#2a1c13);
+  --on-acc:light-dark(#fff,#1c130e);--pink:#ff5d7a;--peach:light-dark(#ffdcb8,#3a2516)}
+body{font-size:17px}
+h1,h2,h3{letter-spacing:-.01em}
+.top{border-bottom:2px solid var(--hair);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.mk{border-radius:12px;background:var(--acc);font-family:var(--fd)}
+.btn{border-radius:999px;font-family:var(--fd);font-weight:600;letter-spacing:.01em}
+.btn.acc{box-shadow:0 4px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.badge{border-radius:999px;font-family:var(--fd);font-weight:600}
+.card{background:var(--bg);border:2px solid var(--hair);box-shadow:0 6px 0 var(--hair)}
+.ticks li::before{width:9px;height:9px;border-radius:50%;top:15px;background:var(--pink)}
+.stats{border-top:2px dashed var(--hair)}
+.stats b{color:var(--acc);font-family:var(--fd)}
+.rule{border-top:2px dashed var(--hair)}
+.cost{background:var(--acc);color:var(--on-acc);border-radius:36px;margin:0 max(2vw,8px)}
+.cost .big{color:light-dark(#ffdcb8,#5a2a08)}
+.note{border-radius:18px;border-left:0;border:2px dashed var(--acc)}
+.foot{background:light-dark(#2b1a10,#0f0a07);color:#fbeee2;border-radius:36px 36px 0 0}
+.flow li::before{background:var(--peach);height:6px;top:14px}
+.flow li::after{border-color:var(--pink)}
+.cb pre{border-radius:16px}
+.langs span{border-radius:999px!important;border-color:var(--hair)!important}
+.check li::before{border-radius:6px}
+
+.thero{background:var(--peach);overflow:hidden;position:relative}
+.thero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(20px,4vw,48px);align-items:center}
+.thero h1{font-size:clamp(52px,7vw,96px);line-height:.95;font-weight:700}
+.thero h1 span{color:var(--acc)}
+.thero .tagline{font-family:var(--fd);font-size:clamp(22px,2.4vw,30px);font-weight:500;margin:14px 0 0;line-height:1.2}
+.thero .lede{margin:14px 0 0;font-size:17.5px;max-width:34em}
+.thero .stats{border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.tofu-art{width:100%;height:auto;display:block}
+.tofu-art .bob{animation:bob 2.6s ease-in-out infinite;transform-origin:130px 470px}
+.tofu-art .fl{animation:fl 5s ease-in-out infinite}
+.tofu-art .fl2{animation:fl 6s ease-in-out -2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px) rotate(-2deg)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.shotband .win{border-radius:20px;border-color:var(--hair);box-shadow:0 10px 0 var(--hair)}
+@media(max-width:900px){.thero .wrap{grid-template-columns:1fr}}

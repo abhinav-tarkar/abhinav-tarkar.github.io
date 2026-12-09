@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--acc:light-dark(#a3500d,#ffae6b);--tint:light-dark(#fdf1e6,#2a1b10)">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,9 @@
 <meta property="og:image" content="https://abhinav-tarkar.github.io/projects/buy-me-a-tofu/demo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="theme.css">
 <style>
 .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .langs span{padding:6px 11px;border:2px solid var(--line);font-weight:600;font-size:15px;background:var(--bg)}
@@ -30,20 +31,73 @@
   <a class="btn sm" href="https://github.com/abhinav-tarkar/buy-me-a-tofu" target="_blank" rel="noopener">GitHub ↗</a>
 </div></header>
 
-<section class="band hero" id="top"><div class="wrap">
+<section class="band thero" id="top"><div class="wrap">
   <div>
-    <div class="row" style="margin:0 0 16px"><span class="badge dash">Built and tested · launch pending</span><span class="badge acc">Open source · MIT</span></div>
-    <h1>Buy Me a Tofu</h1>
-    <p class="tagline">A little tofu, a lot of support. An India-first way for creators to receive support from anyone, with no platform fee.</p>
-    <p class="lede">For creators, developers, artists, students and writers. Supporters pay with UPI (Google Pay, PhonePe, Paytm and others), cards or netbanking, without making an account. The money goes straight to the creator's own Razorpay account or UPI ID; the platform never holds funds.</p>
-    <div class="row"><a class="btn acc" href="https://github.com/abhinav-tarkar/buy-me-a-tofu" target="_blank" rel="noopener">See the code ↗</a><a class="btn" href="#start">Run your own</a></div>
+    <div class="row" style="margin:0 0 18px"><span class="badge acc">Open source · MIT</span><span class="badge">Built and tested · launch pending</span></div>
+    <h1>Buy Me a <span>Tofu</span></h1>
+    <p class="tagline">A little tofu, a lot of support.</p>
+    <p class="lede">Make it easy for fans to support your art, code, videos or writing. They pay with UPI, cards or netbanking, with no account. The money goes straight to <b>your</b> Razorpay account or UPI ID. No platform fee, ever.</p>
+    <div class="row" style="margin-top:22px"><a class="btn acc" href="https://github.com/abhinav-tarkar/buy-me-a-tofu" target="_blank" rel="noopener">Get the code ↗</a><a class="btn" href="#how">See how it works</a></div>
     <div class="stats">
       <div><b>0%</b><span>platform fee</span></div>
-      <div><b>18</b><span>languages, including Urdu right-to-left</span></div>
-      <div><b>169</b><span>automated tests: 105 unit + 64 end-to-end</span></div>
+      <div><b>18</b><span>languages, from Hindi to Urdu</span></div>
+      <div><b>169</b><span>automated tests passing</span></div>
     </div>
   </div>
-  <div class="win"><div class="bar"><i></i><i></i><i></i><span>Buy Me a Tofu · home page</span></div><img src="../../projects/buy-me-a-tofu/demo.jpg" alt="Buy Me a Tofu home page: Good things happen when we support each other, with Start Receiving Support and Explore Creators buttons" width="1440" height="900"></div>
+  <figure style="margin:0"><svg class="tofu-art" viewBox="0 0 640 540" role="img" aria-label="A smiling tofu cube holding a heart beside a phone showing a creator's support page">
+<g font-family="Fredoka, Nunito, sans-serif">
+<!-- phone -->
+<g transform="translate(300 18)">
+ <rect x="8" y="10" width="250" height="500" rx="38" fill="#2b1a10" opacity=".18"/>
+ <rect width="250" height="500" rx="38" fill="#2b1a10"/>
+ <rect x="10" y="10" width="230" height="480" rx="30" fill="#fffaf4"/>
+ <path d="M10 40a30 30 0 0 1 30-30h170a30 30 0 0 1 30 30v62H10z" fill="#ffb36b"/>
+ <path d="M10 102h230V80c-40 16-90 18-130 6s-70-6-100 6z" fill="#ff9a4a"/>
+ <circle cx="125" cy="108" r="32" fill="#fffaf4"/><circle cx="125" cy="108" r="26" fill="#ffd0a6"/>
+ <circle cx="125" cy="100" r="9" fill="#a84a12"/><path d="M108 124c4-12 30-12 34 0" fill="#a84a12"/>
+ <text x="125" y="162" text-anchor="middle" font-size="19" font-weight="600" fill="#2b1a10">Asha Verma</text>
+ <text x="125" y="182" text-anchor="middle" font-size="12.5" fill="#76594a" font-family="Nunito, sans-serif">Comic artist · Pune</text>
+ <text x="26" y="222" font-size="15" font-weight="600" fill="#2b1a10">Buy Asha a tofu</text>
+ <g font-size="15" font-weight="600" text-anchor="middle">
+  <rect x="24" y="234" width="62" height="36" rx="18" fill="#fff1e2" stroke="#f0dcc8" stroke-width="2"/><text x="55" y="257" fill="#2b1a10">₹50</text>
+  <rect x="94" y="234" width="64" height="36" rx="18" fill="#a84a12"/><text x="126" y="257" fill="#fff">₹100</text>
+  <rect x="166" y="234" width="62" height="36" rx="18" fill="#fff1e2" stroke="#f0dcc8" stroke-width="2"/><text x="197" y="257" fill="#2b1a10">₹200</text>
+ </g>
+ <rect x="24" y="284" width="204" height="62" rx="14" fill="#fff" stroke="#f0dcc8" stroke-width="2"/>
+ <text x="38" y="310" font-size="13" fill="#76594a" font-family="Nunito, sans-serif">Your message</text>
+ <text x="38" y="332" font-size="14.5" fill="#2b1a10" font-family="Nunito, sans-serif">Love your comics! 🧡</text>
+ <rect x="24" y="360" width="204" height="46" rx="23" fill="#a84a12"/>
+ <text x="126" y="389" text-anchor="middle" font-size="16" font-weight="600" fill="#fff">Pay ₹100 with UPI</text>
+ <text x="126" y="428" text-anchor="middle" font-size="12" fill="#76594a" font-family="Nunito, sans-serif">Any UPI app, card or netbanking</text>
+ <text x="126" y="447" text-anchor="middle" font-size="12" fill="#76594a" font-family="Nunito, sans-serif">0% platform fee</text>
+</g>
+<!-- floating hearts and coins -->
+<g class="fl"><path d="M262 120c-10-16-34-6-26 12l26 24 26-24c8-18-16-28-26-12z" fill="#ff5d7a"/></g>
+<g class="fl2"><circle cx="586" cy="168" r="24" fill="#f5b33b" stroke="#2b1a10" stroke-width="3"/><text x="586" y="177" text-anchor="middle" font-size="24" font-weight="700" fill="#2b1a10">₹</text></g>
+<g class="fl"><path d="M596 360c-7-11-24-4-18 9l18 17 18-17c6-13-11-20-18-9z" fill="#ff5d7a"/></g>
+<g class="fl2"><circle cx="262" cy="212" r="17" fill="#f5b33b" stroke="#2b1a10" stroke-width="3"/><text x="262" y="219" text-anchor="middle" font-size="18" font-weight="700" fill="#2b1a10">₹</text></g>
+<!-- tofu character -->
+<ellipse cx="140" cy="508" rx="110" ry="14" fill="#2b1a10" opacity=".14"/>
+<g class="bob">
+ <path d="M44 330l34-34h166l-34 34z" fill="#fffdf8" stroke="#2b1a10" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M210 330l34-34v160l-34 34z" fill="#efd8b6" stroke="#2b1a10" stroke-width="5" stroke-linejoin="round"/>
+ <rect x="44" y="330" width="166" height="160" rx="10" fill="#fff6e8" stroke="#2b1a10" stroke-width="5"/>
+ <path d="M60 346h40" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+ <circle cx="98" cy="404" r="9" fill="#2b1a10"/><circle cx="156" cy="404" r="9" fill="#2b1a10"/>
+ <circle cx="101" cy="401" r="3" fill="#fff"/><circle cx="159" cy="401" r="3" fill="#fff"/>
+ <ellipse cx="80" cy="428" rx="13" ry="8" fill="#ff9aa8"/><ellipse cx="174" cy="428" rx="13" ry="8" fill="#ff9aa8"/>
+ <path d="M112 426q15 16 30 0" fill="none" stroke="#2b1a10" stroke-width="5" stroke-linecap="round"/>
+ <path d="M46 380q-30-14-24-56" fill="none" stroke="#2b1a10" stroke-width="6" stroke-linecap="round"/>
+ <path d="M208 380q36-20 30-62" fill="none" stroke="#2b1a10" stroke-width="6" stroke-linecap="round"/>
+ <path d="M130 268c-16-26-56-10-44 18l44 40 44-40c12-28-28-44-44-18z" fill="#ff5d7a" stroke="#2b1a10" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M104 282q6-12 18-10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+</g>
+</g></svg><figcaption class="small mute" style="text-align:center">An illustration with a sample creator, to show the idea.</figcaption></figure>
+</div></section>
+
+<section class="band shotband"><div class="wrap split" style="align-items:center">
+  <div><h2>The real home page</h2><p style="margin-top:14px;font-size:17px">Light, dark and system themes, in 18 languages, and both themes meet WCAG 2.2 AA contrast. Creators get a page at <code>/yourname</code> with a share link and QR code.</p></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>Buy Me a Tofu · home page</span></div><img src="../../projects/buy-me-a-tofu/demo.jpg" alt="Buy Me a Tofu home page: Good things happen when we support each other" loading="lazy" width="1440" height="900"></div>
 </div></section>
 
 <section class="band cost"><div class="wrap">

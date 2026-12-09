@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--acc:light-dark(#c2187a,#ff7ac3);--tint:light-dark(#fdeaf4,#2a1220)">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,9 @@
 <meta property="og:image" content="https://abhinav-tarkar.github.io/projects/openpage-studio/demo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="theme.css">
 <style>
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips span{font-size:14px;font-weight:600;padding:6px 10px;background:var(--bg);border:2px solid var(--line)}
@@ -26,20 +27,36 @@
   <a class="btn sm acc" href="https://abhinav-tarkar.github.io/projects/openpage-studio/app/" target="_blank" rel="noopener">Open the builder ↗</a>
 </div></header>
 
-<section class="band hero" id="top"><div class="wrap">
+<section class="band ohero" id="top"><div class="wrap">
   <div>
-    <div class="row" style="margin:0 0 16px"><span class="badge acc">● Live</span><span class="badge">Open source · MIT</span></div>
-    <h1>OpenPage Studio</h1>
-    <p class="tagline">A free website builder. No account, no paywall, no subscription, no lock-in.</p>
-    <p class="lede">Design a responsive website visually, get help from free AI models, and export clean static HTML and CSS that you can host for free on GitHub Pages, Cloudflare Pages or Netlify. It's plain JavaScript with zero runtime dependencies and no build step: fork it, open it, and it runs.</p>
-    <div class="row"><a class="btn acc" href="https://abhinav-tarkar.github.io/projects/openpage-studio/app/" target="_blank" rel="noopener">Open the builder ↗</a><a class="btn" href="https://github.com/abhinav-tarkar/openpage-studio" target="_blank" rel="noopener">See the code ↗</a></div>
+    <div class="row" style="margin:0 0 18px"><span class="badge acc">● Live</span><span class="badge">Open source · MIT</span><span class="badge">No account</span></div>
+    <h1>Your website, <mark>free</mark>. Built in an afternoon.</h1>
+    <p class="tagline">OpenPage Studio: click, edit, export, and host it for free. No sign-up, no paywall, no lock-in.</p>
+    <p class="lede">Start from a template or describe your site to a free AI. Click any section to edit it, pick one theme for the whole site, fix what the site check flags, then download clean HTML and put it online on GitHub Pages, Cloudflare or Netlify for ₹0.</p>
+    <div class="row" style="margin-top:22px"><a class="btn acc" href="https://abhinav-tarkar.github.io/projects/openpage-studio/app/" target="_blank" rel="noopener">Start building, free ↗</a><a class="btn" href="#use">See how it works</a></div>
     <div class="stats">
-      <div><b>10</b><span>responsive section types, plus custom HTML</span></div>
-      <div><b>7</b><span>theme presets with a live contrast check</span></div>
-      <div><b>6</b><span>AI options, all free or local</span></div>
+      <div><b>10</b><span>ready-made section types</span></div>
+      <div><b>7</b><span>theme presets</span></div>
+      <div><b>₹0</b><span>to build and to host</span></div>
     </div>
   </div>
-  <div class="win"><div class="bar"><i></i><i></i><i></i><span>OpenPage Studio · editor</span></div><img src="../../projects/openpage-studio/demo.jpg" alt="OpenPage Studio editor with section list, live preview and properties panel" width="1440" height="900"></div>
+  <div class="canvas" aria-label="Illustration: a web page being built from blocks, with one block being dragged into place">
+    <div class="page">
+      <div class="bar"><i></i><i></i><i></i><span><b class="on" title="Desktop"></b><b title="Tablet" style="width:16px"></b><b title="Phone" style="width:10px"></b></span></div>
+      <div class="blk nav"><span class="lg"></span><b style="font:800 14px Syne,sans-serif">Meera's Bakes</b><s></s><u></u><u></u><u></u></div>
+      <div class="blk hb"><div><div class="h">Fresh cakes, baked to order</div><div class="ln"></div><div class="ln" style="width:70%"></div><span class="cta">Order on WhatsApp</span></div><div class="img"></div></div>
+      <div class="blk ft lift"><span class="handle">⋮⋮</span><div><i></i><b style="font-size:13px">Eggless</b><u></u><u style="width:70%"></u></div><div><i style="background:#ff9bd0"></i><b style="font-size:13px">Same day</b><u></u><u style="width:60%"></u></div><div><i style="background:#9be7ff"></i><b style="font-size:13px">Custom</b><u></u><u style="width:80%"></u></div></div>
+      <div class="blk" style="display:flex;gap:8px;align-items:center"><u style="flex:1;height:8px;border-radius:9px;background:#e9e2ee;text-decoration:none"></u><span style="font:700 12px 'DM Sans',sans-serif;color:#5d5866">Footer</span></div>
+    </div>
+    <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l17 9-7.5 1.8L9 20z" fill="#15121a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <span class="chip sw">Theme <i style="background:#c2187a"></i><i style="background:#ffd23f"></i><i style="background:#15121a"></i></span>
+    <span class="chip sc">Site check <b>92</b>/100</span>
+    <span class="chip ex">Export .zip ↓</span>
+  </div>
+</div></section>
+<section class="band"><div class="wrap split" style="align-items:center">
+  <div><h2>The real builder</h2><p style="margin-top:14px;font-size:17px">Sections on the left, a live preview in the middle, settings on the right. On a phone, the panels slide up as bottom sheets. The page above is an illustration with a sample bakery; this is the actual editor.</p></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>OpenPage Studio · editor</span></div><img src="../../projects/openpage-studio/demo.jpg" alt="OpenPage Studio editor with section list, live preview and properties panel" loading="lazy" width="1440" height="900"></div>
 </div></section>
 
 <section class="band cost"><div class="wrap">
