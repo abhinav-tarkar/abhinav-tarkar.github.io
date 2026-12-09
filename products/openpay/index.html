@@ -15,20 +15,21 @@
 <link rel="stylesheet" href="theme.css">
 </head>
 <body data-product="openpay">
-
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 <header class="top"><div class="wrap band" style="padding-block:10px">
   <a class="brand" href="#top"><span class="mk">OP</span>OpenPay</a>
-  <nav aria-label="On this page"><a href="#real">Real vs simulated</a><a href="#features">Features</a><a href="#screens">Screens</a><a href="#how">How it works</a><a href="#ledger">Ledger</a><a href="#start">Get started</a><a href="#api">API</a><a href="#license">Regulation</a></nav>
-  <a class="btn sm" href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">GitHub ↗</a>
+  <nav aria-label="On this page"><a href="#see">See it</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#start">Get started</a><a href="#help">Help</a><a href="#faq">FAQ</a></nav>
+  <a class="btn sm acc" href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">See the code ↗</a>
 </div></header>
-
+<main id="main">
 <section class="band phero" id="top"><div class="wrap">
   <div>
     <div class="row" style="margin:0 0 18px"><span class="badge acc">Open source · MIT</span><span class="badge dash">Early stage · simulated money</span></div>
     <h1>Open<span>Pay</span></h1>
     <p class="tagline">See exactly how online payments work, from checkout to payout, in a gateway you can run for free.</p>
-    <p class="lede">A drop-in <code>checkout.js</code>, UPI, cards with 3-D Secure and NetBanking, a double-entry ledger, signed webhooks, T+1 settlements and a merchant dashboard. The software is real; the banks are simulated, so no real money ever moves.</p>
-    <div class="row" style="margin-top:22px"><a class="btn acc" href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">See the code ↗</a><a class="btn" href="#start">Run it in 2 commands</a></div>
+    <p class="lede">Checkout, UPI, cards, NetBanking, a double-entry ledger, webhooks and settlements, on simulated banks. Real software, no real money.</p>
+    <div class="row" style="margin-top:22px"><a class="btn acc" href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">See the code ↗</a><button class="btn" type="button" data-tour>▶ Take the 30-second tour</button></div>
     <div class="stats">
       <div><b>3</b><span>payment methods: UPI, cards, NetBanking</span></div>
       <div><b>16</b><span>end-to-end tests on real Postgres + Redis</span></div>
@@ -50,306 +51,63 @@
 <g><circle r="17" fill="#3ee6a8"/><text y="6" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-size="17" font-weight="700" fill="#071029">₹</text><animateMotion dur="7s" repeatCount="indefinite" path="M90 70 H1110" keyTimes="0;1" calcMode="spline" keySplines=".6 0 .4 1"/></g>
 </svg></div>
 </section>
-
-<section class="band sum" id="summary"><div class="wrap">
-  <h2>In 30 seconds</h2>
-  <div class="cols">
-    <div><b>The problem</b><p>Payment gateways are black boxes. Learning how money really moves from checkout to payout, and why it's regulated, is hard.</p></div>
-    <div><b>What it does</b><p>A working, open-source gateway on simulated bank rails: checkout.js, UPI, cards and NetBanking, a double-entry ledger, signed webhooks and T+1 settlements.</p></div>
-    <div><b>Proof</b><p>16 end-to-end tests on real Postgres and Redis. MIT licensed. Early stage; no real money moves.</p></div>
-    <div><b>Who built it</b><p>Abhinav Tarkar, designed and built end to end. <a href="#author">More about me</a>.</p></div>
-  </div>
+<section class="band see" id="see"><div class="wrap">
+  <div class="sh"><h2>See it in action</h2><p>The demo store &quot;Chai &amp; Co&quot; pays through OpenPay; the merchant watches it land.</p></div>
+  <div data-gal><div class="gal"><figure><img src="../../projects/openpay/demo.jpg" alt="Merchant dashboard: Volume, success rate, fees, balance." loading="lazy" width="1440" height="900"><figcaption><b>Merchant dashboard</b>Volume, success rate, fees, balance.</figcaption></figure><figure><img src="../../projects/openpay/shots/checkout.jpg" alt="Drop-in checkout: Card, UPI and NetBanking in one iframe." loading="lazy" width="1440" height="900"><figcaption><b>Drop-in checkout</b>Card, UPI and NetBanking in one iframe.</figcaption></figure><figure><img src="../../projects/openpay/shots/acs.jpg" alt="3-D Secure: OTP 123456 passes, 000000 fails." loading="lazy" width="1440" height="900"><figcaption><b>3-D Secure</b>OTP 123456 passes, 000000 fails.</figcaption></figure><figure><img src="../../projects/openpay/shots/upi.jpg" alt="UPI: Scan, then approve in the simulated app." loading="lazy" width="1440" height="900"><figcaption><b>UPI</b>Scan, then approve in the simulated app.</figcaption></figure><figure><img src="../../projects/openpay/shots/ledger.jpg" alt="Ledger: Every movement as balanced entries." loading="lazy" width="1440" height="900"><figcaption><b>Ledger</b>Every movement as balanced entries.</figcaption></figure><figure><img src="../../projects/openpay/shots/webhooks.jpg" alt="Webhooks: Each delivery logged, with Retry." loading="lazy" width="1440" height="900"><figcaption><b>Webhooks</b>Each delivery logged, with Retry.</figcaption></figure></div><div class="gnav"><button class="btn sm" type="button" data-prev aria-label="Previous screen">←</button><button class="btn sm" type="button" data-next aria-label="Next screen">→</button></div></div>
 </div></section>
-
-
-<section class="band cost"><div class="wrap">
-  <div><div class="big">₹0</div><h2>to run, forever</h2><p>No SaaS dependencies, no API keys to buy and no telemetry. Everything runs on your own machine with Docker.</p></div>
-  <div class="scroll"><table>
-    <thead><tr><th>What it needs</th><th>What OpenPay uses</th><th>Cost</th></tr></thead>
-    <tbody>
-      <tr><td>API server and worker</td><td>Node.js, TypeScript, Fastify, BullMQ</td><td>Free, open source</td></tr>
-      <tr><td>Database</td><td>PostgreSQL 14+</td><td>Free, open source</td></tr>
-      <tr><td>Queue, locks, rate limits</td><td>Valkey (open-source Redis fork), or Redis 7+</td><td>Free, open source</td></tr>
-      <tr><td>Merchant dashboard</td><td>Next.js, Tailwind, Radix, Recharts</td><td>Free, open source</td></tr>
-      <tr><td>Banks, card networks, UPI</td><td>Built-in bank-network simulator</td><td>Free, built in</td></tr>
-      <tr><td>Licence</td><td>MIT: use, change and share, including commercially</td><td>₹0</td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section class="band" id="real"><div class="wrap rule">
-  <div class="sh"><h2>What's real, and what's simulated</h2><p>In short: a working gateway with no connection to the banking system. Use it to learn, prototype, run hackathons or build on top of. Don't point real cards at it.</p></div>
-  <div class="scroll"><table class="t stack">
-    <thead><tr><th>Real, working software</th><th>Simulated</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Real">The API that merchant sites call, and the drop-in <code>checkout.js</code></td><td data-l="Simulated">The banks, card networks (Visa, MasterCard, RuPay) and UPI (NPCI) that a real gateway connects to</td></tr>
-      <tr><td data-l="Real">Orders, payments, refunds and settlements stored in PostgreSQL</td><td data-l="Simulated">The customer's UPI app, the issuer's 3-D Secure page and NetBanking logins: built-in pages with fictional banks</td></tr>
-      <tr><td data-l="Real">The double-entry ledger, with database rules that refuse unbalanced or edited entries</td><td data-l="Simulated">Approvals and declines, decided from the test card, PIN or button the customer uses</td></tr>
-      <tr><td data-l="Real">Signed webhooks with retries, idempotency keys, the payment state machine and rate limits</td><td data-l="Simulated">Settlements: ledger entries with a generated reference number, not bank transfers</td></tr>
-      <tr><td data-l="Real">The merchant dashboard, API keys, payment links and CSV/JSON statements</td><td data-l="Simulated">"Live" mode: separate keys and data, but the same simulator as test mode</td></tr>
-      <tr><td data-l="Real">16 end-to-end tests against real PostgreSQL and Redis</td><td data-l="Simulated">Any money: no rupee leaves or reaches a real account</td></tr>
-    </tbody>
-  </table></div>
-  <div class="note"><p><b>No real money moves.</b> Every payment, in test mode and live mode, goes through the built-in bank-network simulator, and the checkout says so on screen.</p></div>
-</div></section>
-
 <section class="band tint" id="features"><div class="wrap">
-  <div class="sh"><h2>Everything a gateway does, end to end</h2><p>Merchant-side, customer-side and money-side, built the way a real Indian payment aggregator works.</p></div>
-  <div class="g3">
-    <div class="card"><h3>Checkout</h3><ul class="ticks">
-      <li>Drop-in <code>checkout.js</code> (3.8 KB) opens a secure iframe (13.5 KB)</li>
-      <li>UPI: QR code, then a simulated UPI app with PIN, decline or timeout</li>
-      <li>Cards: Visa, MasterCard and RuPay with a 3-D Secure OTP page</li>
-      <li>NetBanking with fictional banks: authorise, fail or cancel</li>
-      <li>Hosted payment links at <code>/pay/pl_…</code></li>
-    </ul></div>
-    <div class="card"><h3>Money and records</h3><ul class="ticks">
-      <li>Orders, payments, captures (auto or manual) and full or partial refunds</li>
-      <li>Append-only, double-entry ledger with a real chart of accounts</li>
-      <li>2% platform fee with 18% GST, in integer paise</li>
-      <li>T+1 settlement batch at 10:00 IST, plus on-demand payouts</li>
-      <li>Statements as CSV or JSON with running balances</li>
-    </ul></div>
-    <div class="card"><h3>For developers</h3><ul class="ticks">
-      <li>REST API with Basic auth and publishable keys</li>
-      <li>Idempotency keys on every mutating POST, cached 24 hours</li>
-      <li>Signed responses and HMAC-signed webhooks with replay protection</li>
-      <li>Webhooks retried 8 times with exponential backoff, plus manual retry</li>
-      <li>A zero-dependency demo store as the full reference integration</li>
-    </ul></div>
-    <div class="card"><h3>Merchant dashboard</h3><ul class="ticks">
-      <li>Volume, success rate, fees and unsettled balance at a glance</li>
-      <li>Transactions, orders, refunds, payment links, settlements, ledger</li>
-      <li>Developer tab: API keys, webhook endpoints and the delivery log</li>
-      <li>Test and live mode, each with fully separate data</li>
-    </ul></div>
-    <div class="card"><h3>Safety built in</h3><ul class="ticks">
-      <li>Card numbers checked (Luhn, network, expiry), then discarded</li>
-      <li>Only last 4 digits, IIN, network and expiry are stored</li>
-      <li>API secrets stored hashed and AES-256-GCM encrypted</li>
-      <li>Rate-limited login; CSRF protection on the dashboard</li>
-      <li>Webhooks never follow redirects or call private IPs outside development</li>
-    </ul></div>
-    <div class="card"><h3>Background jobs</h3><ul class="ticks">
-      <li>Webhook delivery through a transactional outbox</li>
-      <li>Scheduled T+1 settlements (BullMQ job scheduler)</li>
-      <li>Expiry of stale payments</li>
-      <li>Outbox sweeper so no event is ever lost</li>
-    </ul></div>
-  </div>
+  <div class="sh"><h2>A whole gateway, end to end</h2><p>Built the way an Indian payment aggregator works.</p></div>
+  <div class="fgrid"><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg></span><h3>Drop-in checkout</h3><p>checkout.js (3.8 KB) with UPI, cards with 3-D Secure, and NetBanking.</p></div><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg></span><h3>Bank simulator</h3><p>Fictional banks approve, decline or time out, on cue.</p></div><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z"/></svg></span><h3>Double-entry ledger</h3><p>Append-only. The database refuses unbalanced or edited entries.</p></div><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1112 0v5l2 2H4zM10 20a2 2 0 004 0"/></svg></span><h3>Signed webhooks</h3><p>HMAC-signed, retried up to 8 times, with a delivery log.</p></div><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2"/></svg></span><h3>T+1 settlements</h3><p>A daily batch at 10:00 IST, plus on-demand payouts.</p></div><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><h3>Safe by design</h3><p>Idempotency keys, a strict state machine, card numbers never stored.</p></div></div>
 </div></section>
-
-<section class="band" id="screens"><div class="wrap" data-gal>
-  <div class="sh"><h2>Screens from the running app</h2><p>The demo store "Chai &amp; Co" buys through the drop-in checkout; the merchant watches it land in the dashboard.</p></div>
-  <div class="gal">
-    <figure><img src="../../projects/openpay/demo.jpg" alt="Merchant dashboard with volume, success rate, fees and unsettled balance" loading="lazy" width="1440" height="900"><figcaption><b>Merchant dashboard</b>Volume, success rate, fees and unsettled balance at a glance.</figcaption></figure>
-    <figure><img src="../../projects/openpay/shots/checkout.jpg" alt="Drop-in checkout on the demo store with card, UPI and NetBanking tabs" loading="lazy" width="1440" height="900"><figcaption><b>Drop-in checkout</b>Card, UPI and NetBanking in one secure iframe on the merchant's own site.</figcaption></figure>
-    <figure><img src="../../projects/openpay/shots/acs.jpg" alt="Simulated 3-D Secure OTP page" loading="lazy" width="1440" height="900"><figcaption><b>3-D Secure</b>The simulated issuer asks for an OTP. 123456 passes, 000000 fails, three tries.</figcaption></figure>
-    <figure><img src="../../projects/openpay/shots/upi.jpg" alt="UPI QR code with an Open simulated UPI app button" loading="lazy" width="1440" height="900"><figcaption><b>UPI</b>Scan the QR or open the simulated UPI app, then approve with any 4 to 6 digit PIN.</figcaption></figure>
-    <figure><img src="../../projects/openpay/shots/drawer.jpg" alt="Transaction details drawer with fee breakdown and timeline" loading="lazy" width="1440" height="900"><figcaption><b>Transaction details</b>Fee, GST and net to merchant, refund actions and a full timeline.</figcaption></figure>
-    <figure><img src="../../projects/openpay/shots/ledger.jpg" alt="Double-entry ledger with journal entries" loading="lazy" width="1440" height="900"><figcaption><b>Ledger</b>Every capture, refund and settlement as balanced journal entries.</figcaption></figure>
-    <figure><img src="../../projects/openpay/shots/webhooks.jpg" alt="Webhook endpoints and delivery log with retry buttons" loading="lazy" width="1440" height="900"><figcaption><b>Webhooks</b>Every delivery attempt logged, with a manual Retry button.</figcaption></figure>
-  </div>
-  <div class="gnav"><button class="btn sm" type="button" data-prev aria-label="Previous screen">←</button><button class="btn sm" type="button" data-next aria-label="Next screen">→</button></div>
+<section class="band" id="how"><div class="wrap">
+  <div class="sh"><h2>How it works</h2><p>5 steps, start to finish.</p></div>
+  <ol class="flow"><li><b>Create an order</b><span>Your server calls the API.</span></li><li><b>Customer pays</b><span>checkout.js opens; UPI, card or NetBanking.</span></li><li><b>Bank decides</b><span>The simulator approves or declines.</span></li><li><b>Books + webhook</b><span>Ledger entries post; a signed event goes out.</span></li><li><b>Settled T+1</b><span>Net amount paid out next day.</span></li></ol>
 </div></section>
-
-<section class="band tint" id="how"><div class="wrap">
-  <div class="sh"><h2>How a payment moves through OpenPay</h2><p>Each step is checked: signed calls, a strict state machine, and serialisable database transactions for every money movement.</p></div>
-  <ol class="flow">
-    <li><b>Order</b><span>The merchant's server creates an order with its secret key.</span></li>
-    <li><b>Checkout</b><span><code>checkout.js</code> opens the iframe; the customer picks UPI, card or NetBanking.</span></li>
-    <li><b>Bank simulator</b><span>3-D Secure, UPI or NetBanking decides; its callback is HMAC-signed.</span></li>
-    <li><b>Capture + ledger</b><span>The payment is captured and balanced ledger entries are posted.</span></li>
-    <li><b>Webhooks</b><span>Signed events go out through the outbox, with retries.</span></li>
-    <li><b>Settlement</b><span>T+1 batch at 10:00 IST pays the net balance to the merchant.</span></li>
-  </ol>
-  <div class="split" style="margin-top:36px">
-    <div><h3 style="margin-bottom:10px">Architecture</h3><div class="scroll"><pre class="ascii"> Merchant site ──(key_id)──► checkout.js ──iframe──► /checkout/frame ──► POST /v1/payments
-       │                                                    │
-       │ server: Basic key_id:key_secret                    ▼ 3DS / UPI / NetBanking
-       ▼                                         Bank-network simulator (/sim/*)
- POST /v1/orders ─► Fastify API ◄── signed callback ───────┘  (HMAC, BANK_SIM_SECRET)
-                      │  state machine + SERIALIZABLE txns
-                      ├─► PostgreSQL: orders, payments, append-only ledger, outbox
-                      └─► Valkey: idempotency keys, rate limits, BullMQ
-                                   │
-                          Worker ◄─┘ webhooks (exponential backoff), T+1 settlements,
-                                     stale-payment expiry, outbox sweeper
- Next.js dashboard ──/api/* rewrite──► /dashboard/* (httpOnly session cookie)</pre></div></div>
-    <div><h3 style="margin-bottom:10px">What's in the repository</h3><table class="t"><tbody>
-      <tr><td><code>apps/api</code></td><td>Fastify API, worker, migrations, seed data, end-to-end tests</td></tr>
-      <tr><td><code>apps/checkout-sdk</code></td><td><code>checkout.js</code> (3.8 KB) and the iframe UI (13.5 KB), vanilla TypeScript built with esbuild</td></tr>
-      <tr><td><code>apps/dashboard</code></td><td>Next.js App Router, Tailwind v4, shadcn-style components, Recharts</td></tr>
-      <tr><td><code>apps/demo-store</code></td><td>Zero-dependency sample merchant: orders, signature checks, webhooks</td></tr>
-    </tbody></table></div>
-  </div>
+<section class="band cost"><div class="wrap">
+  <div><div class="big">₹0</div><h2>to run</h2></div>
+  <div><p>No SaaS, no API keys to buy, no telemetry. Runs on your machine with Docker.</p><ul class="chips2"><li>Node.js + Fastify</li><li>PostgreSQL</li><li>Valkey / Redis</li><li>Next.js dashboard</li><li>MIT licence</li></ul></div>
 </div></section>
-
-<section class="band" id="ledger"><div class="wrap rule">
-  <div class="sh"><h2>Money rules the database itself enforces</h2><p>Not just in code: Postgres triggers and constraints refuse anything that would break the books, even from a manual SQL session.</p></div>
-  <div class="scroll"><table class="t stack">
-    <thead><tr><th>Rule</th><th>How it's enforced</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Rule">Double-entry, immutable ledger</td><td data-l="How">Triggers reject <code>UPDATE</code>, <code>DELETE</code> and <code>TRUNCATE</code> on ledger tables. A deferred constraint trigger rejects any transaction whose debits don't equal credits at commit. Balances come from a view, never a stored column, and the same capture or refund can never be posted twice.</td></tr>
-      <tr><td data-l="Rule">Concurrency</td><td data-l="How">Every money movement runs in <code>SERIALIZABLE</code> isolation with automatic retry, and rows are locked with <code>SELECT … FOR UPDATE</code>. The tests fire 6 parallel refunds at one payment and exactly the right number succeed.</td></tr>
-      <tr><td data-l="Rule">Idempotency</td><td data-l="How">An <code>Idempotency-Key</code> header works on every mutating POST. Same key and body replays the response; same key with a different body returns 422; a key still in flight returns 409.</td></tr>
-      <tr><td data-l="Rule">Strict state machine</td><td data-l="How"><code>created → authorized → captured → partially_refunded → refunded</code>, plus <code>created → failed</code>, enforced in code and by a Postgres trigger. Amount and currency can't change.</td></tr>
-      <tr><td data-l="Rule">Integer-only money</td><td data-l="How">All amounts are whole paise in <code>BIGINT</code>. Fees use integer basis points with half-up rounding; non-integer amounts are rejected.</td></tr>
-      <tr><td data-l="Rule">Signatures everywhere</td><td data-l="How">Checkout signature <code>HMAC_SHA256(order_id|payment_id, key_secret)</code>; every response carries <code>X-OpenPay-Signature</code>; webhooks are signed over timestamp and body; forged simulator callbacks are rejected.</td></tr>
-    </tbody>
-  </table></div>
-  <h3 style="margin:32px 0 12px">Chart of accounts, for a ₹500 capture and a ₹200 refund (in paise)</h3>
-  <div class="scroll"><table class="t">
-    <thead><tr><th>Account</th><th>Type</th><th class="n">Capture ₹500</th><th class="n">Refund ₹200</th><th class="n">Settlement</th></tr></thead>
-    <tbody>
-      <tr><td>Nodal / escrow account</td><td>Asset</td><td class="n">DR 50,000</td><td class="n">CR 20,000</td><td class="n">CR net</td></tr>
-      <tr><td>Unsettled merchant pool</td><td>Liability, per merchant</td><td class="n">CR 48,820</td><td class="n">DR 20,000</td><td class="n">DR net</td></tr>
-      <tr><td>Platform fee revenue (2%)</td><td>Revenue</td><td class="n">CR 1,000</td><td class="n">–</td><td class="n">–</td></tr>
-      <tr><td>GST payable (18% of fee)</td><td>Liability</td><td class="n">CR 180</td><td class="n">–</td><td class="n">–</td></tr>
-    </tbody>
-  </table></div>
-  <p class="mute small" style="margin-top:10px">The tests check that escrow always equals unsettled balances plus fee revenue plus GST payable. As is common practice in India, platform fees aren't reversed on refunds.</p>
-</div></section>
-
 <section class="band tint" id="start"><div class="wrap">
-  <div class="sh"><h2>Run it on your own machine</h2><p>You need Docker. The setup script writes fresh random secrets, so no default secret ships in the repository.</p></div>
-  <details class="more"><summary>Show setup steps and test cards</summary>
-  <div class="split">
-    <div>
-      <div class="cb"><span class="lbl">Terminal</span><pre>git clone https://github.com/abhinav-tarkar/openpay.git
+  <div class="sh"><h2>Get started</h2><p>You need Docker. Then it is two commands.</p></div>
+  <div class="tabs" data-tabs><div role="tablist" aria-label="Ways to start"><button role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0" type="button">Run with Docker</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" type="button">Test cards</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" type="button">Add checkout to a site</button></div><div role="tabpanel" id="p0" aria-labelledby="t0"><ol class="steps"><li>Clone the repository.</li><li>Run the setup script: it writes fresh secrets.</li><li>Start everything with Docker Compose.</li><li>Open the dashboard on port 3001 and sign in as <code>demo@openpay.dev</code> / <code>demo12345</code>.</li></ol><div class="cb"><span class="lbl">Terminal</span><pre>git clone https://github.com/abhinav-tarkar/openpay.git
 cd openpay
-./scripts/setup.sh          # Windows: powershell -File scripts/setup.ps1
-docker compose up --build</pre></div>
-      <table class="t"><thead><tr><th>Service</th><th class="n">Port</th><th>Notes</th></tr></thead><tbody>
-        <tr><td>Merchant dashboard</td><td class="n">3001</td><td>Sign in as <code>demo@openpay.dev</code> / <code>demo12345</code></td></tr>
-        <tr><td>API + checkout.js</td><td class="n">3000</td><td>SDK served at <code>/v1/checkout.js</code></td></tr>
-        <tr><td>Demo merchant store</td><td class="n">4000</td><td>A full reference integration</td></tr>
-      </tbody></table>
-      <p class="small mute" style="margin-top:12px">The seed job creates a demo merchant, a test API key, a webhook pointing at the demo store and 40 sample payments. To serve it on your own domain, set <code>PUBLIC_API_URL</code>, <code>DASHBOARD_URL</code> and <code>CORS_ORIGINS</code>, and put any reverse proxy in front. Set <code>COOKIE_SECURE=true</code> over HTTPS.</p>
-    </div>
-    <div>
-      <h3 style="margin-bottom:10px">Test credentials</h3>
-      <table class="t stack"><thead><tr><th>Method</th><th>How</th></tr></thead><tbody>
-        <tr><td data-l="Method">Card</td><td data-l="How"><code>4111 1111 1111 1111</code> Visa, <code>5267 3181 8797 5449</code> MasterCard, <code>6080 3200 0000 0002</code> RuPay. Any future expiry and CVV. OTP <code>123456</code> succeeds, <code>000000</code> fails.</td></tr>
-        <tr><td data-l="Method">Card failures</td><td data-l="How"><code>4000 0000 0000 0002</code> is declined with no 3DS. <code>4000 0000 0000 9995</code> fails with insufficient funds after the OTP.</td></tr>
-        <tr><td data-l="Method">UPI</td><td data-l="How">Show the QR, press <b>Open simulated UPI app</b>, approve with any 4–6 digit PIN, or choose decline or timeout.</td></tr>
-        <tr><td data-l="Method">NetBanking</td><td data-l="How">Fictional banks (Sandbox National, Testers Co-op…). Choose Authorize, Simulate bank failure or Cancel.</td></tr>
-      </tbody></table>
-      <h3 style="margin:24px 0 10px">Without Docker</h3>
-      <p class="small">Needs Node 22+, PostgreSQL 14+ and Redis or Valkey 7+.</p>
-      <div class="cb"><span class="lbl">Terminal</span><pre>npm install
-cp .env.example .env
-npm run build -w @openpay/checkout-sdk
-npm run dev:api          # :3000, runs migrations on start
-npm run dev:worker
-npm run dev:dashboard    # :3001
-npm run seed             # prints demo credentials as JSON
-npm run test:e2e         # 16 end-to-end tests</pre></div>
-    </div>
-  </div>
-</details>
-</div></section>
-
-<section class="band" id="api"><div class="wrap rule">
-  <div class="sh"><h2>Integrate in three steps</h2><p>The demo store in <code>apps/demo-store</code> is the complete reference. The examples use <code>https://pay.example.com</code> as the API address; swap in yours.</p></div>
-  <details class="more"><summary>Show the API reference and integration code</summary>
-  <div class="g3">
-    <div><h3>1. Server: create an order</h3><div class="cb"><span class="lbl">curl</span><pre>curl -u op_test_KEY:SECRET https://pay.example.com/v1/orders \
-  -H 'Content-Type: application/json' \
-  -H "Idempotency-Key: $(uuidgen)" \
-  -d '{"amount": 50000, "currency": "INR", "receipt": "rcpt_1"}'</pre></div></div>
-    <div><h3>2. Browser: open checkout</h3><div class="cb"><span class="lbl">HTML</span><pre>&lt;script src="https://pay.example.com/v1/checkout.js"&gt;&lt;/script&gt;
+./scripts/setup.sh
+docker compose up --build</pre></div></div><div role="tabpanel" id="p1" aria-labelledby="t1" hidden><ol class="steps"><li>Card <code>4111 1111 1111 1111</code>, any future expiry and CVV. OTP <code>123456</code> passes, <code>000000</code> fails.</li><li><code>4000 0000 0000 0002</code> is declined; <code>4000 0000 0000 9995</code> fails for insufficient funds.</li><li>UPI: press <b>Open simulated UPI app</b>, approve with any 4–6 digit PIN.</li><li>NetBanking: pick a fictional bank, then Authorize, Fail or Cancel.</li></ol></div><div role="tabpanel" id="p2" aria-labelledby="t2" hidden><ol class="steps"><li>Create an order on your server with your secret key.</li><li>Load checkout.js and open it in the browser.</li><li>Verify the returned signature on your server. The full reference is the demo store in the repository.</li></ol><div class="cb"><span class="lbl">HTML</span><pre>&lt;script src=&quot;https://pay.example.com/v1/checkout.js&quot;&gt;&lt;/script&gt;
 &lt;script&gt;
-  const op = new OpenPay({
-    key: "op_test_xxxxxxxx",
-    amount: 50000,            // ₹500.00
-    currency: "INR",
-    order_id: "order_9A33XWu170gUtm",
-    name: "Acme",
-    handler: (r) =&gt; { /* send r.payment_id, r.order_id, r.signature to your server */ },
-  });
-  op.on("payment.failed", (r) =&gt; console.log(r.error.description));
-  op.open();
-&lt;/script&gt;</pre></div></div>
-    <div><h3>3. Server: verify</h3><div class="cb"><span class="lbl">Node.js</span><pre>const expected = crypto
-  .createHmac("sha256", KEY_SECRET)
-  .update(`${order_id}|${payment_id}`)
-  .digest("hex");</pre></div>
-    <p class="small">Errors share one shape: <code>{"error":{"code":"BAD_REQUEST_ERROR","description":"…","field":"amount","reason":"refund_amount_exceeded"}}</code></p></div>
-  </div>
-  <div class="split" style="margin-top:20px">
-    <div><h3 style="margin-bottom:10px">API reference</h3><div class="scroll"><table class="t"><thead><tr><th>Method</th><th>Path</th><th>Auth</th></tr></thead><tbody>
-      <tr><td>POST, GET</td><td><code>/v1/orders</code>, <code>/v1/orders/:id</code>, <code>/v1/orders/:id/payments</code></td><td>Basic</td></tr>
-      <tr><td>GET</td><td><code>/v1/payments</code>, <code>/v1/payments/:id</code></td><td>Basic</td></tr>
-      <tr><td>POST</td><td><code>/v1/payments/:id/capture</code> (manual capture)</td><td>Basic</td></tr>
-      <tr><td>POST, GET</td><td><code>/v1/payments/:id/refund</code>, <code>/v1/refunds</code>, <code>/v1/refunds/:id</code></td><td>Basic</td></tr>
-      <tr><td>POST, GET</td><td><code>/v1/payment_links</code>, <code>/v1/payment_links/:id</code></td><td>Basic</td></tr>
-      <tr><td>GET</td><td><code>/v1/settlements</code></td><td>Basic</td></tr>
-      <tr><td>POST</td><td><code>/v1/payments</code> (used by the checkout iframe)</td><td>Publishable key</td></tr>
-    </tbody></table></div></div>
-    <div><h3 style="margin-bottom:10px">Webhook events</h3>
-      <div class="row" style="gap:6px">
-        <code>payment.authorized</code><code>payment.captured</code><code>payment.failed</code><code>order.paid</code><code>refund.processed</code><code>payment_link.paid</code><code>settlement.processed</code>
-      </div>
-      <p style="margin-top:14px">Webhooks are written in the same database transaction as the state change (a transactional outbox), then delivered by BullMQ with exponential backoff, 8 attempts by default. Each one carries <code>X-Webhook-Signature</code> and <code>X-Webhook-Timestamp</code> to block replays.</p>
-      <h3 style="margin:20px 0 10px">What the 16 end-to-end tests cover</h3>
-      <ul class="ticks"><li>Card, UPI and NetBanking flows through the simulators</li><li>Idempotent replay and conflicts; concurrent refunds</li><li>Append-only, balanced-journal and state-machine triggers</li><li>Settlement maths and payment links</li><li>Webhook signatures, retries and manual retry</li><li>Dashboard analytics and test/live isolation</li></ul>
-    </div>
-  </div>
-</details>
+  new OpenPay({ key: &quot;op_test_xxx&quot;, amount: 50000, currency: &quot;INR&quot;,
+    order_id: &quot;order_…&quot;, handler: r =&gt; verifyOnServer(r) }).open();
+&lt;/script&gt;</pre></div></div></div>
+  <p class="small mute" style="margin-top:18px">Full documentation lives in the <a href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">GitHub repository</a>.</p>
 </div></section>
-
-<section class="band tint" id="license"><div class="wrap">
-  <div class="sh"><h2>Where the RBI licence line sits</h2><p>Running and publishing OpenPay needs no licence, because no real money moves. Doing the same with real money is a regulated business.</p></div>
-  <div class="split">
-    <div>
-      <p>OpenPay's money model copies a <b>payment aggregator</b>: customers pay into a nodal or escrow account, a fee is taken, and the rest is settled to merchants on T+1. Doing that with real money in India needs:</p>
-      <ul class="ticks"><li><b>RBI authorisation as a Payment Aggregator</b> under the Payment and Settlement Systems Act, 2007 and the RBI Master Direction on Payment Aggregators (September 2025, as amended): net worth, escrow, governance and merchant due-diligence rules.</li><li><b>PCI-DSS compliance</b> for any system that receives card numbers, with a vault or tokeniser and HSM-backed keys.</li></ul>
-      <p style="margin-top:12px">Swapping the simulator for a licensed acquirer's API does not remove the licence requirement if funds still pass through an account you control.</p>
-    </div>
-    <div>
-      <h3 style="margin-bottom:10px">The licence-free path: orchestration</h3>
-      <div class="scroll"><table class="t stack"><thead><tr><th></th><th>Gateway (today)</th><th>Orchestration</th></tr></thead><tbody>
-        <tr><td>Who collects</td><td data-l="Gateway">OpenPay's escrow account</td><td data-l="Orchestration">The merchant's own licensed PA account (Razorpay, Cashfree, PayU…)</td></tr>
-        <tr><td>Who settles</td><td data-l="Gateway">OpenPay</td><td data-l="Orchestration">The licensed PA, directly</td></tr>
-        <tr><td>OpenPay does</td><td data-l="Gateway">Everything</td><td data-l="Orchestration">Checkout, routing, idempotency, webhooks, dashboard, reconciliation</td></tr>
-        <tr><td>RBI authorisation</td><td data-l="Gateway">Needed</td><td data-l="Orchestration">Not needed for OpenPay; the PA holds it</td></tr>
-        <tr><td>Card data</td><td data-l="Gateway">OpenPay in PCI-DSS scope</td><td data-l="Orchestration">Handled by the PA's hosted fields or tokens</td></tr>
-      </tbody></table></div>
-      <p class="small mute" style="margin-top:10px">This describes the rules as understood by the author and is not legal advice. Check current RBI directions and take legal advice before handling real funds.</p>
-    </div>
-  </div>
+<section class="band" id="help"><div class="wrap">
+  <div class="sh"><h2>Help</h2><p>Quick fixes for the questions people hit first.</p></div>
+  <div class="help"><div class="hc"><h3>Docker Compose refuses to start?</h3><p>Run ./scripts/setup.sh first. It creates .env with the secrets Compose needs.</p></div><div class="hc"><h3>Saved keys became unreadable?</h3><p>Never change MASTER_KEY after setup: it encrypts API-key and webhook secrets. The setup script never overwrites .env.</p></div><div class="hc"><h3>Sign-in not sticking over HTTPS?</h3><p>Set COOKIE_SECURE=true when you serve the dashboard over HTTPS.</p></div><div class="hc"><h3>Webhook not reaching a local URL?</h3><p>Private and loopback addresses are blocked outside development. See WEBHOOK_ALLOW_PRIVATE_IPS.</p></div></div>
+  <div class="stuck"><b>Still stuck?</b><button class="btn" type="button" data-tour>Replay the tour</button><a class="btn acc" href="https://github.com/abhinav-tarkar/openpay/issues" target="_blank" rel="noopener">Open an issue on GitHub ↗</a></div>
 </div></section>
-
-<section class="band"><div class="wrap rule">
-  <div class="sh"><h2>Status and what's next</h2><p>OpenPay is in its initial build phase. The core flows run end to end and are tested, but features, APIs and the database schema will change. It isn't production-ready.</p></div>
-  <div class="g3">
-    <div class="card"><h3>Coming next</h3><ul class="ticks"><li>More features and hardening</li><li>A public demo</li></ul></div>
-    <div class="card"><h3>Ideas</h3><ul class="ticks"><li>Multi-currency settlement</li><li>Disputes and chargebacks</li><li>Auto-refund of uncaptured authorisations</li><li>Team members and roles</li><li>OpenAPI spec generation</li></ul></div>
-    <div class="card"><h3>Real money</h3><p>Build adapters to each merchant's own licensed PA account and turn settlements into reconciliation, so funds never touch OpenPay; or obtain the licences above.</p></div>
-  </div>
+<section class="band tint" id="faq"><div class="wrap">
+  <div class="sh"><h2>FAQs</h2><p>Short answers about cost, privacy and limits.</p></div>
+  <div class="faqs"><div><details class="faq"><summary>Does any real money move?</summary><div>No. Every payment, in test and live mode, goes through the built-in bank simulator, and the checkout says so.</div></details><details class="faq"><summary>Can I use it in production?</summary><div>Not yet. It is early stage, and features, APIs and the schema will change.</div></details><details class="faq"><summary>What would real money need?</summary><div>RBI authorisation as a Payment Aggregator and PCI-DSS, or an orchestration setup where merchants use their own licensed gateway. The README explains both.</div></details></div><div><details class="faq"><summary>Which payment methods are there?</summary><div>UPI (QR and a simulated app), cards (Visa, MasterCard, RuPay) with 3-D Secure, and NetBanking.</div></details><details class="faq"><summary>How is it tested?</summary><div>16 end-to-end tests against real PostgreSQL and Redis, covering every flow, refunds, idempotency, webhooks and settlements.</div></details><details class="faq"><summary>Is it free?</summary><div>Yes. MIT licensed, with no paid services.</div></details></div></div>
 </div></section>
-
-<section class="band hire" id="author"><div class="wrap">
-  <div>
-    <h2>Built by Abhinav Tarkar</h2>
-    <p>I handled credit-card EMI requests at Axis Bank and worked in customer care before that. Now I turn the problems I saw there into products, and build the first version myself. Open to Associate Product Manager, Product Analyst and Product Ops roles in payments and banking: Delhi NCR, Mumbai, Bengaluru or remote.</p>
-  </div>
-  <div>
-    <div class="row"><a class="btn acc" href="https://abhinav-tarkar.github.io/cv/Abhinav-Tarkar-CV.pdf" target="_blank" rel="noopener">Download my CV ↗</a><a class="btn" href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://abhinav-tarkar.github.io/" target="_blank" rel="noopener">Portfolio ↗</a></div>
-    <p class="mail">Email: abhinavspambox@gmail.com</p>
-  </div>
+<section class="band closing hire" id="author"><div class="wrap">
+  <div><h2>Built by Abhinav Tarkar</h2><p>Payments and banking problems, turned into working products. Open to APM, Product Analyst and Product Ops roles.</p></div>
+  <div class="row"><a class="btn acc" href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">See the code ↗</a><a class="btn" href="https://abhinav-tarkar.github.io/cv/Abhinav-Tarkar-CV.pdf" target="_blank" rel="noopener">CV ↗</a><a class="btn" href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </div></section>
-
+</main>
 <footer class="band foot"><div class="wrap">
-  <h2>More by Abhinav Tarkar</h2>
+  <h2>More by Abhinav</h2>
   <div class="others" id="others"></div>
-  <div class="contact">
-    <a class="btn" href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">OpenPay on GitHub ↗</a>
-    <a href="https://abhinav-tarkar.github.io/">Portfolio</a><a href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn</a><span>abhinavspambox@gmail.com</span>
-  </div>
-  <p class="fine">OpenPay is MIT licensed. All payments are simulated. This site is static, hosted free on GitHub Pages, and has no trackers.</p>
+  <div class="contact"><a href="https://abhinav-tarkar.github.io/">Portfolio</a><a href="https://github.com/abhinav-tarkar/" target="_blank" rel="noopener">GitHub</a><span>abhinavspambox@gmail.com</span></div>
+  <p class="fine">Static site on GitHub Pages. Free to host, no trackers.</p>
 </div></footer>
+<dialog class="tour" id="tour" aria-labelledby="tour-t">
+  <div class="tour-in"><figure><img alt="" src="../../projects/openpay/shots/checkout.jpg"></figure>
+  <div class="tour-c"><p class="tour-n">Step 1 of 4</p><h3 id="tour-t">Create an order</h3><p class="tx">Your server creates an order with its secret key. Idempotency keys stop duplicates.</p>
+  <div class="tour-nav"><span class="tour-dots"></span><button class="btn sm" type="button" data-prev-step>Back</button><button class="btn sm acc" type="button" data-next-step>Next</button></div></div></div>
+  <button class="tour-x" type="button" aria-label="Close the tour">×</button>
+</dialog>
+<script type="application/json" id="tour-data">[{"t": "Create an order", "d": "Your server creates an order with its secret key. Idempotency keys stop duplicates.", "img": "../../projects/openpay/shots/checkout.jpg", "alt": "Create an order"}, {"t": "The customer pays", "d": "checkout.js opens a secure iframe: UPI, cards with 3-D Secure, or NetBanking.", "img": "../../projects/openpay/shots/upi.jpg", "alt": "The customer pays"}, {"t": "The books balance", "d": "Every capture and refund posts balanced, append-only ledger entries.", "img": "../../projects/openpay/shots/ledger.jpg", "alt": "The books balance"}, {"t": "Watch it in the dashboard", "d": "Payments, refunds, webhooks and T+1 settlements, all in one place.", "img": "../../projects/openpay/demo.jpg", "alt": "Watch it in the dashboard", "end": "Run it yourself", "href": "start"}]</script>
+<div class="toast" id="toast" role="status"><span>New here? Take a 30-second tour.</span><button class="go" type="button">Start</button><button class="no" type="button">No thanks</button></div>
+<button class="totop" type="button" aria-label="Back to top">↑</button>
 <script src="../kit.js"></script>
 <script>{try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelector(".route svg")?.pauseAnimations()}catch(e){}}</script>
 </body>
