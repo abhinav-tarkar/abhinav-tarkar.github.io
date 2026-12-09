@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" style="--acc:light-dark(#5b3df5,#a99bff);--tint:light-dark(#f0edff,#1b1733)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expert Copilot · guided compliance checks</title>
+<meta name="description" content="Expert Copilot lets a non-specialist audit GST invoices, rental agreements and insurance claims step by step. 36 rules across 3 playbooks, each returning PASS, WARNING or FAIL with the exact line it relies on. Free to use, works offline in demo mode.">
+<meta property="og:title" content="Expert Copilot · the $15-an-hour expert">
+<meta property="og:description" content="Guided GST invoice, rental agreement and insurance claim checks for non-specialists. Free to use.">
+<meta property="og:image" content="https://abhinav-tarkar.github.io/projects/expert-copilot/demo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css">
+<style>
+.verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.verdicts div{padding:14px;border:2px solid var(--line)}
+.verdicts b{display:block;font-size:22px;font-stretch:112%}
+.verdicts .p b{color:light-dark(#0a7a3d,#4ade80)}.verdicts .w b{color:light-dark(#a15c00,#fbbf24)}.verdicts .f b{color:light-dark(#c4122f,#ff6b81)}
+.sev{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;white-space:nowrap}
+.sev.c{background:var(--ink);color:var(--bg)}.sev.j{border:1.5px solid var(--ink)}.sev.m{border:1.5px dashed var(--mute);color:var(--mute)}
+.rules{list-style:none;padding:0;margin:0;counter-reset:r}
+.rules li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid var(--hair);font-size:15px;align-items:baseline}
+.rules li::before{counter-increment:r;content:counter(r);font-weight:800;font-stretch:112%;color:var(--acc)}
+@media(max-width:600px){.verdicts{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-product="expert-copilot">
+
+<header class="top"><div class="wrap band" style="padding-block:10px">
+  <a class="brand" href="#top"><span class="mk">$15</span>Expert Copilot</a>
+  <nav aria-label="On this page"><a href="#how">How it works</a><a href="#playbooks">Playbooks</a><a href="#rules">All 36 rules</a><a href="#builder">Playbook Builder</a><a href="#screens">Screens</a><a href="#try">Try it</a><a href="#faq">FAQ</a></nav>
+  <a class="btn sm acc" href="https://abhinav-tarkar.github.io/expert-copilot-app/" target="_blank" rel="noopener">Open the app ↗</a>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <div class="row" style="margin:0 0 16px"><span class="badge acc">● Live</span><span class="badge">Free to use</span><span class="badge dash">Source private</span></div>
+    <h1>Expert Copilot</h1>
+    <p class="tagline">The "$15-an-hour expert": helps a junior accountant or operator check rules-heavy paperwork the way a specialist would.</p>
+    <p class="lede">Pick a playbook, upload the document, run a guided audit. Every rule comes back <b>PASS</b>, <b>WARNING</b> or <b>FAIL</b> with the exact line it relies on. A person verifies each item and prints a client report.</p>
+    <div class="row"><a class="btn acc" href="https://abhinav-tarkar.github.io/expert-copilot-app/" target="_blank" rel="noopener">Open the app ↗</a><a class="btn" href="#try">Try it in 1 minute</a></div>
+    <div class="stats">
+      <div><b>36</b><span>rules across 3 built-in playbooks</span></div>
+      <div><b>3</b><span>verdicts, each tied to a line of the document</span></div>
+      <div><b>0</b><span>accounts needed; works offline in demo mode</span></div>
+    </div>
+  </div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>Expert Copilot · GST invoice audit</span></div><img src="../../projects/expert-copilot/demo.jpg" alt="Expert Copilot workspace auditing a GST invoice: 16 rules with 3 fail, 2 warning, 11 pass, and the sign-off checklist" width="1440" height="900"></div>
+</div></section>
+
+<section class="band cost"><div class="wrap">
+  <div><div class="big">₹0</div><h2>to use</h2><p>No sign-up, no subscription. The app is a static site, and the AI it uses runs on free tiers with your own free key.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Part</th><th>How it stays free</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td>The app</td><td>Static website on GitHub Pages; runs in your browser</td><td>Free</td></tr>
+      <tr><td>Exact checks</td><td>GSTIN checksum, invoice number, tax type: code in the browser</td><td>Free</td></tr>
+      <tr><td>Judgement checks</td><td>Free API keys from Google AI Studio, Groq or OpenRouter, with automatic fallback</td><td>Free tiers</td></tr>
+      <tr><td>Demo mode</td><td>Works with no key and no internet, using keyword rules</td><td>Free</td></tr>
+      <tr><td>Your data</td><td>Keys stay in your browser; documents go straight to the AI provider you pick</td><td>No server</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap rule">
+  <div class="sh"><h2>Three steps, with a person signing off</h2><p>The tool does the checking; a human stays responsible. That keeps it fast for routine paperwork and safe for the cases that need judgement.</p></div>
+  <ol class="flow">
+    <li><b>1 · Intake</b><span>Pick a playbook, add the client's name, then upload a .pdf, .csv or .txt, paste text, or load a sample. Line view numbers every line.</span></li>
+    <li><b>2 · Guided checklist</b><span>Exact checks run instantly in your browser. Judgement checks go to a free AI model, with automatic fallback between providers.</span></li>
+    <li><b>3 · Human sign-off</b><span>The operator verifies each finding, adds notes and their name, then previews and exports a client report.</span></li>
+  </ol>
+  <div class="verdicts" aria-label="Verdict types">
+    <div class="p"><b>PASS</b>The rule is met, with the line that proves it.</div>
+    <div class="w"><b>WARNING</b>Something to check: unclear, missing or near a limit.</div>
+    <div class="f"><b>FAIL</b>The rule is broken, with the line and the legal reference.</div>
+  </div>
+  <div class="note"><p>Each finding shows the rule's severity (critical, major or minor), plain-English guidance for the operator, and the law or SOP it comes from, such as <i>Rule 46(a), (d) CGST Rules 2017</i>.</p></div>
+</div></section>
+
+<section class="band tint" id="playbooks"><div class="wrap">
+  <div class="sh"><h2>Three playbooks built in</h2><p>Each playbook is a checklist with domain context for the AI. Built-in playbooks are read-only; duplicate one to make your own copy.</p></div>
+  <div class="g3">
+    <div class="card"><h3>GST Invoice Audit (India) + MSME</h3><p class="mute small">16 rules · Indian GST &amp; MSME compliance</p><p>Checks a B2B tax invoice against Rule 46 of the CGST Rules 2017, the GST 2.0 rate slabs (from 22 Sep 2025), e-invoicing and MSME payment-term rules.</p></div>
+    <div class="card"><h3>Rental Agreement Red-Flag Check (India)</h3><p class="mute small">11 rules · Residential &amp; commercial leasing</p><p>Spots one-sided terms before signing: uncapped rent escalation, unbalanced lock-in and notice, unfair forfeiture, missing witnesses and more.</p></div>
+    <div class="card"><h3>Insurance Claim Verification</h3><p class="mute small">9 rules · Health &amp; general insurance claims</p><p>Checks a claim before submission: policy match, date of loss, timely intimation, sum insured, documents, waiting periods and bill totals.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap rule">
+  <div class="sh"><h2>Every rule, in full</h2><p>All 36 rules exactly as they appear in the app. <span class="sev c">critical</span> <span class="sev j">major</span> <span class="sev m">minor</span></p></div>
+  <div class="g3">
+    <div><h3 style="margin-bottom:8px">GST invoice + MSME · 16</h3><ol class="rules">
+      <li>GSTINs present &amp; valid<span class="sev c">critical</span></li>
+      <li>Invoice serial number format<span class="sev c">critical</span></li>
+      <li>Date of issue<span class="sev c">critical</span></li>
+      <li>Supplier name &amp; address<span class="sev c">critical</span></li>
+      <li>Recipient name, address &amp; GSTIN<span class="sev c">critical</span></li>
+      <li>IGST vs CGST+SGST matches place of supply<span class="sev c">critical</span></li>
+      <li>Place of supply with state name<span class="sev j">major</span></li>
+      <li>HSN / SAC codes<span class="sev j">major</span></li>
+      <li>Description, quantity &amp; unit<span class="sev j">major</span></li>
+      <li>GST rate valid for the invoice date<span class="sev j">major</span></li>
+      <li>Taxable value, tax and total add up<span class="sev j">major</span></li>
+      <li>Reverse-charge declaration<span class="sev j">major</span></li>
+      <li>E-invoice IRN / QR code (if applicable)<span class="sev j">major</span></li>
+      <li>Signature / digital signature<span class="sev m">minor</span></li>
+      <li>MSME (Udyam) status disclosed<span class="sev m">minor</span></li>
+      <li>MSME payment terms ≤ 45 days<span class="sev j">major</span></li>
+    </ol></div>
+    <div><h3 style="margin-bottom:8px">Rental agreement · 11</h3><ol class="rules">
+      <li>Parties fully identified<span class="sev c">critical</span></li>
+      <li>Property described<span class="sev c">critical</span></li>
+      <li>Term &amp; registration<span class="sev c">critical</span></li>
+      <li>Rent amount, due date &amp; mode<span class="sev c">critical</span></li>
+      <li>Security deposit &amp; refund timeline<span class="sev j">major</span></li>
+      <li>Rent escalation is capped<span class="sev j">major</span></li>
+      <li>Lock-in &amp; notice period are balanced<span class="sev j">major</span></li>
+      <li>Maintenance &amp; repairs allocated<span class="sev m">minor</span></li>
+      <li>No unfair forfeiture / penalty<span class="sev j">major</span></li>
+      <li>Permitted use &amp; subletting<span class="sev m">minor</span></li>
+      <li>Signatures &amp; two witnesses<span class="sev j">major</span></li>
+    </ol></div>
+    <div><h3 style="margin-bottom:8px">Insurance claim · 9</h3><ol class="rules">
+      <li>Policy number &amp; insured name match<span class="sev c">critical</span></li>
+      <li>Date of loss within policy period<span class="sev c">critical</span></li>
+      <li>Claim intimated on time<span class="sev j">major</span></li>
+      <li>Claim within sum insured<span class="sev j">major</span></li>
+      <li>Mandatory documents listed<span class="sev c">critical</span></li>
+      <li>Waiting periods &amp; exclusions<span class="sev j">major</span></li>
+      <li>Bill totals add up<span class="sev j">major</span></li>
+      <li>Bank details match claimant<span class="sev m">minor</span></li>
+      <li>Signed declaration<span class="sev m">minor</span></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="builder"><div class="wrap split">
+  <div>
+    <h2>Playbook Builder: any field, no code</h2>
+    <p style="margin-top:14px;font-size:17px">Playbooks are plain JSON. Use them to repurpose the app for medical billing, visa paperwork, tax prep, KYC and more, without touching code.</p>
+    <ul class="ticks" style="margin-top:14px">
+      <li>Create a new playbook, import one, or duplicate a built-in one</li>
+      <li>Edit in a form or as raw JSON; export to share</li>
+      <li>Set the name, vertical, id, version, email sign-off and description</li>
+      <li>Write the domain context the AI should know: laws, thresholds, SOP background</li>
+      <li>For each rule: id, title, severity, what must be true to pass, operator guidance in plain English, legal or SOP reference, and keywords for demo mode</li>
+    </ul>
+  </div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>Playbook Builder</span></div><img src="img/playbooks.jpg" alt="Playbook Builder editing the GST Invoice Audit playbook, with domain context and rule fields" loading="lazy" width="1280" height="800"></div>
+</div></section>
+
+<section class="band" id="screens"><div class="wrap" data-gal>
+  <div class="sh"><h2>Screens</h2><p>The workspace, the builder and the phone layout. On a phone, the three steps stack in order.</p></div>
+  <div class="gal">
+    <figure><img src="../../projects/expert-copilot/demo.jpg" alt="Guided audit results with pass, warning and fail findings" loading="lazy" width="1440" height="900"><figcaption><b>Guided audit</b>16 rules on a GST invoice: findings filtered by FAIL, WARNING and PASS, each with its source line.</figcaption></figure>
+    <figure><img src="../../assets/shots/expert-copilot.jpg" alt="Expert Copilot findings list with rule engine checks" loading="lazy" width="1280" height="800"><figcaption><b>Findings in detail</b>Rule-engine checks show the exact value checked, like a GSTIN and its state code.</figcaption></figure>
+    <figure><img src="img/playbooks.jpg" alt="Playbook Builder" loading="lazy" width="1280" height="800"><figcaption><b>Playbook Builder</b>Edit rules in a form or as JSON.</figcaption></figure>
+    <figure class="tall"><img src="img/mobile.jpg" alt="Expert Copilot on a phone" loading="lazy" width="600" height="1298"><figcaption><b>On a phone</b>Same three steps, stacked.</figcaption></figure>
+  </div>
+  <div class="gnav"><button class="btn sm" type="button" data-prev aria-label="Previous screen">←</button><button class="btn sm" type="button" data-next aria-label="Next screen">→</button></div>
+</div></section>
+
+<section class="band tint" id="try"><div class="wrap split">
+  <div>
+    <h2>Try it in a minute</h2>
+    <ol class="ticks" style="margin-top:16px;list-style:none">
+      <li><b>Open the app</b> and tap <b>Load sample</b>, then <b>Run guided audit</b>. It works offline in demo mode.</li>
+      <li><b>For real AI checks</b>, tap <b>Free API Keys</b> and add a free key from Google AI Studio, Groq or OpenRouter.</li>
+      <li><b>Review each finding</b>, tick it as verified and add notes.</li>
+      <li><b>Enter your name</b> as operator, then preview and export the client report.</li>
+    </ol>
+    <div class="row" style="margin-top:20px"><a class="btn acc" href="https://abhinav-tarkar.github.io/expert-copilot-app/" target="_blank" rel="noopener">Open the app ↗</a><a class="btn" href="https://abhinav-tarkar.github.io/expert-copilot-app/playbooks/" target="_blank" rel="noopener">Open the Playbook Builder ↗</a></div>
+  </div>
+  <div>
+    <h3 style="margin-bottom:10px">How it's built</h3>
+    <table class="t"><tbody>
+      <tr><td>App</td><td>Next.js, exported as a static site and served by GitHub Pages</td></tr>
+      <tr><td>Documents</td><td>PDF.js reads PDFs in the browser; CSV and text files too</td></tr>
+      <tr><td>Rule engine</td><td>Exact checks in code: GSTIN format, state code and checksum, invoice numbering, tax type</td></tr>
+      <tr><td>AI</td><td>Gemini (Google AI Studio), Groq and OpenRouter free tiers, with automatic fallback</td></tr>
+      <tr><td>Storage</td><td>Your keys and custom playbooks stay in your browser's local storage</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap rule">
+  <div class="sh"><h2>Questions</h2><p>Short answers about cost, privacy and limits.</p></div>
+  <details class="faq"><summary>Is this legal or tax advice?</summary><div>No. Expert Copilot is a checklist assistant. A qualified professional should review final filings.</div></details>
+  <details class="faq"><summary>Does it cost anything?</summary><div>No. The app is free to use with no account. Real AI checks need a free key from Google AI Studio, Groq or OpenRouter; free-tier limits are set by those providers. Demo mode needs no key at all.</div></details>
+  <details class="faq"><summary>Where do my documents go?</summary><div>Exact checks run in your browser. For AI checks, the document goes straight from your browser to the AI provider you chose. There's no Expert Copilot server, and your keys stay in your browser.</div></details>
+  <details class="faq"><summary>Can I use it for something other than GST, rent and insurance?</summary><div>Yes. The Playbook Builder lets you write a checklist for any field, such as medical billing, visa paperwork, tax prep or KYC, and save or share it as JSON.</div></details>
+  <details class="faq"><summary>Is the code open source?</summary><div>No. The source code is private. The public repository <a href="https://github.com/abhinav-tarkar/expert-copilot-app" target="_blank" rel="noopener">expert-copilot-app</a> holds only the compiled website that GitHub Pages serves. © 2026, all rights reserved.</div></details>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <h2>More by Abhinav Tarkar</h2>
+  <div class="others" id="others"></div>
+  <div class="contact">
+    <a class="btn" href="https://abhinav-tarkar.github.io/expert-copilot-app/" target="_blank" rel="noopener">Open Expert Copilot ↗</a>
+    <a href="https://abhinav-tarkar.github.io/">Portfolio</a><a href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn</a><span>abhinavspambox@gmail.com</span>
+  </div>
+  <p class="fine">Expert Copilot is a checklist assistant, not legal or tax advice. This site is static, hosted free on GitHub Pages, and has no trackers.</p>
+</div></footer>
+<script src="../kit.js"></script>
+</body>
+</html>
