@@ -21,20 +21,21 @@
 </style>
 </head>
 <body data-product="munshi-crm">
-
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 <header class="top"><div class="wrap band" style="padding-block:10px">
   <a class="brand" href="#top"><span class="mk">म</span>Munshi CRM</a>
-  <nav aria-label="On this page"><a href="#demo">Demo</a><a href="#features">Features</a><a href="#screens">Screens</a><a href="#connect">Connect your site</a><a href="#start">Install</a><a href="#security">Security</a><a href="#settings">Settings</a></nav>
-  <a class="btn sm" href="https://github.com/abhinav-tarkar/munshi-crm" target="_blank" rel="noopener">GitHub ↗</a>
+  <nav aria-label="On this page"><a href="#see">See it</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#start">Get started</a><a href="#help">Help</a><a href="#faq">FAQ</a></nav>
+  <a class="btn sm acc" href="#see">Watch the 6-minute demo</a>
 </div></header>
-
+<main id="main">
 <section class="band mhero" id="top"><div class="wrap">
   <div>
     <div class="row" style="margin:0 0 18px"><span class="badge">Open source · MIT</span><span class="badge">v3.0.0 · free forever</span></div>
     <h1>Munshi <span>CRM</span></h1>
     <p class="tagline">Your sales, kept like a trusted munshi keeps the books. Every lead captured, every follow-up remembered, every deal tracked.</p>
-    <p class="lede">A free sales CRM that turns every signup on your website into a lead, then helps your team follow up and close. Built for Indian businesses, with ₹ lakh and crore, GST-style quotes and WhatsApp logging, and it works anywhere.</p>
-    <div class="row" style="margin-top:22px"><a class="btn acc" href="#demo">Watch the 6-minute demo</a><a class="btn" href="https://github.com/abhinav-tarkar/munshi-crm" target="_blank" rel="noopener">Get it free on GitHub ↗</a></div>
+    <p class="lede">One script tag turns every website signup into a lead. Follow-ups run themselves. Deals close with quotes customers accept online.</p>
+    <div class="row" style="margin-top:22px"><a class="btn acc" href="#see">Watch the 6-minute demo</a><button class="btn" type="button" data-tour>▶ Take the 30-second tour</button></div>
     <div class="stats">
       <div><b>₹0</b><span>per user, no plans or trials</span></div>
       <div><b>0</b><span>npm packages: Node.js alone</span></div>
@@ -56,219 +57,60 @@
 <path d="M706 230c18 4 22 30 8 46" fill="none" stroke="#e9a81c" stroke-width="4" stroke-linecap="round"/><circle cx="713" cy="280" r="6" fill="#e9a81c"/>
 </svg><figcaption class="small" style="margin-top:10px;opacity:.85">Sample entries, drawn to show the idea. Real screens are below.</figcaption></figure>
 </div></section>
-
-<section class="band sum" id="summary"><div class="wrap">
-  <h2>In 30 seconds</h2>
-  <div class="cols">
-    <div><b>The problem</b><p>Website enquiries get lost in inboxes and spreadsheets, and most CRMs charge per seat.</p></div>
-    <div><b>What it does</b><p>One script tag turns every signup into a lead. Sequences follow up on their own, and deals close with quotes customers accept online.</p></div>
-    <div><b>Proof</b><p>Version 3.0.0, 26 automated tests, zero npm dependencies. MIT licensed, free for any number of users.</p></div>
-    <div><b>Who built it</b><p>Abhinav Tarkar, designed and built end to end. <a href="#author">More about me</a>.</p></div>
-  </div>
+<section class="band see" id="see"><div class="wrap">
+  <div class="sh"><h2>See it in action</h2><p>A 6-minute walkthrough, then the real screens.</p></div>
+  <div class="video" style="margin-bottom:28px"><video controls preload="none" poster="../../projects/munshi-crm/poster.jpg" playsinline><source src="../../projects/munshi-crm/demo.mp4" type="video/mp4"><track kind="captions" src="../../projects/munshi-crm/captions.vtt" srclang="en" label="English" default>Your browser can't play this video.</video></div><div data-gal><div class="gal"><figure><img src="img/dashboard.jpg" alt="Dashboard: Leads, pipeline in lakh, won deals." loading="lazy" width="1280" height="800"><figcaption><b>Dashboard</b>Leads, pipeline in lakh, won deals.</figcaption></figure><figure><img src="img/leads.jpg" alt="Leads: Score, source and owner for each." loading="lazy" width="1280" height="800"><figcaption><b>Leads</b>Score, source and owner for each.</figcaption></figure><figure><img src="img/pipeline.jpg" alt="Pipeline: Drag deals between stages." loading="lazy" width="1280" height="800"><figcaption><b>Pipeline</b>Drag deals between stages.</figcaption></figure><figure><img src="img/quote.jpg" alt="Online quote: Accepted by name; deal marked won." loading="lazy" width="1280" height="800"><figcaption><b>Online quote</b>Accepted by name; deal marked won.</figcaption></figure><figure><img src="img/reports.jpg" alt="Reports: Forecast, funnel and leaderboard." loading="lazy" width="1280" height="800"><figcaption><b>Reports</b>Forecast, funnel and leaderboard.</figcaption></figure><figure class="tall"><img src="img/mobile.jpg" alt="On a phone: Installs like an app." loading="lazy" width="600" height="1022"><figcaption><b>On a phone</b>Installs like an app.</figcaption></figure></div><div class="gnav"><button class="btn sm" type="button" data-prev aria-label="Previous screen">←</button><button class="btn sm" type="button" data-next aria-label="Next screen">→</button></div></div>
 </div></section>
-
-
-<section class="band cost"><div class="wrap">
-  <div><div class="big">₹0</div><h2>per seat, forever</h2><p>MIT licence. No plans, no trials, no licence keys and no per-seat fees to third parties. Every service it needs has a free option.</p></div>
-  <div class="scroll"><table>
-    <thead><tr><th>Need</th><th>Free option</th><th>Cost</th></tr></thead>
-    <tbody>
-      <tr><td>Server and database</td><td>Node.js built-in modules and SQLite</td><td>Free</td></tr>
-      <tr><td>Email</td><td>SMTP with a Gmail, Zoho or Outlook app password, or Brevo / Resend free plans</td><td>Free</td></tr>
-      <tr><td>Alerts</td><td>Telegram bots, Slack and Discord webhooks</td><td>Free</td></tr>
-      <tr><td>Calendar</td><td>Google Calendar links and standard .ics files, no API keys</td><td>Free</td></tr>
-      <tr><td>PDF quotes</td><td>The browser's "Save as PDF"</td><td>Free</td></tr>
-      <tr><td>Hosting</td><td>Your own machine with Cloudflare Tunnel, or a free cloud VM</td><td>Free</td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section class="band" id="demo"><div class="wrap rule split" style="align-items:center">
-  <div>
-    <h2>See it work, start to finish</h2>
-    <p style="margin-top:14px;font-size:17px">A 6-minute walkthrough: a signup on a website becomes a lead, gets a follow-up sequence, turns into a deal and closes with a quote the customer accepts online.</p>
-    <p class="small mute">Captions included. The video loads only when you press play.</p>
-  </div>
-  <div class="video"><video controls preload="none" poster="../../projects/munshi-crm/poster.jpg" playsinline><source src="../../projects/munshi-crm/demo.mp4" type="video/mp4"><track kind="captions" src="../../projects/munshi-crm/captions.vtt" srclang="en" label="English" default>Your browser can't play this video. <a href="../../projects/munshi-crm/demo.mp4">Download it</a>.</video></div>
-</div></section>
-
 <section class="band tint" id="features"><div class="wrap">
-  <div class="sh"><h2>Capture, sell, run the team</h2><p>A sales CRM your team will actually use, with the Indian details built in: ₹ and lakh/crore formatting, GST-style quotes, WhatsApp logging and DPDP Act tools.</p></div>
-  <div class="g3">
-    <div class="card"><h3>Never miss a lead</h3><ul class="ticks">
-      <li>One script tag captures signup, contact and demo forms on WordPress (Contact Form 7, Elementor, Gravity Forms), Webflow, Wix, Shopify, HubSpot-style and hand-written forms</li>
-      <li>Fields recognised by name, label, placeholder or autocomplete; login forms skipped; passwords and card numbers never sent</li>
-      <li>Plain HTML form endpoint, server API, hosted lead form and a meeting booking page</li>
-      <li>UTM and campaign tracking, duplicate merging, spam honeypot, allowed-websites list</li>
-      <li>Round-robin assignment, instant auto-reply, 0–100 lead scoring (hot, warm, cold)</li>
-    </ul></div>
-    <div class="card"><h3>Follow up automatically</h3><ul class="ticks">
-      <li>Email sequences: welcome, follow-up, call reminder, last check-in</li>
-      <li>Sequences stop on their own when someone replies, unsubscribes or becomes a customer</li>
-      <li>Email open and click tracking</li>
-      <li>Automations: when something happens, if a condition holds, then create tasks, send emails, assign, tag or alert</li>
-      <li>Alerts in the app, by email and on Telegram</li>
-    </ul></div>
-    <div class="card"><h3>Close more deals</h3><ul class="ticks">
-      <li>Convert a lead into a contact, company and deal in one click</li>
-      <li>Drag-and-drop pipeline with weighted forecast, won and lost reasons, and warnings for deals that go quiet</li>
-      <li>One timeline for calls, meetings, WhatsApp, notes and emails</li>
-      <li>Quotes with GST-style tax and discounts that customers accept online by typing their name; the deal is marked won</li>
-    </ul></div>
-    <div class="card"><h3>Know your numbers</h3><ul class="ticks">
-      <li>Dashboard, lead funnel and revenue forecast by month</li>
-      <li>Team leaderboard</li>
-      <li>Lead sources, campaigns and lost-deal reasons</li>
-    </ul></div>
-    <div class="card"><h3>Fits your business</h3><ul class="ticks">
-      <li>Custom fields (11 types) for leads, contacts, companies and deals, used in forms, lists, filters, CSV, website capture and the API</li>
-      <li>Roles: admin, manager, sales rep</li>
-      <li>Your own logo and colours; light and dark mode</li>
-      <li>Installs on phones like an app</li>
-    </ul></div>
-    <div class="card"><h3>Open and connected</h3><ul class="ticks">
-      <li>REST API with documentation at <code>/api/docs</code> and personal API tokens</li>
-      <li>Signed webhooks for Slack, Discord, Google Sheets, Zapier, Make and n8n</li>
-      <li>Works with Gmail, Zoho, Outlook, Brevo, Resend and Telegram</li>
-      <li>Full data export at any time</li>
-    </ul></div>
-  </div>
+  <div class="sh"><h2>From enquiry to closed deal</h2><p>Built for Indian businesses: ₹ lakh and crore, GST-style quotes, WhatsApp logging.</p></div>
+  <div class="fgrid"><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5"/></svg></span><h3>Capture every lead</h3><p>WordPress, Webflow, Wix, Shopify or hand-written forms, with one script tag.</p></div><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></span><h3>Automatic follow-up</h3><p>Sequences stop on their own when people reply, unsubscribe or buy.</p></div><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z"/></svg></span><h3>Visual pipeline</h3><p>Drag deals, see a weighted forecast, catch deals going quiet.</p></div><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10M7 8h10M8 4c6 0 6 8 0 8H7l8 8"/></svg></span><h3>Quotes accepted online</h3><p>GST-style tax and discounts. The customer types their name; the deal is won.</p></div><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg></span><h3>Know your numbers</h3><p>Funnel, forecast, leaderboard, sources and lost reasons.</p></div><div class="fi"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><h3>Secure, DPDP-ready</h3><p>Two-step sign-in, encryption, consent records and erase tools.</p></div></div>
 </div></section>
-
-<section class="band" id="screens"><div class="wrap" data-gal>
-  <div class="sh"><h2>Screens</h2><p>Every screen from a running installation with demo data for the sample company "Acme Cloud".</p></div>
-  <div class="gal">
-    <figure><img src="img/dashboard.jpg" alt="Dashboard with new leads, pipeline, won deals and lead funnel" loading="lazy" width="1280" height="800"><figcaption><b>Dashboard</b>Leads, open pipeline in lakh, won deals and the funnel at a glance.</figcaption></figure>
-    <figure><img src="img/leads.jpg" alt="Leads list with score, source, owner and budget" loading="lazy" width="1280" height="800"><figcaption><b>Leads</b>Score, source, owner and budget for every lead, with filters.</figcaption></figure>
-    <figure><img src="img/lead.jpg" alt="Lead details with timeline, tasks and where they came from" loading="lazy" width="1280" height="800"><figcaption><b>Lead details</b>Timeline, tasks and exactly where the lead came from.</figcaption></figure>
-    <figure><img src="img/pipeline.jpg" alt="Drag-and-drop pipeline of deals by stage" loading="lazy" width="1280" height="800"><figcaption><b>Pipeline</b>Drag deals between stages; weighted value per stage.</figcaption></figure>
-    <figure><img src="img/quote.jpg" alt="Online quote with GST and an accept form" loading="lazy" width="1280" height="800"><figcaption><b>Online quote</b>The customer types their name to accept; the deal is marked won.</figcaption></figure>
-    <figure><img src="img/reports.jpg" alt="Reports: forecast, funnel, leaderboard, sources and campaigns" loading="lazy" width="1280" height="800"><figcaption><b>Reports</b>Forecast, funnel, leaderboard, sources, campaigns and lost reasons.</figcaption></figure>
-    <figure><img src="img/website-forms.jpg" alt="Website forms settings with connect to website buttons" loading="lazy" width="1280" height="800"><figcaption><b>Website forms</b>Connect each form on your site in a minute.</figcaption></figure>
-  </div>
-  <div class="gnav"><button class="btn sm" type="button" data-prev aria-label="Previous screen">←</button><button class="btn sm" type="button" data-next aria-label="Next screen">→</button></div>
+<section class="band" id="how"><div class="wrap">
+  <div class="sh"><h2>How it works</h2><p>4 steps, start to finish.</p></div>
+  <ol class="flow"><li><b>Install</b><span>Node.js 22.5+, one command.</span></li><li><b>Connect your site</b><span>Paste one script tag.</span></li><li><b>Leads arrive</b><span>Scored, assigned, auto-replied.</span></li><li><b>Follow up and close</b><span>Sequences, pipeline, quotes.</span></li></ol>
 </div></section>
-
-<section class="band tint"><div class="wrap phonewrap">
-  <div><h2>On your phone, like an app</h2><p style="margin-top:14px;font-size:17px">Install it from the browser. The dashboard, leads and tasks fit the small screen, so a rep can call back a lead from anywhere.</p></div>
-  <div class="phone"><img src="img/mobile.jpg" alt="Munshi CRM dashboard on a phone" loading="lazy" width="600" height="1022"></div>
+<section class="band cost"><div class="wrap">
+  <div><div class="big">₹0</div><h2>per user, forever</h2></div>
+  <div><p>No plans, trials or licence keys, and no limit on users, companies or records.</p><ul class="chips2"><li>Node.js + SQLite</li><li>SMTP, Brevo or Resend</li><li>Telegram, Slack, Discord</li><li>Cloudflare Tunnel</li><li>MIT licence</li></ul></div>
 </div></section>
-
-<section class="band" id="connect"><div class="wrap rule split">
-  <div>
-    <h2>Connect your website in one line</h2>
-    <p style="margin-top:14px;font-size:17px">In the CRM, go to <b>Settings → Website forms → Add form → Connect to website</b>, and paste the snippet before <code>&lt;/body&gt;</code>. Your forms keep working exactly as before; a copy of each signup arrives as a lead.</p>
-    <p class="small mute">Other ways in: a plain HTML form action, the server API (<code>POST /api/v1/leads</code>), a hosted form link, or the booking page. To troubleshoot, add <code>data-debug</code> and watch the browser console.</p>
-  </div>
-  <div class="cb"><span class="lbl">HTML</span><pre>&lt;script src="https://crm.yourcompany.com/embed/crm-capture.js"
-        data-crm="https://crm.yourcompany.com"
-        data-key="pk_xxxxxxxx" data-forms="auto" async&gt;&lt;/script&gt;</pre></div>
-</div></section>
-
 <section class="band tint" id="start"><div class="wrap">
-  <div class="sh"><h2>Install in a minute</h2><p>You need Node.js 22.5 or newer. Nothing else. Open it in your browser and create the owner account.</p></div>
-  <details class="more"><summary>Show install steps</summary>
-  <div class="split">
-    <div>
-      <div class="cb"><span class="lbl">Terminal</span><pre>git clone https://github.com/abhinav-tarkar/munshi-crm.git
+  <div class="sh"><h2>Get started</h2><p>Needs Node.js 22.5 or newer. Nothing else.</p></div>
+  <div class="tabs" data-tabs><div role="tablist" aria-label="Ways to start"><button role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0" type="button">With Node.js</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" type="button">With Docker</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" type="button">Connect your site</button></div><div role="tabpanel" id="p0" aria-labelledby="t0"><ol class="steps"><li>Clone the repository.</li><li>Run npm start, then open it and create the owner account.</li><li>Optional: npm run seed loads demo data.</li></ol><div class="cb"><span class="lbl">Terminal</span><pre>git clone https://github.com/abhinav-tarkar/munshi-crm.git
 cd munshi-crm
-npm start                    # one company → http://localhost:3000</pre></div>
-      <div class="cb"><span class="lbl">Optional</span><pre>npm run seed                 # demo data: admin@example.com / Changeme-2026
-CRM_MODE=saas npm start      # host many companies; each signs up on its own
-npm test                     # 26 automated tests</pre></div>
-      <div class="cb"><span class="lbl">Docker</span><pre>cp .env.example .env && docker compose -f deploy/docker-compose.yml up -d</pre></div>
-    </div>
-    <div>
-      <h3 style="margin-bottom:10px">Two ways to run it</h3>
-      <table class="t"><tbody>
-        <tr><td>Single company</td><td>One business on its own server. The default.</td></tr>
-        <tr><td>Multi-company</td><td>Host many companies on one server: company sign-up, suspend or delete companies, a platform console. Each company's data is isolated, and tests check it.</td></tr>
-      </tbody></table>
-      <p style="margin-top:16px"><b>Upgrading:</b> replace the code and start it. The database upgrades itself on first start. Nightly backups are on by default.</p>
-      <p class="small mute">Guides in the repository: Admin guide, Deployment (hosting, HTTPS, backups, upgrades), Security, Data protection and the full Features sheet.</p>
-    </div>
-  </div>
-</details>
+npm start          # http://localhost:3000</pre></div></div><div role="tabpanel" id="p1" aria-labelledby="t1" hidden><ol class="steps"><li>Copy the example settings.</li><li>Start it with Docker Compose.</li></ol><div class="cb"><span class="lbl">Terminal</span><pre>cp .env.example .env
+docker compose -f deploy/docker-compose.yml up -d</pre></div></div><div role="tabpanel" id="p2" aria-labelledby="t2" hidden><ol class="steps"><li>In the CRM: Settings → Website forms → Add form → Connect to website.</li><li>Paste the snippet before &lt;/body&gt;. Your forms keep working as before.</li></ol><div class="cb"><span class="lbl">HTML</span><pre>&lt;script src=&quot;https://crm.yourcompany.com/embed/crm-capture.js&quot;
+  data-crm=&quot;https://crm.yourcompany.com&quot; data-key=&quot;pk_xxx&quot; data-forms=&quot;auto&quot; async&gt;&lt;/script&gt;</pre></div></div></div>
+  <p class="small mute" style="margin-top:18px">Full documentation lives in the <a href="https://github.com/abhinav-tarkar/munshi-crm" target="_blank" rel="noopener">GitHub repository</a>.</p>
 </div></section>
-
-<section class="band" id="security"><div class="wrap rule">
-  <div class="sh"><h2>Secure and compliant by default</h2><p>Your data stays on your server. One Node.js process using only built-in modules means no third-party supply-chain risk.</p></div>
-  <div class="g3">
-    <div class="card"><h3>Sign-in</h3><ul class="ticks">
-      <li>Passwords hashed with scrypt and a per-user salt; minimum 10 characters, common passwords rejected</li>
-      <li>Two-step sign-in with any authenticator app, plus recovery codes; can be required company-wide</li>
-      <li>Lockout after 8 failed attempts; rate limits on sign-in, sign-up, reset and public forms</li>
-      <li>Sessions you can see and revoke; changing a password signs out other devices</li>
-    </ul></div>
-    <div class="card"><h3>Data</h3><ul class="ticks">
-      <li>Stored credentials encrypted with AES-256-GCM</li>
-      <li>CSRF protection and a strict Content-Security-Policy</li>
-      <li>Audit log</li>
-      <li>Invitations, password resets and API tokens stored hashed and single-use or revocable</li>
-      <li>Every query scoped to the signed-in company; cross-company links refused</li>
-    </ul></div>
-    <div class="card"><h3>India DPDP Act and GDPR</h3><ul class="ticks">
-      <li>Consent records with the exact wording, time and source</li>
-      <li>Unsubscribe links and the <code>List-Unsubscribe</code> header on every marketing email</li>
-      <li>Do-not-contact list</li>
-      <li>Export or erase one person's data in one click</li>
-      <li>Automatic data retention</li>
-    </ul></div>
-  </div>
-  <p class="small mute" style="margin-top:14px">The data-protection features help a company meet its obligations; they're not legal advice, and the company using the CRM stays responsible for its own compliance.</p>
+<section class="band" id="help"><div class="wrap">
+  <div class="sh"><h2>Help</h2><p>Quick fixes for the questions people hit first.</p></div>
+  <div class="help"><div class="hc"><h3>Leads are not arriving?</h3><p>Add data-debug to the script tag and watch the browser console. Check the allowed-websites list.</p></div><div class="hc"><h3>Tracking, quote or booking links are wrong?</h3><p>Set PUBLIC_URL to your https address.</p></div><div class="hc"><h3>Running behind Caddy, Nginx or Cloudflare?</h3><p>Set TRUST_PROXY=1.</p></div><div class="hc"><h3>Worried about backups?</h3><p>Nightly backups go to DATA_DIR. Back up the encryption key with the database.</p></div></div>
+  <div class="stuck"><b>Still stuck?</b><button class="btn" type="button" data-tour>Replay the tour</button><a class="btn acc" href="https://github.com/abhinav-tarkar/munshi-crm/issues" target="_blank" rel="noopener">Open an issue on GitHub ↗</a></div>
 </div></section>
-
-<section class="band tint" id="settings"><div class="wrap">
-  <details class="more whole"><summary>Settings and project layout<small>Environment variables and where the code lives · tap to open</small></summary><div class="split">
-  <div>
-    
-    <p style="margin-top:14px">Set these as environment variables.</p>
-    <div class="scroll"><table class="t"><tbody>
-      <tr><td><code>CRM_MODE</code></td><td><code>single</code> (default, one company) or <code>saas</code> (many companies)</td></tr>
-      <tr><td><code>PUBLIC_URL</code></td><td>Your https address, needed for email tracking, unsubscribe, quote and booking links</td></tr>
-      <tr><td><code>PORT</code>, <code>HOST</code></td><td>Where to listen (default 3000, 0.0.0.0)</td></tr>
-      <tr><td><code>DATA_DIR</code></td><td>Database, encryption key and backups (default <code>./data</code>)</td></tr>
-      <tr><td><code>APP_SECRET</code></td><td>Optional fixed encryption key; otherwise one is generated. Back it up with the database.</td></tr>
-      <tr><td><code>TRUST_PROXY</code></td><td><code>1</code> behind Caddy, Nginx or Cloudflare</td></tr>
-      <tr><td><code>BACKUPS</code></td><td><code>off</code> to turn off nightly backups</td></tr>
-    </tbody></table></div>
-  </div>
-  <div>
-    <h3 style="margin-bottom:10px">Project layout</h3>
-    <div class="scroll"><table class="t"><tbody>
-      <tr><td><code>server.js</code></td><td>HTTP server, routing, background jobs (reminders, sequences, retention, backups)</td></tr>
-      <tr><td><code>src/db.js</code></td><td>Schema, automatic migrations, per-company settings</td></tr>
-      <tr><td><code>src/auth.js</code>, <code>secret.js</code></td><td>Passwords, sessions, two-step sign-in, tokens, encryption at rest</td></tr>
-      <tr><td><code>src/routes/</code></td><td>Auth, records, sales, admin, platform, public, docs</td></tr>
-      <tr><td><code>src/services/</code></td><td>Lead capture and scoring, automations and webhooks, email, sequences, custom fields, notifications</td></tr>
-      <tr><td><code>public/</code></td><td>Web app (plain JavaScript, no build step), embed script, booking page, phone app files</td></tr>
-      <tr><td><code>test/</code></td><td>Company isolation, features, core</td></tr>
-    </tbody></table></div>
-    <p class="small" style="margin-top:12px">Contributions welcome. Run <code>npm test</code> before opening a pull request, and keep the project free of runtime dependencies.</p>
-  </div>
-</div></details>
+<section class="band tint" id="faq"><div class="wrap">
+  <div class="sh"><h2>FAQs</h2><p>Short answers about cost, privacy and limits.</p></div>
+  <div class="faqs"><div><details class="faq"><summary>Is it really free?</summary><div>Yes. MIT licensed, free for any number of users and companies, including commercial use.</div></details><details class="faq"><summary>Where is my data?</summary><div>On your own server, in SQLite. You can export everything at any time.</div></details><details class="faq"><summary>Can I host many companies?</summary><div>Yes. Multi-company mode isolates each company&#x27;s data, and tests check it.</div></details></div><div><details class="faq"><summary>Which email can it send from?</summary><div>Any SMTP account (Gmail, Zoho, Outlook app passwords), or Brevo and Resend free plans.</div></details><details class="faq"><summary>How do I upgrade?</summary><div>Replace the code and start it. The database upgrades itself.</div></details><details class="faq"><summary>Does it work on phones?</summary><div>Yes. It installs like an app.</div></details></div></div>
 </div></section>
-
-<section class="band hire" id="author"><div class="wrap">
-  <div>
-    <h2>Built by Abhinav Tarkar</h2>
-    <p>I handled credit-card EMI requests at Axis Bank and worked in customer care before that. Now I turn the problems I saw there into products, and build the first version myself. Open to Associate Product Manager, Product Analyst and Product Ops roles in payments and banking: Delhi NCR, Mumbai, Bengaluru or remote.</p>
-  </div>
-  <div>
-    <div class="row"><a class="btn acc" href="https://abhinav-tarkar.github.io/cv/Abhinav-Tarkar-CV.pdf" target="_blank" rel="noopener">Download my CV ↗</a><a class="btn" href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://abhinav-tarkar.github.io/" target="_blank" rel="noopener">Portfolio ↗</a></div>
-    <p class="mail">Email: abhinavspambox@gmail.com</p>
-  </div>
+<section class="band closing hire" id="author"><div class="wrap">
+  <div><h2>Built by Abhinav Tarkar</h2><p>Payments and banking problems, turned into working products. Open to APM, Product Analyst and Product Ops roles.</p></div>
+  <div class="row"><a class="btn acc" href="#see">Watch the 6-minute demo</a><a class="btn" href="https://abhinav-tarkar.github.io/cv/Abhinav-Tarkar-CV.pdf" target="_blank" rel="noopener">CV ↗</a><a class="btn" href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </div></section>
-
+</main>
 <footer class="band foot"><div class="wrap">
-  <h2>More by Abhinav Tarkar</h2>
+  <h2>More by Abhinav</h2>
   <div class="others" id="others"></div>
-  <div class="contact">
-    <a class="btn" href="https://github.com/abhinav-tarkar/munshi-crm" target="_blank" rel="noopener">Munshi CRM on GitHub ↗</a>
-    <a href="https://abhinav-tarkar.github.io/">Portfolio</a><a href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn</a><span>abhinavspambox@gmail.com</span>
-  </div>
-  <p class="fine">Munshi CRM is MIT licensed: free to use, change and share for any number of users and companies, including commercial use. Free plans of other services change, so check their current limits. This site is static, hosted free on GitHub Pages, and has no trackers.</p>
+  <div class="contact"><a href="https://abhinav-tarkar.github.io/">Portfolio</a><a href="https://github.com/abhinav-tarkar/" target="_blank" rel="noopener">GitHub</a><span>abhinavspambox@gmail.com</span></div>
+  <p class="fine">Static site on GitHub Pages. Free to host, no trackers.</p>
 </div></footer>
+<dialog class="tour" id="tour" aria-labelledby="tour-t">
+  <div class="tour-in"><figure><img alt="" src="img/website-forms.jpg"></figure>
+  <div class="tour-c"><p class="tour-n">Step 1 of 4</p><h3 id="tour-t">Connect your website</h3><p class="tx">Paste one script tag. Every signup and contact form becomes a lead.</p>
+  <div class="tour-nav"><span class="tour-dots"></span><button class="btn sm" type="button" data-prev-step>Back</button><button class="btn sm acc" type="button" data-next-step>Next</button></div></div></div>
+  <button class="tour-x" type="button" aria-label="Close the tour">×</button>
+</dialog>
+<script type="application/json" id="tour-data">[{"t": "Connect your website", "d": "Paste one script tag. Every signup and contact form becomes a lead.", "img": "img/website-forms.jpg", "alt": "Connect your website"}, {"t": "Leads arrive scored", "d": "Each lead is scored hot, warm or cold, assigned and auto-replied.", "img": "img/leads.jpg", "alt": "Leads arrive scored"}, {"t": "Follow up and close", "d": "Sequences follow up for you. Drag deals through the pipeline.", "img": "img/pipeline.jpg", "alt": "Follow up and close"}, {"t": "Quote and win", "d": "Send a quote; the customer accepts online and the deal is marked won.", "img": "img/quote.jpg", "alt": "Quote and win", "end": "Install it", "href": "start"}]</script>
+<div class="toast" id="toast" role="status"><span>New here? Take a 30-second tour.</span><button class="go" type="button">Start</button><button class="no" type="button">No thanks</button></div>
+<button class="totop" type="button" aria-label="Back to top">↑</button>
 <script src="../kit.js"></script>
 </body>
 </html>
