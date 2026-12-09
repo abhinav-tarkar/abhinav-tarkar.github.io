@@ -40,6 +40,19 @@ Built and tested, not deployed yet:
 - **OpenInspect**: a free, open-source (MIT), self-hosted tool that analyzes websites, Android apps, source code and screenshots you're allowed to inspect, explains how they're built, and rebuilds the interface as original React, Next.js or HTML code. Local AI through Ollama, no paid APIs; 106 automated tests. Public hosting and code coming next.
 - **Buy Me a Tofu**: a free, open-source (MIT), India-first way for creators to receive support by UPI, cards or netbanking with no platform fee; money goes straight to the creator's own Razorpay account or UPI ID. 18 languages. Code at [abhinav-tarkar/buy-me-a-tofu](https://github.com/abhinav-tarkar/buy-me-a-tofu); launch pending a production database and payment setup.
 
+## Product sites
+
+Each major product has its own full site under [`products/`](products/): every feature, screen, setup step, cost and limit written out. Static HTML sharing one stylesheet (`products/kit.css`) and script (`products/kit.js`), no build step, no trackers.
+
+| Site | Live |
+|---|---|
+| Expert Copilot | https://abhinav-tarkar.github.io/products/expert-copilot/ |
+| OpenPay | https://abhinav-tarkar.github.io/products/openpay/ |
+| OpenFlow | https://abhinav-tarkar.github.io/products/openflow/ |
+| OpenPage Studio | https://abhinav-tarkar.github.io/products/openpage-studio/ |
+| Munshi CRM | https://abhinav-tarkar.github.io/products/munshi-crm/ |
+| Buy Me a Tofu | https://abhinav-tarkar.github.io/products/buy-me-a-tofu/ |
+
 ## Case studies
 
 - [Credit Line on UPI](case-studies/credit-line-upi.html): why it stalled, what a bank should build instead, and two PRDs (activation, EMI repayment).

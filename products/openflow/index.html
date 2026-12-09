@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" style="--acc:light-dark(#0b8457,#3ddc97);--tint:light-dark(#e7f6ef,#11241c)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenFlow · free voice typing for any app</title>
+<meta name="description" content="OpenFlow is a free, self-hosted, open-source (MIT) voice dictation and command engine. Hold a key, speak, and clean text appears at your cursor in any app. Faster-Whisper, vLLM or Ollama, Qwen2.5. Tested with 200 people speaking at once.">
+<meta property="og:title" content="OpenFlow · free voice typing for any app">
+<meta property="og:description" content="Hold a key, speak, and clean text appears at your cursor. Self-hosted, no paid APIs, MIT licensed.">
+<meta property="og:image" content="https://abhinav-tarkar.github.io/projects/openflow/demo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css">
+<style>
+.say{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--hair)}
+.say:first-of-type{border-top:0}
+.say q{quotes:none;font-style:italic;color:var(--mute)}
+.say .to{font-weight:800;color:var(--acc);font-size:20px}
+.say .out{font-weight:600}
+.say small{display:block;font-size:12.5px;color:var(--mute);font-style:normal;font-weight:600;margin-bottom:2px}
+.keys kbd{display:inline-block;font:600 13px ui-monospace,Menlo,monospace;border:2px solid var(--line);border-bottom-width:4px;padding:2px 7px;margin:1px;background:var(--bg);white-space:nowrap}
+@media(max-width:600px){.say{grid-template-columns:1fr}.say .to{display:none}}
+</style>
+</head>
+<body data-product="openflow">
+
+<header class="top"><div class="wrap band" style="padding-block:10px">
+  <a class="brand" href="#top"><span class="mk">OF</span>OpenFlow</a>
+  <nav aria-label="On this page"><a href="#modes">What it does</a><a href="#hardware">Hardware</a><a href="#how">How it works</a><a href="#start">Get started</a><a href="#scale">Scaling</a><a href="#tests">Tests</a><a href="#protocol">Protocol</a></nav>
+  <a class="btn sm" href="https://github.com/abhinav-tarkar/openflow" target="_blank" rel="noopener">GitHub ↗</a>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <div class="row" style="margin:0 0 16px"><span class="badge acc">Open source · MIT</span><span class="badge">Self-hosted</span></div>
+    <h1>OpenFlow</h1>
+    <p class="tagline">Free voice typing for any app. Hold a key, speak, and clean text appears at your cursor.</p>
+    <p class="lede">Select text first and your words become an edit: "make this more formal", "translate to Hindi". Ask it to "draft an email to…" and it writes the email. A free, open-source alternative in the style of Wispr Flow, running entirely on your own hardware.</p>
+    <div class="row"><a class="btn acc" href="https://abhinav-tarkar.github.io/projects/openflow/demo.html" target="_blank" rel="noopener">Try the interactive demo ↗</a><a class="btn" href="https://github.com/abhinav-tarkar/openflow" target="_blank" rel="noopener">See the code ↗</a></div>
+    <div class="stats">
+      <div><b>200+</b><span>people speaking at once on one 24 GB GPU</span></div>
+      <div><b>39</b><span>automated tests, plus a 200-user CI smoke test</span></div>
+      <div><b>0</b><span>paid APIs, accounts or telemetry</span></div>
+    </div>
+  </div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>OpenFlow · interactive demo</span></div><img src="../../projects/openflow/demo.jpg" alt="OpenFlow demo: dictating into an email with the floating pill and waveform, and an edit command panel" width="1440" height="630"></div>
+</div></section>
+
+<section class="band cost"><div class="wrap">
+  <div><div class="big">₹0</div><h2>software cost</h2><p>Every component is free software on your own machine. You only need hardware to run it on: a laptop works for one person, one GPU serves a team.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Job</th><th>Free component</th><th>Licence</th></tr></thead>
+    <tbody>
+      <tr><td>Speech to text</td><td>Faster-Whisper / CTranslate2, Whisper weights, or whisper.cpp</td><td>MIT</td></tr>
+      <tr><td>Clean-up and commands</td><td>Qwen2.5-7B-Instruct on vLLM, or Qwen2.5-3B on Ollama</td><td>Apache-2.0</td></tr>
+      <tr><td>Voice activity</td><td>Silero VAD v5 (ONNX, no PyTorch)</td><td>MIT</td></tr>
+      <tr><td>Queue</td><td>Valkey (or any Redis 6.2+)</td><td>BSD-3</td></tr>
+      <tr><td>Spoken replies (optional)</td><td>Kokoro-82M or Piper</td><td>Apache-2.0 / MIT</td></tr>
+      <tr><td>OpenFlow itself</td><td>Gateway, worker and desktop client</td><td>MIT</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="modes"><div class="wrap rule split">
+  <div>
+    <h2>It picks the right mode for what you said</h2>
+    <p style="margin-top:14px;font-size:17px">The system prompt decides between three modes, and adapts the result to the app you're in.</p>
+    <table class="t" style="margin-top:18px"><thead><tr><th>Situation</th><th>Mode</th></tr></thead><tbody>
+      <tr><td>Text is selected</td><td><b>Edit</b>: your words are an instruction for the selection</td></tr>
+      <tr><td>An imperative or a question</td><td><b>Command</b>: it does the task</td></tr>
+      <tr><td>Anything else</td><td><b>Smart dictation</b>: removes fillers, fixes self-corrections, formats lists, matches the app's tone</td></tr>
+    </tbody></table>
+    <p class="small mute" style="margin-top:12px">The foreground app name (for example <code>Slack | #general</code> or <code>Code | main.py</code>) goes into the prompt. Chat apps get casual text, email clients get greetings and sign-offs, terminals get a single command, and code editors get code without fences.</p>
+  </div>
+  <div>
+    <h3 style="margin-bottom:6px">Examples</h3>
+    <div class="say"><q><small>You say</small>um meet at 3 actually 4</q><span class="to">→</span><span class="out"><small>Typed</small>Meet at 4.</span></div>
+    <div class="say"><q><small>Select a paragraph, say</small>make it concise</q><span class="to">→</span><span class="out"><small>Typed</small>The paragraph, rewritten shorter</span></div>
+    <div class="say"><q><small>Select text, say</small>translate to Hindi</q><span class="to">→</span><span class="out"><small>Typed</small>The selection in Hindi</span></div>
+    <div class="say"><q><small>You say</small>write a regex for Indian phone numbers</q><span class="to">→</span><span class="out"><small>Typed</small>The regex, at your cursor</span></div>
+    <div class="say"><q><small>You say</small>draft an email to the team saying the offsite moves to Thursday</q><span class="to">→</span><span class="out"><small>Typed</small>A complete email with greeting and sign-off</span></div>
+    <h3 style="margin:24px 0 10px">Keys</h3>
+    <table class="t keys"><tbody>
+      <tr><td>Push-to-talk: hold, speak, release</td><td><kbd>Ctrl</kbd>+<kbd>Space</kbd></td></tr>
+      <tr><td>Hands-free: double-tap, speak, tap again (stops after 45 s of silence)</td><td><kbd>Ctrl</kbd>+<kbd>Space</kbd> ×2</td></tr>
+      <tr><td>Conversation mode: spoken answer (needs <code>ENABLE_TTS=true</code>)</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd></td></tr>
+      <tr><td>Optional raw mode: verbatim transcript, no AI</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd></td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+
+<section class="band tint" id="hardware"><div class="wrap">
+  <div class="sh"><h2>Pick the setup that fits your machine</h2><p>From one laptop to a team server. The GPU profile needs Linux (or WSL2) with Docker, the NVIDIA driver and the NVIDIA Container Toolkit.</p></div>
+  <div class="scroll"><table class="t stack">
+    <thead><tr><th>Setup</th><th>Hardware</th><th>Models</th><th>Realistic capacity</th></tr></thead>
+    <tbody>
+      <tr><td>GPU / team server</td><td data-l="Hardware">One NVIDIA GPU with 24 GB (RTX 3090/4090, A5000, L4, A10G)</td><td data-l="Models">Whisper large-v3-turbo fp16 + Qwen2.5-7B-Instruct-AWQ</td><td data-l="Capacity"><b>200+ users</b> talking at once</td></tr>
+      <tr><td>GPU, 16 GB</td><td data-l="Hardware">RTX 4080 / 4060 Ti 16 GB / T4</td><td data-l="Models">distil-large-v3 + Qwen2.5-7B-AWQ</td><td data-l="Capacity">About 100 at once</td></tr>
+      <tr><td>CPU / laptop</td><td data-l="Hardware">Any 4+ core CPU, 8 GB RAM</td><td data-l="Models">Whisper small int8 + Qwen2.5-3B (Ollama)</td><td data-l="Capacity">1–4 users, about 1–3 s per utterance</td></tr>
+      <tr><td>Apple Silicon</td><td data-l="Hardware">M1–M4</td><td data-l="Models">whisper.cpp (Metal) + Ollama (Metal), run natively</td><td data-l="Capacity">1–3 users, fast</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap rule">
+  <div class="sh"><h2>From your voice to your cursor</h2><p>The desktop client sends only speech; the backend batches many people's audio into shared GPU passes and streams text back.</p></div>
+  <ol class="flow">
+    <li><b>Hotkey + mic</b><span>The client listens while you hold the key.</span></li>
+    <li><b>Silero VAD</b><span>Sends only speech, as 16 kHz PCM16, over a WebSocket.</span></li>
+    <li><b>Gateway</b><span>Stateless FastAPI; queues the job on a Redis Stream.</span></li>
+    <li><b>Whisper</b><span>Workers batch audio from many requests in one pass.</span></li>
+    <li><b>Qwen2.5</b><span>Cleans up or follows the command; tokens stream back.</span></li>
+    <li><b>Cursor</b><span>Text is pasted at your cursor; the clipboard is restored.</span></li>
+  </ol>
+  <div class="split" style="margin-top:34px">
+    <div><h3 style="margin-bottom:10px">Architecture</h3><div class="scroll"><pre class="ascii"> Desktop client (Python)                         Backend (Docker)   [Redis = Valkey]
+┌──────────────────────────┐   WebSocket   ┌──────────────┐   Redis Stream   ┌───────────────────────────┐
+│ Hotkey ─► Mic ─► Silero  │  PCM16 speech │  FastAPI     │  (consumer grp)  │ Worker (×N)               │
+│           VAD (ONNX)     │ ─────────────►│  gateway     │ ───────────────► │  dynamic micro-batching   │
+│ App name + selected text │               │  (stateless, │                  │  ► Faster-Whisper batched │
+│ Text injection at cursor │ ◄──────────── │   N procs)   │ ◄─────────────── │  ► vLLM stream (Qwen2.5)  │
+│ Floating pill + waveform │  tokens/done  └──────────────┘   Redis pub/sub  │  ► Kokoro TTS (optional)  │
+└──────────────────────────┘                                                 └───────────────────────────┘</pre></div>
+      <p class="small mute" style="margin-top:10px">The system prompt and few-shot examples are identical across requests, so vLLM prefix caching keeps them in the KV cache and each request pays only for its own few dozen tokens.</p></div>
+    <div><h3 style="margin-bottom:10px">What's in the repository</h3><table class="t"><tbody>
+      <tr><td><code>backend/server.py</code></td><td>WebSocket gateway, backpressure, result routing</td></tr>
+      <tr><td><code>backend/worker.py</code></td><td>Redis Streams consumer, dynamic batching, crash recovery</td></tr>
+      <tr><td><code>backend/stt.py</code></td><td>Faster-Whisper cross-request batching, whisper.cpp, mock</td></tr>
+      <tr><td><code>backend/llm.py</code></td><td>Streaming OpenAI-compatible client (vLLM, SGLang, Ollama)</td></tr>
+      <tr><td><code>backend/prompts.py</code></td><td>The context-aware system prompt and few-shots</td></tr>
+      <tr><td><code>backend/tts.py</code></td><td>Kokoro-82M / Piper</td></tr>
+      <tr><td><code>client/</code></td><td>Hotkeys, mic + VAD, active app and selection, text injection, floating pill (tkinter), settings</td></tr>
+      <tr><td><code>scripts/loadtest.py</code></td><td>N simulated users with p50/p95/p99 latency</td></tr>
+    </tbody></table></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="start"><div class="wrap">
+  <div class="sh"><h2>Get started</h2><p>Run the backend with Docker, then the desktop client with Python 3.10–3.12 on Windows, macOS or Linux (X11).</p></div>
+  <div class="split">
+    <div>
+      <h3>1. Backend</h3>
+      <div class="cb"><span class="lbl">Terminal</span><pre>git clone https://github.com/abhinav-tarkar/openflow.git && cd openflow
+cp .env.example .env     # shared server: GATEWAY_BIND=0.0.0.0 and a long API_TOKEN</pre></div>
+      <p class="small"><b>GPU, high concurrency.</b> The first start downloads about 7 GB of models.</p>
+      <div class="cb"><span class="lbl">GPU</span><pre>docker compose --profile gpu up -d --build
+curl localhost:8000/health   # {"ok":true,"queue_depth":0,"workers":1,...}</pre></div>
+      <p class="small"><b>CPU or low VRAM</b> (Ollama fallback). Swap in <code>qwen2.5:7b-instruct</code> or <code>llama3.2:3b</code>, and Whisper <code>base</code> or <code>distil-small.en</code>.</p>
+      <div class="cb"><span class="lbl">CPU</span><pre>docker compose --profile cpu up -d --build</pre></div>
+      <p class="small"><b>Lowest RAM:</b> run whisper.cpp's server with <code>large-v3-turbo-q5_0</code> and start with <code>CPU_STT_BACKEND=whisper_cpp</code>. Very fast on Apple Silicon and AVX2.</p>
+    </div>
+    <div>
+      <h3>2. Desktop client</h3>
+      <div class="cb"><span class="lbl">Terminal</span><pre>cd client
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+mkdir -p ~/.openflow && cp config.example.json ~/.openflow/config.json
+python app.py</pre></div>
+      <p class="small">The Silero VAD model (2 MB) downloads on first run.</p>
+      <h3 style="margin-top:18px">Platform notes</h3>
+      <ul class="ticks small">
+        <li><b>Windows:</b> works out of the box. Space is suppressed while the combo is held, so apps never see Ctrl+Space.</li>
+        <li><b>macOS:</b> grant Accessibility, Input Monitoring and Microphone to your terminal. Ctrl+Space switches input sources by default: turn that off or choose another combo, such as Right-Option.</li>
+        <li><b>Linux:</b> X11 works (<code>xdotool xclip python3-tk</code>). Wayland blocks global keys and synthetic paste by design; use XWayland or a desktop shortcut.</li>
+        <li><b>Selection</b> is read with a clipboard round-trip and restored afterwards. Text clipboards only; an image on the clipboard is lost.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="scale"><div class="wrap rule">
+  <div class="sh"><h2>Built to scale, and to survive crashes</h2><p>"200 concurrent" means 200 people finishing an utterance at the same moment: about 1,600 seconds of audio and 100,000 tokens. On one 24 GB GPU the audio clears in a few seconds and the tokens fit in memory at once.</p></div>
+  <div class="g3">
+    <div class="card"><h3>One GPU</h3><table class="t small"><tbody>
+      <tr><td><code>VLLM_MAX_NUM_SEQS</code></td><td>256 sequences decoded together</td></tr>
+      <tr><td><code>VLLM_GPU_UTIL</code></td><td>0.70 of VRAM for vLLM; the rest for Whisper</td></tr>
+      <tr><td><code>STT_BATCH_SIZE</code></td><td>24 audio windows per pass, across requests</td></tr>
+      <tr><td><code>STT_BATCH_WINDOW_MS</code></td><td>15 ms wait to fill a batch</td></tr>
+      <tr><td><code>GATEWAY_PROCS</code></td><td>2 uvicorn processes</td></tr>
+    </tbody></table></div>
+    <div class="card"><h3>More machines</h3><ul class="ticks">
+      <li>More workers: <code>--scale worker-gpu=2</code> (about 1.6 GB each)</li>
+      <li>More GPU hosts: point each worker at one shared Redis</li>
+      <li>More gateways behind nginx, Caddy or HAProxy; no sticky sessions</li>
+      <li>SGLang works as a drop-in for vLLM</li>
+    </ul></div>
+    <div class="card"><h3>Fault tolerance</h3><ul class="ticks">
+      <li>Workers heartbeat every 3 s; a dead worker's jobs are reclaimed within about 10 s</li>
+      <li>Stale jobs expire once the user has given up</li>
+      <li>A full queue returns "server busy" instead of unbounded latency</li>
+      <li><code>/health</code> and Prometheus <code>/metrics</code></li>
+    </ul></div>
+  </div>
+  <div class="note"><p><b>Production checklist.</b> The gateway listens on 127.0.0.1 by default; to expose it, set <code>GATEWAY_BIND=0.0.0.0</code> with an <code>API_TOKEN</code> and put TLS in front (<code>wss://host/ws</code>). Pin <code>VLLM_TAG</code>. Keep Redis private: it carries raw audio, and nothing is saved to disk. Measure your own hardware with <code>scripts/loadtest.py --clients 200</code>.</p></div>
+</div></section>
+
+<section class="band tint" id="tests"><div class="wrap">
+  <div class="sh"><h2>39 tests that run anywhere in about 30 seconds</h2><p>The suite starts real processes (Redis, the gateway with 2 workers, worker processes) with mock speech and AI engines, so no GPU is needed. CI also builds the Docker images and runs a 200-user load test.</p></div>
+  <div class="scroll"><table class="t stack"><thead><tr><th>Area</th><th>What is checked</th></tr></thead><tbody>
+    <tr><td>Prompt</td><td data-l="Checked">The prompt is embedded verbatim; the cached prefix is identical across requests; output clean-up</td></tr>
+    <tr><td>Whisper batching</td><td data-l="Checked">Audio from many requests shares one GPU pass and returns to the right request; forced languages batch separately; non-speech is dropped</td></tr>
+    <tr><td>Pipeline</td><td data-l="Checked">Dictation, raw and edit flows; auth; cancel; too-short and too-long audio; many utterances on one socket; <b>200 concurrent users with 0 errors</b></td></tr>
+    <tr><td>Resilience</td><td data-l="Checked">Full queue returns "busy"; jobs held by a <b>killed worker are reclaimed</b>; stale jobs expire; bad JSON doesn't drop the socket</td></tr>
+    <tr><td>Client</td><td data-l="Checked">Hold, tap, double-tap and exact combos; Ctrl never released while held; VAD pre-roll and hang-over; the real Silero model; client against the real gateway</td></tr>
+  </tbody></table></div>
+  <div class="cb"><span class="lbl">Terminal</span><pre>pip install -r backend/requirements-gateway.txt -r backend/requirements-worker.txt
+pip install numpy onnxruntime websockets pyperclip pytest ruff
+ruff check . && pytest -q</pre></div>
+  <p class="small mute">In mock mode, 300 concurrent clients complete with 0 errors. Real-model quality and speed need a GPU, so measure them on your own hardware.</p>
+</div></section>
+
+<section class="band" id="protocol"><div class="wrap rule split">
+  <div>
+    <h2>Any language can be a client</h2>
+    <p style="margin-top:14px;font-size:17px">A Tauri, Rust or Electron front end only has to speak this small WebSocket protocol.</p>
+  </div>
+  <div class="cb"><span class="lbl">Wire protocol</span><pre>client → {"type":"start","uid":"&lt;id&gt;"}
+client → &lt;binary: PCM16 LE, mono, 16 kHz — speech-only bursts&gt;
+client → {"type":"stop","uid":"&lt;id&gt;","mode":"dictate|raw|conversation",
+          "active_app":"Slack | #general","selected_text":"","language":null}
+server → {"type":"queued"} {"type":"transcript","text":…} {"type":"token","text":…}*
+         {"type":"tts","audio_b64":…}? {"type":"done","text":…,"timings":{…}} | {"type":"error"}</pre></div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <h2>More by Abhinav Tarkar</h2>
+  <div class="others" id="others"></div>
+  <div class="contact">
+    <a class="btn" href="https://github.com/abhinav-tarkar/openflow" target="_blank" rel="noopener">OpenFlow on GitHub ↗</a>
+    <a href="https://abhinav-tarkar.github.io/">Portfolio</a><a href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn</a><span>abhinavspambox@gmail.com</span>
+  </div>
+  <p class="fine">OpenFlow is MIT licensed. Capacity figures are estimates from the project's own maths; measure on your hardware. This site is static, hosted free on GitHub Pages, and has no trackers.</p>
+</div></footer>
+<script src="../kit.js"></script>
+</body>
+</html>

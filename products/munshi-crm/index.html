@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" style="--acc:light-dark(#9a5b00,#f5b544);--tint:light-dark(#fdf3e1,#2a2010)">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Munshi CRM · free sales CRM</title>
+<meta name="description" content="Munshi CRM is a free, open-source (MIT) sales CRM that turns every signup on your website into a lead, follows up automatically and tracks deals to the end. Zero dependencies: runs on Node.js alone. Built for Indian businesses, works anywhere.">
+<meta property="og:title" content="Munshi CRM · free sales CRM">
+<meta property="og:description" content="Turn every website signup into a lead, follow up automatically, close the deal. Free forever, zero dependencies.">
+<meta property="og:image" content="https://abhinav-tarkar.github.io/projects/munshi-crm/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kit.css">
+<style>
+.video{border:2px solid var(--line);background:#000;box-shadow:12px 12px 0 var(--acc)}
+.video video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.phonewrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:760px){.phonewrap{grid-template-columns:1fr}.phonewrap .phone{justify-self:center}}
+</style>
+</head>
+<body data-product="munshi-crm">
+
+<header class="top"><div class="wrap band" style="padding-block:10px">
+  <a class="brand" href="#top"><span class="mk">M</span>Munshi CRM</a>
+  <nav aria-label="On this page"><a href="#demo">Demo</a><a href="#features">Features</a><a href="#screens">Screens</a><a href="#connect">Connect your site</a><a href="#start">Install</a><a href="#security">Security</a><a href="#settings">Settings</a></nav>
+  <a class="btn sm" href="https://github.com/abhinav-tarkar/munshi-crm" target="_blank" rel="noopener">GitHub ↗</a>
+</div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <div class="row" style="margin:0 0 16px"><span class="badge acc">Open source · MIT</span><span class="badge">v3.0.0</span></div>
+    <h1>Munshi CRM</h1>
+    <p class="tagline">A free sales CRM that turns every signup on your website into a lead, then helps your team follow up and close the deal.</p>
+    <p class="lede"><i>Munshi</i> is the old word for the trusted clerk who kept a business's books in order. This one keeps your sales in order: every lead captured, every follow-up remembered, every deal tracked. Built for Indian businesses, and works anywhere.</p>
+    <div class="row"><a class="btn acc" href="#demo">Watch the 6-minute demo</a><a class="btn" href="https://github.com/abhinav-tarkar/munshi-crm" target="_blank" rel="noopener">See the code ↗</a></div>
+    <div class="stats">
+      <div><b>0</b><span>npm dependencies: Node.js alone</span></div>
+      <div><b>26</b><span>automated tests, including company isolation</span></div>
+      <div><b>∞</b><span>users, companies and records, no limits</span></div>
+    </div>
+  </div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>Munshi CRM · dashboard</span></div><img src="img/dashboard.jpg" alt="Munshi CRM dashboard with new leads, open pipeline in lakh, won deals, leads captured chart and lead funnel" width="1280" height="800"></div>
+</div></section>
+
+<section class="band cost"><div class="wrap">
+  <div><div class="big">₹0</div><h2>per seat, forever</h2><p>MIT licence. No plans, no trials, no licence keys and no per-seat fees to third parties. Every service it needs has a free option.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Need</th><th>Free option</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td>Server and database</td><td>Node.js built-in modules and SQLite</td><td>Free</td></tr>
+      <tr><td>Email</td><td>SMTP with a Gmail, Zoho or Outlook app password, or Brevo / Resend free plans</td><td>Free</td></tr>
+      <tr><td>Alerts</td><td>Telegram bots, Slack and Discord webhooks</td><td>Free</td></tr>
+      <tr><td>Calendar</td><td>Google Calendar links and standard .ics files, no API keys</td><td>Free</td></tr>
+      <tr><td>PDF quotes</td><td>The browser's "Save as PDF"</td><td>Free</td></tr>
+      <tr><td>Hosting</td><td>Your own machine with Cloudflare Tunnel, or a free cloud VM</td><td>Free</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap rule split" style="align-items:center">
+  <div>
+    <h2>See it work, start to finish</h2>
+    <p style="margin-top:14px;font-size:17px">A 6-minute walkthrough: a signup on a website becomes a lead, gets a follow-up sequence, turns into a deal and closes with a quote the customer accepts online.</p>
+    <p class="small mute">Captions included. The video loads only when you press play.</p>
+  </div>
+  <div class="video"><video controls preload="none" poster="../../projects/munshi-crm/poster.jpg" playsinline><source src="../../projects/munshi-crm/demo.mp4" type="video/mp4"><track kind="captions" src="../../projects/munshi-crm/captions.vtt" srclang="en" label="English" default>Your browser can't play this video. <a href="../../projects/munshi-crm/demo.mp4">Download it</a>.</video></div>
+</div></section>
+
+<section class="band tint" id="features"><div class="wrap">
+  <div class="sh"><h2>Capture, sell, run the team</h2><p>A sales CRM your team will actually use, with the Indian details built in: ₹ and lakh/crore formatting, GST-style quotes, WhatsApp logging and DPDP Act tools.</p></div>
+  <div class="g3">
+    <div class="card"><h3>Never miss a lead</h3><ul class="ticks">
+      <li>One script tag captures signup, contact and demo forms on WordPress (Contact Form 7, Elementor, Gravity Forms), Webflow, Wix, Shopify, HubSpot-style and hand-written forms</li>
+      <li>Fields recognised by name, label, placeholder or autocomplete; login forms skipped; passwords and card numbers never sent</li>
+      <li>Plain HTML form endpoint, server API, hosted lead form and a meeting booking page</li>
+      <li>UTM and campaign tracking, duplicate merging, spam honeypot, allowed-websites list</li>
+      <li>Round-robin assignment, instant auto-reply, 0–100 lead scoring (hot, warm, cold)</li>
+    </ul></div>
+    <div class="card"><h3>Follow up automatically</h3><ul class="ticks">
+      <li>Email sequences: welcome, follow-up, call reminder, last check-in</li>
+      <li>Sequences stop on their own when someone replies, unsubscribes or becomes a customer</li>
+      <li>Email open and click tracking</li>
+      <li>Automations: when something happens, if a condition holds, then create tasks, send emails, assign, tag or alert</li>
+      <li>Alerts in the app, by email and on Telegram</li>
+    </ul></div>
+    <div class="card"><h3>Close more deals</h3><ul class="ticks">
+      <li>Convert a lead into a contact, company and deal in one click</li>
+      <li>Drag-and-drop pipeline with weighted forecast, won and lost reasons, and warnings for deals that go quiet</li>
+      <li>One timeline for calls, meetings, WhatsApp, notes and emails</li>
+      <li>Quotes with GST-style tax and discounts that customers accept online by typing their name; the deal is marked won</li>
+    </ul></div>
+    <div class="card"><h3>Know your numbers</h3><ul class="ticks">
+      <li>Dashboard, lead funnel and revenue forecast by month</li>
+      <li>Team leaderboard</li>
+      <li>Lead sources, campaigns and lost-deal reasons</li>
+    </ul></div>
+    <div class="card"><h3>Fits your business</h3><ul class="ticks">
+      <li>Custom fields (11 types) for leads, contacts, companies and deals, used in forms, lists, filters, CSV, website capture and the API</li>
+      <li>Roles: admin, manager, sales rep</li>
+      <li>Your own logo and colours; light and dark mode</li>
+      <li>Installs on phones like an app</li>
+    </ul></div>
+    <div class="card"><h3>Open and connected</h3><ul class="ticks">
+      <li>REST API with documentation at <code>/api/docs</code> and personal API tokens</li>
+      <li>Signed webhooks for Slack, Discord, Google Sheets, Zapier, Make and n8n</li>
+      <li>Works with Gmail, Zoho, Outlook, Brevo, Resend and Telegram</li>
+      <li>Full data export at any time</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="screens"><div class="wrap" data-gal>
+  <div class="sh"><h2>Screens</h2><p>Every screen from a running installation with demo data for the sample company "Acme Cloud".</p></div>
+  <div class="gal">
+    <figure><img src="img/leads.jpg" alt="Leads list with score, source, owner and budget" loading="lazy" width="1280" height="800"><figcaption><b>Leads</b>Score, source, owner and budget for every lead, with filters.</figcaption></figure>
+    <figure><img src="img/lead.jpg" alt="Lead details with timeline, tasks and where they came from" loading="lazy" width="1280" height="800"><figcaption><b>Lead details</b>Timeline, tasks and exactly where the lead came from.</figcaption></figure>
+    <figure><img src="img/pipeline.jpg" alt="Drag-and-drop pipeline of deals by stage" loading="lazy" width="1280" height="800"><figcaption><b>Pipeline</b>Drag deals between stages; weighted value per stage.</figcaption></figure>
+    <figure><img src="img/quote.jpg" alt="Online quote with GST and an accept form" loading="lazy" width="1280" height="800"><figcaption><b>Online quote</b>The customer types their name to accept; the deal is marked won.</figcaption></figure>
+    <figure><img src="img/reports.jpg" alt="Reports: forecast, funnel, leaderboard, sources and campaigns" loading="lazy" width="1280" height="800"><figcaption><b>Reports</b>Forecast, funnel, leaderboard, sources, campaigns and lost reasons.</figcaption></figure>
+    <figure><img src="img/website-forms.jpg" alt="Website forms settings with connect to website buttons" loading="lazy" width="1280" height="800"><figcaption><b>Website forms</b>Connect each form on your site in a minute.</figcaption></figure>
+  </div>
+  <div class="gnav"><button class="btn sm" type="button" data-prev aria-label="Previous screen">←</button><button class="btn sm" type="button" data-next aria-label="Next screen">→</button></div>
+</div></section>
+
+<section class="band tint"><div class="wrap phonewrap">
+  <div><h2>On your phone, like an app</h2><p style="margin-top:14px;font-size:17px">Install it from the browser. The dashboard, leads and tasks fit the small screen, so a rep can call back a lead from anywhere.</p></div>
+  <div class="phone"><img src="img/mobile.jpg" alt="Munshi CRM dashboard on a phone" loading="lazy" width="600" height="1022"></div>
+</div></section>
+
+<section class="band" id="connect"><div class="wrap rule split">
+  <div>
+    <h2>Connect your website in one line</h2>
+    <p style="margin-top:14px;font-size:17px">In the CRM, go to <b>Settings → Website forms → Add form → Connect to website</b>, and paste the snippet before <code>&lt;/body&gt;</code>. Your forms keep working exactly as before; a copy of each signup arrives as a lead.</p>
+    <p class="small mute">Other ways in: a plain HTML form action, the server API (<code>POST /api/v1/leads</code>), a hosted form link, or the booking page. To troubleshoot, add <code>data-debug</code> and watch the browser console.</p>
+  </div>
+  <div class="cb"><span class="lbl">HTML</span><pre>&lt;script src="https://crm.yourcompany.com/embed/crm-capture.js"
+        data-crm="https://crm.yourcompany.com"
+        data-key="pk_xxxxxxxx" data-forms="auto" async&gt;&lt;/script&gt;</pre></div>
+</div></section>
+
+<section class="band tint" id="start"><div class="wrap">
+  <div class="sh"><h2>Install in a minute</h2><p>You need Node.js 22.5 or newer. Nothing else. Open it in your browser and create the owner account.</p></div>
+  <div class="split">
+    <div>
+      <div class="cb"><span class="lbl">Terminal</span><pre>git clone https://github.com/abhinav-tarkar/munshi-crm.git
+cd munshi-crm
+npm start                    # one company → http://localhost:3000</pre></div>
+      <div class="cb"><span class="lbl">Optional</span><pre>npm run seed                 # demo data: admin@example.com / Changeme-2026
+CRM_MODE=saas npm start      # host many companies; each signs up on its own
+npm test                     # 26 automated tests</pre></div>
+      <div class="cb"><span class="lbl">Docker</span><pre>cp .env.example .env && docker compose -f deploy/docker-compose.yml up -d</pre></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px">Two ways to run it</h3>
+      <table class="t"><tbody>
+        <tr><td>Single company</td><td>One business on its own server. The default.</td></tr>
+        <tr><td>Multi-company</td><td>Host many companies on one server: company sign-up, suspend or delete companies, a platform console. Each company's data is isolated, and tests check it.</td></tr>
+      </tbody></table>
+      <p style="margin-top:16px"><b>Upgrading:</b> replace the code and start it. The database upgrades itself on first start. Nightly backups are on by default.</p>
+      <p class="small mute">Guides in the repository: Admin guide, Deployment (hosting, HTTPS, backups, upgrades), Security, Data protection and the full Features sheet.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="security"><div class="wrap rule">
+  <div class="sh"><h2>Secure and compliant by default</h2><p>Your data stays on your server. One Node.js process using only built-in modules means no third-party supply-chain risk.</p></div>
+  <div class="g3">
+    <div class="card"><h3>Sign-in</h3><ul class="ticks">
+      <li>Passwords hashed with scrypt and a per-user salt; minimum 10 characters, common passwords rejected</li>
+      <li>Two-step sign-in with any authenticator app, plus recovery codes; can be required company-wide</li>
+      <li>Lockout after 8 failed attempts; rate limits on sign-in, sign-up, reset and public forms</li>
+      <li>Sessions you can see and revoke; changing a password signs out other devices</li>
+    </ul></div>
+    <div class="card"><h3>Data</h3><ul class="ticks">
+      <li>Stored credentials encrypted with AES-256-GCM</li>
+      <li>CSRF protection and a strict Content-Security-Policy</li>
+      <li>Audit log</li>
+      <li>Invitations, password resets and API tokens stored hashed and single-use or revocable</li>
+      <li>Every query scoped to the signed-in company; cross-company links refused</li>
+    </ul></div>
+    <div class="card"><h3>India DPDP Act and GDPR</h3><ul class="ticks">
+      <li>Consent records with the exact wording, time and source</li>
+      <li>Unsubscribe links and the <code>List-Unsubscribe</code> header on every marketing email</li>
+      <li>Do-not-contact list</li>
+      <li>Export or erase one person's data in one click</li>
+      <li>Automatic data retention</li>
+    </ul></div>
+  </div>
+  <p class="small mute" style="margin-top:14px">The data-protection features help a company meet its obligations; they're not legal advice, and the company using the CRM stays responsible for its own compliance.</p>
+</div></section>
+
+<section class="band tint" id="settings"><div class="wrap split">
+  <div>
+    <h2>Settings</h2>
+    <p style="margin-top:14px">Set these as environment variables.</p>
+    <div class="scroll"><table class="t"><tbody>
+      <tr><td><code>CRM_MODE</code></td><td><code>single</code> (default, one company) or <code>saas</code> (many companies)</td></tr>
+      <tr><td><code>PUBLIC_URL</code></td><td>Your https address, needed for email tracking, unsubscribe, quote and booking links</td></tr>
+      <tr><td><code>PORT</code>, <code>HOST</code></td><td>Where to listen (default 3000, 0.0.0.0)</td></tr>
+      <tr><td><code>DATA_DIR</code></td><td>Database, encryption key and backups (default <code>./data</code>)</td></tr>
+      <tr><td><code>APP_SECRET</code></td><td>Optional fixed encryption key; otherwise one is generated. Back it up with the database.</td></tr>
+      <tr><td><code>TRUST_PROXY</code></td><td><code>1</code> behind Caddy, Nginx or Cloudflare</td></tr>
+      <tr><td><code>BACKUPS</code></td><td><code>off</code> to turn off nightly backups</td></tr>
+    </tbody></table></div>
+  </div>
+  <div>
+    <h3 style="margin-bottom:10px">Project layout</h3>
+    <div class="scroll"><table class="t"><tbody>
+      <tr><td><code>server.js</code></td><td>HTTP server, routing, background jobs (reminders, sequences, retention, backups)</td></tr>
+      <tr><td><code>src/db.js</code></td><td>Schema, automatic migrations, per-company settings</td></tr>
+      <tr><td><code>src/auth.js</code>, <code>secret.js</code></td><td>Passwords, sessions, two-step sign-in, tokens, encryption at rest</td></tr>
+      <tr><td><code>src/routes/</code></td><td>Auth, records, sales, admin, platform, public, docs</td></tr>
+      <tr><td><code>src/services/</code></td><td>Lead capture and scoring, automations and webhooks, email, sequences, custom fields, notifications</td></tr>
+      <tr><td><code>public/</code></td><td>Web app (plain JavaScript, no build step), embed script, booking page, phone app files</td></tr>
+      <tr><td><code>test/</code></td><td>Company isolation, features, core</td></tr>
+    </tbody></table></div>
+    <p class="small" style="margin-top:12px">Contributions welcome. Run <code>npm test</code> before opening a pull request, and keep the project free of runtime dependencies.</p>
+  </div>
+</div></section>
+
+<footer class="band foot"><div class="wrap">
+  <h2>More by Abhinav Tarkar</h2>
+  <div class="others" id="others"></div>
+  <div class="contact">
+    <a class="btn" href="https://github.com/abhinav-tarkar/munshi-crm" target="_blank" rel="noopener">Munshi CRM on GitHub ↗</a>
+    <a href="https://abhinav-tarkar.github.io/">Portfolio</a><a href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn</a><span>abhinavspambox@gmail.com</span>
+  </div>
+  <p class="fine">Munshi CRM is MIT licensed: free to use, change and share for any number of users and companies, including commercial use. Free plans of other services change, so check their current limits. This site is static, hosted free on GitHub Pages, and has no trackers.</p>
+</div></footer>
+<script src="../kit.js"></script>
+</body>
+</html>
