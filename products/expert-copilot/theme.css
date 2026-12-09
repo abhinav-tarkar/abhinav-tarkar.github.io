@@ -63,3 +63,19 @@ h3{font-weight:700}
 @keyframes thump{0%{opacity:0;scale:1.6}100%{opacity:1;scale:1}}
 @media(max-width:900px){.ehero .wrap{grid-template-columns:1fr}}
 @media(max-width:600px){.desk .paper{margin-right:0}.stamps{position:static;flex-direction:row;justify-content:center;margin-top:18px}.stamp{width:84px;height:84px;font-size:10.5px}.stamp b{font-size:22px}.paper{font-size:12px;padding:16px 12px}.paper li em{font-size:10px;padding:2px 5px}}
+
+/* lower sections: papers on the desk */
+.tint{background-color:var(--tint);background-image:radial-gradient(color-mix(in srgb,var(--acc) 16%,transparent) 1px,transparent 1px);background-size:22px 22px}
+.sh h2,.sum h2,.hire h2,.split>div>h2{display:inline;background:linear-gradient(transparent 64%,color-mix(in srgb,var(--acc) 22%,transparent) 64%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.g3>.card:nth-child(odd){rotate:-.5deg}.g3>.card:nth-child(even){rotate:.6deg}
+.card{background:light-dark(#fffef9,#17133a);box-shadow:6px 8px 0 color-mix(in srgb,var(--acc) 14%,transparent)}
+.t th{border-bottom:2px solid var(--acc)}
+.sum .cols div{border-top:2px solid var(--acc)}
+.sum .cols div:nth-child(1) b{color:var(--fail)}
+.sum .cols div:nth-child(3) b{color:var(--pass)}
+details.more>summary{border-style:dashed;border-color:var(--acc);color:var(--acc)}
+.hire{background:var(--desk);color:#fff;border:0}
+.hire .mail{color:rgba(255,255,255,.7)}
+.hire .btn.acc{background:#fff;border-color:#fff;color:var(--desk)}
+.hire .btn:not(.acc){background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.hire h2{background:none;color:#fff}

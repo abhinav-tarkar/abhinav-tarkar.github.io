@@ -51,6 +51,17 @@
 </svg></div>
 </section>
 
+<section class="band sum" id="summary"><div class="wrap">
+  <h2>In 30 seconds</h2>
+  <div class="cols">
+    <div><b>The problem</b><p>Payment gateways are black boxes. Learning how money really moves from checkout to payout, and why it's regulated, is hard.</p></div>
+    <div><b>What it does</b><p>A working, open-source gateway on simulated bank rails: checkout.js, UPI, cards and NetBanking, a double-entry ledger, signed webhooks and T+1 settlements.</p></div>
+    <div><b>Proof</b><p>16 end-to-end tests on real Postgres and Redis. MIT licensed. Early stage; no real money moves.</p></div>
+    <div><b>Who built it</b><p>Abhinav Tarkar, designed and built end to end. <a href="#author">More about me</a>.</p></div>
+  </div>
+</div></section>
+
+
 <section class="band cost"><div class="wrap">
   <div><div class="big">₹0</div><h2>to run, forever</h2><p>No SaaS dependencies, no API keys to buy and no telemetry. Everything runs on your own machine with Docker.</p></div>
   <div class="scroll"><table>
@@ -202,6 +213,7 @@
 
 <section class="band tint" id="start"><div class="wrap">
   <div class="sh"><h2>Run it on your own machine</h2><p>You need Docker. The setup script writes fresh random secrets, so no default secret ships in the repository.</p></div>
+  <details class="more"><summary>Show setup steps and test cards</summary>
   <div class="split">
     <div>
       <div class="cb"><span class="lbl">Terminal</span><pre>git clone https://github.com/abhinav-tarkar/openpay.git
@@ -235,10 +247,12 @@ npm run seed             # prints demo credentials as JSON
 npm run test:e2e         # 16 end-to-end tests</pre></div>
     </div>
   </div>
+</details>
 </div></section>
 
 <section class="band" id="api"><div class="wrap rule">
   <div class="sh"><h2>Integrate in three steps</h2><p>The demo store in <code>apps/demo-store</code> is the complete reference. The examples use <code>https://pay.example.com</code> as the API address; swap in yours.</p></div>
+  <details class="more"><summary>Show the API reference and integration code</summary>
   <div class="g3">
     <div><h3>1. Server: create an order</h3><div class="cb"><span class="lbl">curl</span><pre>curl -u op_test_KEY:SECRET https://pay.example.com/v1/orders \
   -H 'Content-Type: application/json' \
@@ -282,6 +296,7 @@ npm run test:e2e         # 16 end-to-end tests</pre></div>
       <ul class="ticks"><li>Card, UPI and NetBanking flows through the simulators</li><li>Idempotent replay and conflicts; concurrent refunds</li><li>Append-only, balanced-journal and state-machine triggers</li><li>Settlement maths and payment links</li><li>Webhook signatures, retries and manual retry</li><li>Dashboard analytics and test/live isolation</li></ul>
     </div>
   </div>
+</details>
 </div></section>
 
 <section class="band tint" id="license"><div class="wrap">
@@ -312,6 +327,17 @@ npm run test:e2e         # 16 end-to-end tests</pre></div>
     <div class="card"><h3>Coming next</h3><ul class="ticks"><li>More features and hardening</li><li>A public demo</li></ul></div>
     <div class="card"><h3>Ideas</h3><ul class="ticks"><li>Multi-currency settlement</li><li>Disputes and chargebacks</li><li>Auto-refund of uncaptured authorisations</li><li>Team members and roles</li><li>OpenAPI spec generation</li></ul></div>
     <div class="card"><h3>Real money</h3><p>Build adapters to each merchant's own licensed PA account and turn settlements into reconciliation, so funds never touch OpenPay; or obtain the licences above.</p></div>
+  </div>
+</div></section>
+
+<section class="band hire" id="author"><div class="wrap">
+  <div>
+    <h2>Built by Abhinav Tarkar</h2>
+    <p>I handled credit-card EMI requests at Axis Bank and worked in customer care before that. Now I turn the problems I saw there into products, and build the first version myself. Open to Associate Product Manager, Product Analyst and Product Ops roles in payments and banking: Delhi NCR, Mumbai, Bengaluru or remote.</p>
+  </div>
+  <div>
+    <div class="row"><a class="btn acc" href="https://abhinav-tarkar.github.io/cv/Abhinav-Tarkar-CV.pdf" target="_blank" rel="noopener">Download my CV ↗</a><a class="btn" href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://abhinav-tarkar.github.io/" target="_blank" rel="noopener">Portfolio ↗</a></div>
+    <p class="mail">Email: abhinavspambox@gmail.com</p>
   </div>
 </div></section>
 

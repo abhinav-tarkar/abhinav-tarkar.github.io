@@ -45,3 +45,14 @@ h1,h2,h3{letter-spacing:-.01em}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 .shotband .win{border-radius:20px;border-color:var(--hair);box-shadow:0 10px 0 var(--hair)}
 @media(max-width:900px){.thero .wrap{grid-template-columns:1fr}}
+
+/* lower sections: soft and warm */
+.tint{position:relative;border-radius:40px;margin:0 max(2vw,8px)}
+.sh h2::before,.sum h2::before,.hire h2::before{content:"";display:inline-block;width:.62em;height:.62em;margin-right:.3em;background:var(--pink);vertical-align:.02em;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21 2.6 12A6 6 0 0 1 12 4a6 6 0 0 1 9.4 8z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21 2.6 12A6 6 0 0 1 12 4a6 6 0 0 1 9.4 8z'/%3E%3C/svg%3E") center/contain no-repeat}
+.g3>.card:nth-child(even){background:var(--panel)}
+.t th{color:var(--acc)}
+.t td{border-bottom-style:dashed}
+.sum .cols div{border-top:0;background:var(--panel);border-radius:22px;padding:16px}
+details.more>summary{border-radius:999px;font-family:var(--fd);font-weight:600}
+.hire{background:var(--peach);border:0;border-radius:40px 40px 0 0;margin-top:24px}
+.foot{border-radius:0}

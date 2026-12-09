@@ -71,3 +71,17 @@ h1,h2{letter-spacing:-.03em}
 @keyframes ride{0%{offset-distance:0%}100%{offset-distance:100%}}
 @media(max-width:900px){.phero .wrap{grid-template-columns:1fr}}
 @media(max-width:900px){.phero .route{display:none}}
+
+/* lower sections: console panels */
+.band:not(.phero):not(.foot):not(.cost){background-image:linear-gradient(rgba(91,140,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(91,140,255,.05) 1px,transparent 1px);background-size:48px 48px}
+.sh h2,.sum h2,.hire h2{background:linear-gradient(90deg,var(--ink) 30%,#a9c1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(140deg,#3a5bb8,#1e2740 45%,#1f5a4a) border-box;border:1px solid transparent}
+.t th{font:600 12.5px "JetBrains Mono",monospace;color:var(--mute)}
+.t td:first-child{color:#cfe0ff}
+.sum .cols div{border-top:1px solid var(--line);background:var(--panel);padding:14px;border-radius:12px}
+.sum .cols b{color:var(--mint)}
+.hire{background:#0b1222;border-top:1px solid var(--hair)}
+.hire .btn.acc{color:#071029}
+details.more>summary{border-color:var(--line);background:var(--panel)}
+details.more>summary::after{color:var(--mint)}
+.gal figure{background:var(--panel)}

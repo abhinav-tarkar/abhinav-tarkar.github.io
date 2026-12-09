@@ -54,6 +54,17 @@
     <div class="modes"><span><b>Dictate</b> clean text</span><span><b>Edit</b> the selection</span><span><b>Command</b> "write a regex…"</span></div>
   </div>
 </div></section>
+
+<section class="band sum" id="summary"><div class="wrap">
+  <h2>In 30 seconds</h2>
+  <div class="cols">
+    <div><b>The problem</b><p>Typing is slow, and the good voice-typing tools are paid and send your voice to someone else's cloud.</p></div>
+    <div><b>What it does</b><p>Hold a key, speak, and clean text appears in any app. Select text to edit it by voice, or give a command. Runs on your own hardware.</p></div>
+    <div><b>Proof</b><p>39 automated tests, plus a 200-user load test in CI. MIT licensed. No paid APIs.</p></div>
+    <div><b>Who built it</b><p>Abhinav Tarkar, designed and built end to end. <a href="#author">More about me</a>.</p></div>
+  </div>
+</div></section>
+
 <section class="band"><div class="wrap split" style="align-items:center">
   <div><h2>The real thing, in your browser</h2><p style="margin-top:14px;font-size:17px">The interactive demo plays scripted speech so you can see dictation, edits and commands without installing anything. The floating pill with its waveform is what you see while you talk.</p><div class="row" style="margin-top:18px"><a class="btn acc" href="https://abhinav-tarkar.github.io/projects/openflow/demo.html" target="_blank" rel="noopener">Open the interactive demo ↗</a></div></div>
   <div class="win"><div class="bar"><i></i><i></i><i></i><span>OpenFlow · interactive demo</span></div><img src="../../projects/openflow/demo.jpg" alt="OpenFlow demo: dictating into an email with the floating pill and waveform, and an edit command panel" loading="lazy" width="1440" height="630"></div>
@@ -150,6 +161,7 @@
 
 <section class="band tint" id="start"><div class="wrap">
   <div class="sh"><h2>Get started</h2><p>Run the backend with Docker, then the desktop client with Python 3.10–3.12 on Windows, macOS or Linux (X11).</p></div>
+  <details class="more"><summary>Show setup steps</summary>
   <div class="split">
     <div>
       <h3>1. Backend</h3>
@@ -179,10 +191,12 @@ python app.py</pre></div>
       </ul>
     </div>
   </div>
+</details>
 </div></section>
 
 <section class="band" id="scale"><div class="wrap rule">
   <div class="sh"><h2>Built to scale, and to survive crashes</h2><p>"200 concurrent" means 200 people finishing an utterance at the same moment: about 1,600 seconds of audio and 100,000 tokens. On one 24 GB GPU the audio clears in a few seconds and the tokens fit in memory at once.</p></div>
+  <details class="more"><summary>Show scaling and fault tolerance</summary>
   <div class="g3">
     <div class="card"><h3>One GPU</h3><table class="t small"><tbody>
       <tr><td><code>VLLM_MAX_NUM_SEQS</code></td><td>256 sequences decoded together</td></tr>
@@ -205,10 +219,12 @@ python app.py</pre></div>
     </ul></div>
   </div>
   <div class="note"><p><b>Production checklist.</b> The gateway listens on 127.0.0.1 by default; to expose it, set <code>GATEWAY_BIND=0.0.0.0</code> with an <code>API_TOKEN</code> and put TLS in front (<code>wss://host/ws</code>). Pin <code>VLLM_TAG</code>. Keep Redis private: it carries raw audio, and nothing is saved to disk. Measure your own hardware with <code>scripts/loadtest.py --clients 200</code>.</p></div>
+</details>
 </div></section>
 
 <section class="band tint" id="tests"><div class="wrap">
   <div class="sh"><h2>39 tests that run anywhere in about 30 seconds</h2><p>The suite starts real processes (Redis, the gateway with 2 workers, worker processes) with mock speech and AI engines, so no GPU is needed. CI also builds the Docker images and runs a 200-user load test.</p></div>
+  <details class="more"><summary>Show the test suite</summary>
   <div class="scroll"><table class="t stack"><thead><tr><th>Area</th><th>What is checked</th></tr></thead><tbody>
     <tr><td>Prompt</td><td data-l="Checked">The prompt is embedded verbatim; the cached prefix is identical across requests; output clean-up</td></tr>
     <tr><td>Whisper batching</td><td data-l="Checked">Audio from many requests shares one GPU pass and returns to the right request; forced languages batch separately; non-speech is dropped</td></tr>
@@ -220,9 +236,11 @@ python app.py</pre></div>
 pip install numpy onnxruntime websockets pyperclip pytest ruff
 ruff check . && pytest -q</pre></div>
   <p class="small mute">In mock mode, 300 concurrent clients complete with 0 errors. Real-model quality and speed need a GPU, so measure them on your own hardware.</p>
+</details>
 </div></section>
 
-<section class="band" id="protocol"><div class="wrap rule split">
+<section class="band" id="protocol"><div class="wrap rule">
+  <details class="more whole"><summary>Wire protocol<small>For anyone building another client · tap to open</small></summary><div class="split">
   <div>
     <h2>Any language can be a client</h2>
     <p style="margin-top:14px;font-size:17px">A Tauri, Rust or Electron front end only has to speak this small WebSocket protocol.</p>
@@ -233,6 +251,18 @@ client → {"type":"stop","uid":"&lt;id&gt;","mode":"dictate|raw|conversation",
           "active_app":"Slack | #general","selected_text":"","language":null}
 server → {"type":"queued"} {"type":"transcript","text":…} {"type":"token","text":…}*
          {"type":"tts","audio_b64":…}? {"type":"done","text":…,"timings":{…}} | {"type":"error"}</pre></div>
+</div></details>
+</div></section>
+
+<section class="band hire" id="author"><div class="wrap">
+  <div>
+    <h2>Built by Abhinav Tarkar</h2>
+    <p>I handled credit-card EMI requests at Axis Bank and worked in customer care before that. Now I turn the problems I saw there into products, and build the first version myself. Open to Associate Product Manager, Product Analyst and Product Ops roles in payments and banking: Delhi NCR, Mumbai, Bengaluru or remote.</p>
+  </div>
+  <div>
+    <div class="row"><a class="btn acc" href="https://abhinav-tarkar.github.io/cv/Abhinav-Tarkar-CV.pdf" target="_blank" rel="noopener">Download my CV ↗</a><a class="btn" href="https://www.linkedin.com/in/abhinavtarkar/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://abhinav-tarkar.github.io/" target="_blank" rel="noopener">Portfolio ↗</a></div>
+    <p class="mail">Email: abhinavspambox@gmail.com</p>
+  </div>
 </div></section>
 
 <footer class="band foot"><div class="wrap">

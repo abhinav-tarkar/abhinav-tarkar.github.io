@@ -55,6 +55,18 @@
     }
   }
 
+  // Phone menu
+  const top = document.querySelector('.top');
+  const nav = top?.querySelector('nav');
+  if (top && nav) {
+    const m = document.createElement('button');
+    m.type = 'button'; m.className = 'menu'; m.textContent = 'Menu';
+    m.setAttribute('aria-expanded', 'false');
+    m.addEventListener('click', () => { const o = top.classList.toggle('open'); m.setAttribute('aria-expanded', String(o)); m.textContent = o ? 'Close' : 'Menu'; });
+    nav.addEventListener('click', e => { if (e.target.closest('a')) { top.classList.remove('open'); m.setAttribute('aria-expanded', 'false'); m.textContent = 'Menu'; } });
+    nav.before(m);
+  }
+
   // Highlight the section in view
   const links = [...document.querySelectorAll('.top nav a[href^="#"]')];
   const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
