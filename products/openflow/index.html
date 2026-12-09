@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--acc:light-dark(#0b8457,#3ddc97);--tint:light-dark(#e7f6ef,#11241c)">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,9 @@
 <meta property="og:image" content="https://abhinav-tarkar.github.io/projects/openflow/demo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="theme.css">
 <style>
 .say{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--hair)}
 .say:first-of-type{border-top:0}
@@ -31,20 +32,31 @@
   <a class="btn sm" href="https://github.com/abhinav-tarkar/openflow" target="_blank" rel="noopener">GitHub ↗</a>
 </div></header>
 
-<section class="band hero" id="top"><div class="wrap">
+<section class="band fhero" id="top"><div class="wrap">
   <div>
-    <div class="row" style="margin:0 0 16px"><span class="badge acc">Open source · MIT</span><span class="badge">Self-hosted</span></div>
-    <h1>OpenFlow</h1>
-    <p class="tagline">Free voice typing for any app. Hold a key, speak, and clean text appears at your cursor.</p>
-    <p class="lede">Select text first and your words become an edit: "make this more formal", "translate to Hindi". Ask it to "draft an email to…" and it writes the email. A free, open-source alternative in the style of Wispr Flow, running entirely on your own hardware.</p>
-    <div class="row"><a class="btn acc" href="https://abhinav-tarkar.github.io/projects/openflow/demo.html" target="_blank" rel="noopener">Try the interactive demo ↗</a><a class="btn" href="https://github.com/abhinav-tarkar/openflow" target="_blank" rel="noopener">See the code ↗</a></div>
+    <div class="row" style="margin:0 0 18px"><span class="badge">Open source · MIT</span><span class="badge">Self-hosted · no paid APIs</span></div>
+    <h1>Open<span>Flow</span></h1>
+    <p class="tagline">Stop typing. Hold a key, say it, and clean text lands at your cursor in any app.</p>
+    <p class="lede">It drops the "um"s, fixes "3, actually 4", formats lists and matches the app you're in. Select text and say "make it formal" to edit it. Say "draft an email to…" and it writes one. Everything runs on your own computer or server.</p>
+    <div class="row" style="margin-top:22px"><a class="btn acc" href="https://abhinav-tarkar.github.io/projects/openflow/demo.html" target="_blank" rel="noopener">Try the demo in your browser ↗</a><a class="btn" href="https://github.com/abhinav-tarkar/openflow" target="_blank" rel="noopener">Get the code ↗</a></div>
     <div class="stats">
-      <div><b>200+</b><span>people speaking at once on one 24 GB GPU</span></div>
-      <div><b>39</b><span>automated tests, plus a 200-user CI smoke test</span></div>
-      <div><b>0</b><span>paid APIs, accounts or telemetry</span></div>
+      <div><b>200+</b><span>people talking at once on one GPU</span></div>
+      <div><b>39</b><span>automated tests</span></div>
+      <div><b>₹0</b><span>software cost</span></div>
     </div>
   </div>
-  <div class="win"><div class="bar"><i></i><i></i><i></i><span>OpenFlow · interactive demo</span></div><img src="../../projects/openflow/demo.jpg" alt="OpenFlow demo: dictating into an email with the floating pill and waveform, and an edit command panel" width="1440" height="630"></div>
+  <div class="studio" aria-label="Illustration: holding Ctrl and Space, speaking, and the cleaned text appearing in a chat app">
+    <div class="hold"><kbd>Ctrl</kbd>+<kbd>Space</kbd><span>held · listening</span></div>
+    <div class="wave" aria-hidden="true"><i style="--h:18%;--d:-0.00s"></i><i style="--h:60%;--d:-0.07s"></i><i style="--h:87%;--d:-0.14s"></i><i style="--h:89%;--d:-0.21s"></i><i style="--h:70%;--d:-0.28s"></i><i style="--h:39%;--d:-0.35s"></i><i style="--h:25%;--d:-0.42s"></i><i style="--h:38%;--d:-0.49s"></i><i style="--h:34%;--d:-0.56s"></i><i style="--h:21%;--d:-0.63s"></i><i style="--h:25%;--d:-0.70s"></i><i style="--h:24%;--d:-0.77s"></i><i style="--h:30%;--d:-0.84s"></i><i style="--h:55%;--d:-0.91s"></i><i style="--h:77%;--d:-0.98s"></i><i style="--h:81%;--d:-1.05s"></i><i style="--h:62%;--d:-0.02s"></i><i style="--h:24%;--d:-0.09s"></i><i style="--h:55%;--d:-0.16s"></i><i style="--h:88%;--d:-0.23s"></i><i style="--h:97%;--d:-0.30s"></i><i style="--h:81%;--d:-0.37s"></i><i style="--h:48%;--d:-0.44s"></i><i style="--h:23%;--d:-0.51s"></i><i style="--h:47%;--d:-0.58s"></i><i style="--h:52%;--d:-0.65s"></i><i style="--h:41%;--d:-0.72s"></i><i style="--h:26%;--d:-0.79s"></i><i style="--h:19%;--d:-0.86s"></i><i style="--h:22%;--d:-0.93s"></i><i style="--h:40%;--d:-1.00s"></i><i style="--h:60%;--d:-1.07s"></i><i style="--h:70%;--d:-0.04s"></i><i style="--h:59%;--d:-0.11s"></i><i style="--h:29%;--d:-0.18s"></i><i style="--h:48%;--d:-0.25s"></i><i style="--h:84%;--d:-0.32s"></i><i style="--h:100%;--d:-0.39s"></i><i style="--h:90%;--d:-0.46s"></i><i style="--h:58%;--d:-0.53s"></i><i style="--h:19%;--d:-0.60s"></i><i style="--h:52%;--d:-0.67s"></i><i style="--h:66%;--d:-0.74s"></i><i style="--h:60%;--d:-0.81s"></i></div>
+    <p class="said">You said: <s>um, so</s> meet at <s>3…</s> <s>actually</s> 4</p>
+    <div class="app"><div class="bar"><i></i><i></i><i></i><span>Slack · #general</span></div>
+      <div class="msg"><span class="av">AT</span><div><div class="who">Abhinav <span>just now</span></div><span class="type">Meet at 4.</span></div></div></div>
+    <div class="modes"><span><b>Dictate</b> clean text</span><span><b>Edit</b> the selection</span><span><b>Command</b> "write a regex…"</span></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap split" style="align-items:center">
+  <div><h2>The real thing, in your browser</h2><p style="margin-top:14px;font-size:17px">The interactive demo plays scripted speech so you can see dictation, edits and commands without installing anything. The floating pill with its waveform is what you see while you talk.</p><div class="row" style="margin-top:18px"><a class="btn acc" href="https://abhinav-tarkar.github.io/projects/openflow/demo.html" target="_blank" rel="noopener">Open the interactive demo ↗</a></div></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>OpenFlow · interactive demo</span></div><img src="../../projects/openflow/demo.jpg" alt="OpenFlow demo: dictating into an email with the floating pill and waveform, and an edit command panel" loading="lazy" width="1440" height="630"></div>
 </div></section>
 
 <section class="band cost"><div class="wrap">

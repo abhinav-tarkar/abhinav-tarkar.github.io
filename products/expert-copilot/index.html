@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" style="--acc:light-dark(#5b3df5,#a99bff);--tint:light-dark(#f0edff,#1b1733)">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,9 @@
 <meta property="og:image" content="https://abhinav-tarkar.github.io/projects/expert-copilot/demo.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="theme.css">
 <style>
 .verdicts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .verdicts div{padding:14px;border:2px solid var(--line)}
@@ -33,20 +34,34 @@
   <a class="btn sm acc" href="https://abhinav-tarkar.github.io/expert-copilot-app/" target="_blank" rel="noopener">Open the app ↗</a>
 </div></header>
 
-<section class="band hero" id="top"><div class="wrap">
+<section class="band ehero" id="top"><div class="wrap">
   <div>
-    <div class="row" style="margin:0 0 16px"><span class="badge acc">● Live</span><span class="badge">Free to use</span><span class="badge dash">Source private</span></div>
-    <h1>Expert Copilot</h1>
-    <p class="tagline">The "$15-an-hour expert": helps a junior accountant or operator check rules-heavy paperwork the way a specialist would.</p>
-    <p class="lede">Pick a playbook, upload the document, run a guided audit. Every rule comes back <b>PASS</b>, <b>WARNING</b> or <b>FAIL</b> with the exact line it relies on. A person verifies each item and prints a client report.</p>
-    <div class="row"><a class="btn acc" href="https://abhinav-tarkar.github.io/expert-copilot-app/" target="_blank" rel="noopener">Open the app ↗</a><a class="btn" href="#try">Try it in 1 minute</a></div>
+    <div class="row" style="margin:0 0 18px"><span class="badge">● Live</span><span class="badge">Free to use</span><span class="badge">No sign-up</span></div>
+    <h1>Expert <span>Copilot</span></h1>
+    <p class="tagline">Check GST invoices, rent agreements and insurance claims like an expert, even if you're not one yet.</p>
+    <p class="lede">Upload the document and run a guided audit. Every rule comes back PASS, WARNING or FAIL with the exact line it relies on and the law behind it. You verify each one and print a client report.</p>
+    <div class="row" style="margin-top:22px"><a class="btn acc" href="https://abhinav-tarkar.github.io/expert-copilot-app/" target="_blank" rel="noopener">Open the app, free ↗</a><a class="btn" href="#try">Try the sample in 1 minute</a></div>
     <div class="stats">
-      <div><b>36</b><span>rules across 3 built-in playbooks</span></div>
-      <div><b>3</b><span>verdicts, each tied to a line of the document</span></div>
-      <div><b>0</b><span>accounts needed; works offline in demo mode</span></div>
+      <div><b>36</b><span>rules across 3 playbooks</span></div>
+      <div><b>₹0</b><span>free AI tiers, or offline demo mode</span></div>
+      <div><b>1</b><span>line cited for every verdict</span></div>
     </div>
   </div>
-  <div class="win"><div class="bar"><i></i><i></i><i></i><span>Expert Copilot · GST invoice audit</span></div><img src="../../projects/expert-copilot/demo.jpg" alt="Expert Copilot workspace auditing a GST invoice: 16 rules with 3 fail, 2 warning, 11 pass, and the sign-off checklist" width="1440" height="900"></div>
+  <div class="desk" aria-label="Illustration: a sample GST invoice under audit with pass, warning and fail marks">
+    <div class="paper">
+      <div class="ttl"><span>TAX INVOICE</span><span style="font-weight:600;letter-spacing:0">GST audit · 16 rules</span></div>
+      <ol><li class=""><span>Sharma Precision Components Pvt Ltd, Bengaluru</span></li><li class="p"><span>GSTIN 29ABCDE1234F1Z5</span><em>PASS</em></li><li class="p"><span>Invoice no. SPC/2026-27/0457</span><em>PASS</em></li><li class=""><span>Date of issue 14 Oct 2026</span></li><li class=""><span>Bill to Northfield Foods, Mumbai</span></li><li class="p"><span>Place of supply Maharashtra (27)</span><em>PASS</em></li><li class=""><span>HSN 8483 · Gear assembly · 40 nos</span></li><li class="p"><span>IGST 18% · ₹43,200</span><em>PASS</em></li><li class="f"><span>Payment terms: 60 days</span><em>FAIL</em></li><li class="w"><span>Authorised signatory: —</span><em>WARNING</em></li></ol>
+      <p style="margin:10px 0 0;font:500 12px 'Plus Jakarta Sans',sans-serif;color:#5a5680">Line 9: MSME payment terms must be 45 days or less (MSMED Act). Line 10: signature missing.</p>
+    </div>
+    <div class="stamps"><div class="stamp s1"><span><b>11</b>PASS</span></div>
+    <div class="stamp s2"><span><b>2</b>WARNING</span></div>
+    <div class="stamp s3"><span><b>3</b>FAIL</span></div></div>
+    <p class="small" style="margin:30px 0 0;opacity:.7">A sample invoice, drawn to show the idea. The real app's screens are below.</p>
+  </div>
+</div></section>
+<section class="band"><div class="wrap split" style="align-items:center">
+  <div><h2>The real audit screen</h2><p style="margin-top:14px;font-size:17px">Pick a playbook, load the document, run the audit, and work through the findings: filter by FAIL, WARNING or PASS, read the plain-English guidance, and sign off item by item.</p></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>Expert Copilot · GST invoice audit</span></div><img src="../../projects/expert-copilot/demo.jpg" alt="Expert Copilot workspace auditing a GST invoice: 16 rules with 3 fail, 2 warning, 11 pass" loading="lazy" width="1440" height="900"></div>
 </div></section>
 
 <section class="band cost"><div class="wrap">
