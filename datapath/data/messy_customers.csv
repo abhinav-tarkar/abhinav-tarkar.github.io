@@ -1,0 +1,16 @@
+customer_id,name,city,signup_date,age,email
+C01, aarav sharma,Delhi,2023-02-14,28,aarav@example.com
+C02,Diya Iyer,bengaluru,14/03/2023,,diya@example.com
+C03,KABIR KHAN,Kolkata ,2023-04-02,35,kabir@example
+C03,KABIR KHAN,Kolkata ,2023-04-02,35,kabir@example
+C04,Meera Das,Mumbai,Apr 9 2023,41,meera@example.com
+C05,Rohan Patel,Bangalore,2023-05-21,-3,rohan@example.com
+C06,Ananya Reddy,Chennai,2023/06/30,29,
+C07,vikram singh,delhi,2023-07-11,52,vikram@example.com
+C08,Isha Nair,Hyderabad,2023-08-05,212,isha@example.com
+C09,Arjun Bose,Calcutta,2023-08-19,33,arjun@example.com
+C10,Sara Mehta,Pune,,27,sara@example.com
+C11,Dev Gupta,Jaipur,2023-10-01,38,dev@example.com
+C11,Dev Gupta,Jaipur,2023-10-01,38,dev@example.com
+C12,Priya Rao,Mumbai ,01-11-2023,31,priya@example.com
+C13,Nikhil  Joshi,Lucknow,2023-11-25,45,nikhil@example.com

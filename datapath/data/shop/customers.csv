@@ -1,0 +1,401 @@
+customer_id,name,city,state,region,segment,signup_date,age_band
+CU0001,Fatima Verma,Chennai,Tamil Nadu,South,Consumer,2024-02-09,25-34
+CU0002,Krishna Verma,Bengaluru,Karnataka,South,Consumer,2023-12-14,25-34
+CU0003,Neha Ali,Chandigarh,Chandigarh,North,Consumer,2023-03-02,25-34
+CU0004,Riya Singh,Kolkata,West Bengal,East,Consumer,2023-12-17,25-34
+CU0005,Aadhya Reddy,Bhubaneswar,Odisha,East,Consumer,2023-10-24,25-34
+CU0006,Riya Ali,Bhubaneswar,Odisha,East,Consumer,2023-04-16,25-34
+CU0007,Vivaan Pillai,Bengaluru,Karnataka,South,Consumer,2024-06-11,35-44
+CU0008,Riya Joshi,Hyderabad,Telangana,South,Consumer,2024-02-12,25-34
+CU0009,Riya Shah,Jaipur,Rajasthan,North,Consumer,2023-03-25,45-54
+CU0010,Aditya Nair,Patna,Bihar,East,Consumer,2024-01-17,18-24
+CU0011,Vivaan Kulkarni,Kochi,Kerala,South,Consumer,2024-03-07,25-34
+CU0012,Farhan Gupta,Ahmedabad,Gujarat,West,Consumer,2023-12-15,25-34
+CU0013,Meera Desai,Bengaluru,Karnataka,South,Consumer,2023-10-04,18-24
+CU0014,Farhan Singh,Guwahati,Assam,East,Business,2023-10-19,25-34
+CU0015,Zoya Nair,Ahmedabad,Gujarat,West,Consumer,2023-06-22,25-34
+CU0016,Saanvi Kapoor,Chennai,Tamil Nadu,South,Consumer,2024-02-12,25-34
+CU0017,Aadhya Sen,Chennai,Tamil Nadu,South,Consumer,2024-03-15,25-34
+CU0018,Sai Iyer,Kochi,Kerala,South,Consumer,2023-08-25,25-34
+CU0019,Riya Khan,Chandigarh,Chandigarh,North,Consumer,2024-01-09,18-24
+CU0020,Riya Mehta,Hyderabad,Telangana,South,Business,2024-09-16,35-44
+CU0021,Tara Mishra,Bengaluru,Karnataka,South,Business,2024-04-12,35-44
+CU0022,Saanvi Nair,Guwahati,Assam,East,Consumer,2024-02-13,25-34
+CU0023,Reyansh Nair,Jaipur,Rajasthan,North,Consumer,2024-03-27,18-24
+CU0024,Arjun Gupta,Jaipur,Rajasthan,North,Consumer,2024-07-03,18-24
+CU0025,Fatima Patel,Chandigarh,Chandigarh,North,Business,2023-06-02,35-44
+CU0026,Meera Joshi,Bengaluru,Karnataka,South,Consumer,2024-04-18,25-34
+CU0027,Rohan Kapoor,Lucknow,Uttar Pradesh,North,Business,2023-12-31,18-24
+CU0028,Farhan Sen,Lucknow,Uttar Pradesh,North,Business,2023-05-31,35-44
+CU0029,Sneha Patel,Bengaluru,Karnataka,South,Consumer,2024-02-22,45-54
+CU0030,Kavya Mishra,Chennai,Tamil Nadu,South,Consumer,2024-01-07,35-44
+CU0031,Ishaan Singh,Bhubaneswar,Odisha,East,Consumer,2023-11-30,25-34
+CU0032,Aarav Sharma,Hyderabad,Telangana,South,Consumer,2024-03-22,25-34
+CU0033,Priya Chatterjee,Lucknow,Uttar Pradesh,North,Business,2024-04-02,55+
+CU0034,Ishaan Kapoor,Chennai,Tamil Nadu,South,Consumer,2023-04-15,25-34
+CU0035,Dev Menon,Kolkata,West Bengal,East,Consumer,2024-02-21,35-44
+CU0036,Priya Desai,Mumbai,Maharashtra,West,Consumer,2024-02-02,25-34
+CU0037,Priya Chatterjee,Lucknow,Uttar Pradesh,North,Consumer,2023-03-30,25-34
+CU0038,Sai Sharma,Pune,Maharashtra,West,Consumer,2023-06-24,45-54
+CU0039,Neha Pillai,Pune,Maharashtra,West,Business,2024-01-13,35-44
+CU0040,Aarav Chatterjee,Chennai,Tamil Nadu,South,Consumer,2023-01-22,25-34
+CU0041,Neha Das,Indore,Madhya Pradesh,West,Consumer,2023-07-19,25-34
+CU0042,Kavya Rao,Hyderabad,Telangana,South,Business,2023-09-23,18-24
+CU0043,Riya Ghosh,Indore,Madhya Pradesh,West,Consumer,2024-01-07,45-54
+CU0044,Isha Sharma,Chennai,Tamil Nadu,South,Business,2023-12-02,35-44
+CU0045,Sai Kapoor,Bhubaneswar,Odisha,East,Consumer,2023-06-26,18-24
+CU0046,Rahul Nair,Chandigarh,Chandigarh,North,Business,2024-02-05,18-24
+CU0047,Arjun Ghosh,Delhi,Delhi,North,Consumer,2024-06-26,18-24
+CU0048,Ananya Pillai,Mumbai,Maharashtra,West,Business,2023-12-01,35-44
+CU0049,Isha Sen,Lucknow,Uttar Pradesh,North,Consumer,2024-04-08,25-34
+CU0050,Tara Das,Lucknow,Uttar Pradesh,North,Business,2024-02-24,18-24
+CU0051,Aditya Kulkarni,Chandigarh,Chandigarh,North,Consumer,2023-11-20,18-24
+CU0052,Sai Desai,Kolkata,West Bengal,East,Consumer,2023-11-17,25-34
+CU0053,Ishaan Chatterjee,Chennai,Tamil Nadu,South,Business,2024-03-16,25-34
+CU0054,Farhan Rao,Chennai,Tamil Nadu,South,Business,2023-06-15,25-34
+CU0055,Aditya Chatterjee,Hyderabad,Telangana,South,Consumer,2023-11-23,25-34
+CU0056,Ananya Ghosh,Bengaluru,Karnataka,South,Consumer,2024-01-29,25-34
+CU0057,Aditya Patel,Jaipur,Rajasthan,North,Consumer,2023-04-18,45-54
+CU0058,Aadhya Kulkarni,Jaipur,Rajasthan,North,Consumer,2025-04-19,25-34
+CU0059,Ananya Iyer,Chandigarh,Chandigarh,North,Consumer,2024-01-15,35-44
+CU0060,Aarav Menon,Delhi,Delhi,North,Consumer,2023-10-03,25-34
+CU0061,Rohan Nair,Bhubaneswar,Odisha,East,Consumer,2023-03-10,25-34
+CU0062,Sai Verma,Patna,Bihar,East,Consumer,2024-02-15,25-34
+CU0063,Vivaan Khan,Jaipur,Rajasthan,North,Consumer,2023-09-26,25-34
+CU0064,Pari Ghosh,Chennai,Tamil Nadu,South,Consumer,2023-10-24,25-34
+CU0065,Aarav Sharma,Ahmedabad,Gujarat,West,Consumer,2023-02-07,25-34
+CU0066,Dev Joshi,Chandigarh,Chandigarh,North,Consumer,2023-09-09,35-44
+CU0067,Neha Singh,Kochi,Kerala,South,Business,2024-01-27,25-34
+CU0068,Krishna Desai,Jaipur,Rajasthan,North,Consumer,2023-12-17,18-24
+CU0069,Sai Sharma,Mumbai,Maharashtra,West,Consumer,2024-04-13,35-44
+CU0070,Aditya Kulkarni,Chennai,Tamil Nadu,South,Business,2023-02-26,45-54
+CU0071,Ishaan Desai,Patna,Bihar,East,Consumer,2024-04-24,25-34
+CU0072,Rohan Gupta,Chandigarh,Chandigarh,North,Business,2023-01-04,55+
+CU0073,Tara Shah,Chennai,Tamil Nadu,South,Consumer,2023-02-05,18-24
+CU0074,Rohan Ghosh,Bengaluru,Karnataka,South,Consumer,2024-05-01,25-34
+CU0075,Neha Iyer,Mumbai,Maharashtra,West,Consumer,2023-09-28,35-44
+CU0076,Fatima Bose,Hyderabad,Telangana,South,Consumer,2023-11-08,55+
+CU0077,Tara Desai,Pune,Maharashtra,West,Consumer,2023-12-24,35-44
+CU0078,Kabir Chatterjee,Indore,Madhya Pradesh,West,Consumer,2023-06-03,18-24
+CU0079,Farhan Ghosh,Indore,Madhya Pradesh,West,Consumer,2023-12-15,25-34
+CU0080,Imran Ali,Bengaluru,Karnataka,South,Consumer,2024-02-05,35-44
+CU0081,Aarav Verma,Pune,Maharashtra,West,Consumer,2023-03-29,25-34
+CU0082,Vivaan Menon,Chandigarh,Chandigarh,North,Consumer,2024-01-17,25-34
+CU0083,Pari Iyer,Lucknow,Uttar Pradesh,North,Consumer,2023-01-04,25-34
+CU0084,Nikhil Kapoor,Bengaluru,Karnataka,South,Consumer,2024-03-11,18-24
+CU0085,Nikhil Menon,Chennai,Tamil Nadu,South,Business,2023-08-25,25-34
+CU0086,Kabir Mishra,Kochi,Kerala,South,Consumer,2024-03-05,35-44
+CU0087,Rohan Menon,Jaipur,Rajasthan,North,Consumer,2023-12-06,25-34
+CU0088,Vivaan Kapoor,Kolkata,West Bengal,East,Consumer,2024-01-09,35-44
+CU0089,Farhan Ghosh,Guwahati,Assam,East,Consumer,2023-10-25,25-34
+CU0090,Aditya Kapoor,Pune,Maharashtra,West,Consumer,2023-11-16,25-34
+CU0091,Saanvi Das,Indore,Madhya Pradesh,West,Business,2023-10-03,45-54
+CU0092,Nikhil Ghosh,Delhi,Delhi,North,Consumer,2023-05-26,25-34
+CU0093,Farhan Gupta,Patna,Bihar,East,Consumer,2023-04-26,45-54
+CU0094,Aarav Kapoor,Bengaluru,Karnataka,South,Consumer,2023-06-12,25-34
+CU0095,Saanvi Mehta,Guwahati,Assam,East,Consumer,2023-12-19,25-34
+CU0096,Saanvi Nair,Hyderabad,Telangana,South,Business,2024-09-27,18-24
+CU0097,Diya Iyer,Lucknow,Uttar Pradesh,North,Consumer,2023-09-17,55+
+CU0098,Rahul Patel,Patna,Bihar,East,Business,2023-12-09,25-34
+CU0099,Dev Reddy,Lucknow,Uttar Pradesh,North,Consumer,2024-04-11,25-34
+CU0100,Diya Rao,Chennai,Tamil Nadu,South,Business,2024-01-02,35-44
+CU0101,Aditya Verma,Bhubaneswar,Odisha,East,Business,2024-02-01,25-34
+CU0102,Sneha Shah,Bhubaneswar,Odisha,East,Consumer,2024-03-10,45-54
+CU0103,Aadhya Mehta,Bhubaneswar,Odisha,East,Consumer,2024-04-28,25-34
+CU0104,Fatima Bose,Ahmedabad,Gujarat,West,Consumer,2024-02-20,25-34
+CU0105,Reyansh Iyer,Chennai,Tamil Nadu,South,Consumer,2024-10-20,45-54
+CU0106,Dev Mehta,Chennai,Tamil Nadu,South,Business,2024-01-28,25-34
+CU0107,Aditya Khan,Jaipur,Rajasthan,North,Consumer,2023-09-07,18-24
+CU0108,Riya Das,Lucknow,Uttar Pradesh,North,Business,2024-09-12,35-44
+CU0109,Isha Das,Kochi,Kerala,South,Consumer,2024-01-28,25-34
+CU0110,Diya Reddy,Lucknow,Uttar Pradesh,North,Consumer,2024-01-20,25-34
+CU0111,Rohan Bose,Pune,Maharashtra,West,Consumer,2023-04-05,35-44
+CU0112,Neha Sharma,Hyderabad,Telangana,South,Consumer,2023-12-17,25-34
+CU0113,Meera Sharma,Indore,Madhya Pradesh,West,Consumer,2024-01-05,45-54
+CU0114,Ishaan Nair,Indore,Madhya Pradesh,West,Consumer,2024-01-20,18-24
+CU0115,Nikhil Desai,Mumbai,Maharashtra,West,Consumer,2024-02-06,35-44
+CU0116,Priya Reddy,Bengaluru,Karnataka,South,Consumer,2023-01-02,45-54
+CU0117,Fatima Patel,Patna,Bihar,East,Consumer,2023-05-12,25-34
+CU0118,Kabir Ghosh,Mumbai,Maharashtra,West,Business,2023-03-14,18-24
+CU0119,Kavya Shah,Bengaluru,Karnataka,South,Business,2023-01-11,25-34
+CU0120,Isha Bose,Chennai,Tamil Nadu,South,Consumer,2024-05-01,18-24
+CU0121,Aarav Das,Hyderabad,Telangana,South,Consumer,2023-02-26,35-44
+CU0122,Imran Rao,Hyderabad,Telangana,South,Business,2023-08-22,25-34
+CU0123,Aadhya Gupta,Lucknow,Uttar Pradesh,North,Consumer,2024-03-23,18-24
+CU0124,Meera Das,Mumbai,Maharashtra,West,Consumer,2023-07-30,45-54
+CU0125,Rahul Shah,Jaipur,Rajasthan,North,Consumer,2023-09-29,35-44
+CU0126,Aadhya Kulkarni,Bhubaneswar,Odisha,East,Consumer,2024-05-11,35-44
+CU0127,Aarav Pillai,Mumbai,Maharashtra,West,Consumer,2023-08-07,18-24
+CU0128,Tara Desai,Chandigarh,Chandigarh,North,Business,2024-04-05,35-44
+CU0129,Krishna Khan,Pune,Maharashtra,West,Consumer,2023-12-04,25-34
+CU0130,Nikhil Singh,Hyderabad,Telangana,South,Business,2023-11-16,55+
+CU0131,Aditya Patel,Bengaluru,Karnataka,South,Consumer,2023-01-03,25-34
+CU0132,Diya Mishra,Pune,Maharashtra,West,Business,2023-12-21,45-54
+CU0133,Meera Das,Bengaluru,Karnataka,South,Consumer,2024-02-05,45-54
+CU0134,Tara Kapoor,Lucknow,Uttar Pradesh,North,Consumer,2024-01-22,25-34
+CU0135,Saanvi Verma,Indore,Madhya Pradesh,West,Consumer,2023-02-11,35-44
+CU0136,Aditya Pillai,Jaipur,Rajasthan,North,Consumer,2024-05-30,25-34
+CU0137,Nikhil Desai,Mumbai,Maharashtra,West,Consumer,2023-09-26,45-54
+CU0138,Neha Bose,Bengaluru,Karnataka,South,Consumer,2023-01-25,35-44
+CU0139,Rohan Rao,Kochi,Kerala,South,Consumer,2024-06-17,18-24
+CU0140,Dev Chatterjee,Bengaluru,Karnataka,South,Consumer,2025-04-01,35-44
+CU0141,Sneha Mehta,Jaipur,Rajasthan,North,Consumer,2023-12-02,35-44
+CU0142,Rahul Khan,Bhubaneswar,Odisha,East,Consumer,2024-01-08,18-24
+CU0143,Aadhya Nair,Lucknow,Uttar Pradesh,North,Business,2023-06-14,25-34
+CU0144,Meera Desai,Delhi,Delhi,North,Business,2024-03-07,18-24
+CU0145,Tara Kulkarni,Chandigarh,Chandigarh,North,Consumer,2024-01-20,25-34
+CU0146,Neha Shah,Mumbai,Maharashtra,West,Consumer,2024-02-18,25-34
+CU0147,Pari Bose,Hyderabad,Telangana,South,Consumer,2023-07-23,25-34
+CU0148,Aditya Singh,Chennai,Tamil Nadu,South,Consumer,2023-12-01,25-34
+CU0149,Pari Verma,Bengaluru,Karnataka,South,Consumer,2024-02-20,25-34
+CU0150,Vivaan Shah,Indore,Madhya Pradesh,West,Consumer,2023-12-19,18-24
+CU0151,Diya Ghosh,Bhubaneswar,Odisha,East,Business,2023-03-18,25-34
+CU0152,Fatima Pillai,Bengaluru,Karnataka,South,Consumer,2023-04-19,25-34
+CU0153,Vivaan Das,Lucknow,Uttar Pradesh,North,Business,2023-05-25,18-24
+CU0154,Aarav Mehta,Pune,Maharashtra,West,Consumer,2024-07-01,25-34
+CU0155,Vivaan Kapoor,Kolkata,West Bengal,East,Consumer,2023-07-28,18-24
+CU0156,Kavya Reddy,Chandigarh,Chandigarh,North,Consumer,2024-02-09,18-24
+CU0157,Kabir Kulkarni,Lucknow,Uttar Pradesh,North,Consumer,2024-01-04,55+
+CU0158,Aadhya Sharma,Hyderabad,Telangana,South,Business,2023-12-24,55+
+CU0159,Nikhil Singh,Chennai,Tamil Nadu,South,Consumer,2023-12-19,18-24
+CU0160,Neha Iyer,Indore,Madhya Pradesh,West,Consumer,2023-04-27,45-54
+CU0161,Aarav Verma,Chennai,Tamil Nadu,South,Consumer,2023-05-14,35-44
+CU0162,Zoya Gupta,Mumbai,Maharashtra,West,Consumer,2024-01-08,18-24
+CU0163,Reyansh Iyer,Chennai,Tamil Nadu,South,Consumer,2023-11-11,25-34
+CU0164,Sai Verma,Pune,Maharashtra,West,Business,2023-11-05,25-34
+CU0165,Tara Desai,Chandigarh,Chandigarh,North,Consumer,2023-03-30,45-54
+CU0166,Saanvi Pillai,Jaipur,Rajasthan,North,Business,2024-01-02,45-54
+CU0167,Saanvi Ghosh,Jaipur,Rajasthan,North,Consumer,2023-02-12,25-34
+CU0168,Tara Sen,Jaipur,Rajasthan,North,Business,2023-02-12,35-44
+CU0169,Saanvi Pillai,Patna,Bihar,East,Consumer,2023-05-01,45-54
+CU0170,Riya Bose,Indore,Madhya Pradesh,West,Consumer,2023-11-12,35-44
+CU0171,Aarav Sharma,Kochi,Kerala,South,Consumer,2023-07-03,25-34
+CU0172,Reyansh Kapoor,Chandigarh,Chandigarh,North,Consumer,2023-11-23,18-24
+CU0173,Priya Joshi,Hyderabad,Telangana,South,Consumer,2023-04-04,35-44
+CU0174,Dev Chatterjee,Jaipur,Rajasthan,North,Consumer,2023-03-26,35-44
+CU0175,Priya Reddy,Chandigarh,Chandigarh,North,Consumer,2024-01-05,18-24
+CU0176,Sai Kapoor,Kolkata,West Bengal,East,Consumer,2023-07-18,35-44
+CU0177,Neha Gupta,Pune,Maharashtra,West,Consumer,2023-03-09,25-34
+CU0178,Pari Reddy,Hyderabad,Telangana,South,Consumer,2023-12-15,55+
+CU0179,Isha Bose,Hyderabad,Telangana,South,Consumer,2024-04-25,18-24
+CU0180,Dev Patel,Jaipur,Rajasthan,North,Consumer,2024-01-07,45-54
+CU0181,Rahul Ghosh,Lucknow,Uttar Pradesh,North,Consumer,2023-04-28,45-54
+CU0182,Isha Ali,Indore,Madhya Pradesh,West,Consumer,2024-01-11,45-54
+CU0183,Priya Gupta,Kochi,Kerala,South,Consumer,2025-01-25,55+
+CU0184,Rahul Iyer,Patna,Bihar,East,Consumer,2023-12-05,18-24
+CU0185,Neha Ghosh,Mumbai,Maharashtra,West,Consumer,2023-10-31,35-44
+CU0186,Aarav Chatterjee,Ahmedabad,Gujarat,West,Consumer,2024-04-25,18-24
+CU0187,Isha Gupta,Guwahati,Assam,East,Business,2023-11-14,18-24
+CU0188,Vivaan Sharma,Delhi,Delhi,North,Consumer,2023-01-23,25-34
+CU0189,Riya Shah,Chennai,Tamil Nadu,South,Consumer,2023-12-03,25-34
+CU0190,Sai Sharma,Guwahati,Assam,East,Business,2023-06-12,25-34
+CU0191,Fatima Reddy,Delhi,Delhi,North,Business,2023-03-07,35-44
+CU0192,Vivaan Menon,Hyderabad,Telangana,South,Business,2023-01-12,45-54
+CU0193,Dev Ghosh,Guwahati,Assam,East,Consumer,2023-12-16,25-34
+CU0194,Kavya Sharma,Mumbai,Maharashtra,West,Consumer,2023-03-05,25-34
+CU0195,Zoya Sen,Delhi,Delhi,North,Consumer,2023-01-13,18-24
+CU0196,Zoya Khan,Kochi,Kerala,South,Consumer,2024-01-28,18-24
+CU0197,Kavya Sharma,Guwahati,Assam,East,Consumer,2025-01-02,25-34
+CU0198,Fatima Joshi,Mumbai,Maharashtra,West,Consumer,2024-06-27,55+
+CU0199,Ananya Chatterjee,Bengaluru,Karnataka,South,Business,2023-05-07,55+
+CU0200,Fatima Sen,Bengaluru,Karnataka,South,Consumer,2023-09-30,35-44
+CU0201,Fatima Das,Ahmedabad,Gujarat,West,Consumer,2023-10-30,25-34
+CU0202,Nikhil Das,Jaipur,Rajasthan,North,Business,2023-12-21,35-44
+CU0203,Zoya Bose,Kochi,Kerala,South,Consumer,2023-12-03,45-54
+CU0204,Neha Ghosh,Indore,Madhya Pradesh,West,Consumer,2024-01-07,45-54
+CU0205,Tara Shah,Chennai,Tamil Nadu,South,Consumer,2023-12-04,25-34
+CU0206,Vivaan Sharma,Bhubaneswar,Odisha,East,Consumer,2023-05-29,35-44
+CU0207,Aarav Sharma,Jaipur,Rajasthan,North,Consumer,2024-01-01,35-44
+CU0208,Vivaan Iyer,Kolkata,West Bengal,East,Business,2024-01-27,35-44
+CU0209,Dev Desai,Delhi,Delhi,North,Business,2024-12-23,18-24
+CU0210,Vivaan Mishra,Delhi,Delhi,North,Consumer,2023-02-04,45-54
+CU0211,Arjun Reddy,Patna,Bihar,East,Consumer,2023-11-25,35-44
+CU0212,Aadhya Patel,Lucknow,Uttar Pradesh,North,Consumer,2023-12-11,25-34
+CU0213,Rahul Pillai,Hyderabad,Telangana,South,Consumer,2023-11-25,45-54
+CU0214,Aadhya Sharma,Kolkata,West Bengal,East,Consumer,2024-01-15,35-44
+CU0215,Riya Das,Bengaluru,Karnataka,South,Consumer,2024-01-04,45-54
+CU0216,Aadhya Sharma,Patna,Bihar,East,Consumer,2023-06-24,25-34
+CU0217,Diya Kapoor,Mumbai,Maharashtra,West,Consumer,2023-01-05,35-44
+CU0218,Diya Ghosh,Indore,Madhya Pradesh,West,Consumer,2024-05-29,55+
+CU0219,Ishaan Kapoor,Chennai,Tamil Nadu,South,Consumer,2024-01-26,45-54
+CU0220,Farhan Sen,Indore,Madhya Pradesh,West,Consumer,2023-12-06,35-44
+CU0221,Tara Chatterjee,Kochi,Kerala,South,Consumer,2024-02-09,45-54
+CU0222,Rohan Rao,Jaipur,Rajasthan,North,Business,2023-11-07,25-34
+CU0223,Sai Sen,Chennai,Tamil Nadu,South,Consumer,2024-04-16,35-44
+CU0224,Riya Mehta,Kolkata,West Bengal,East,Consumer,2023-12-23,45-54
+CU0225,Pari Joshi,Hyderabad,Telangana,South,Consumer,2023-06-23,25-34
+CU0226,Fatima Desai,Lucknow,Uttar Pradesh,North,Consumer,2024-01-11,18-24
+CU0227,Sai Bose,Chennai,Tamil Nadu,South,Consumer,2024-05-19,35-44
+CU0228,Krishna Patel,Chennai,Tamil Nadu,South,Business,2023-12-02,35-44
+CU0229,Saanvi Reddy,Delhi,Delhi,North,Business,2023-07-20,35-44
+CU0230,Krishna Nair,Indore,Madhya Pradesh,West,Consumer,2023-10-08,18-24
+CU0231,Vivaan Sharma,Chandigarh,Chandigarh,North,Consumer,2024-03-21,35-44
+CU0232,Aarav Reddy,Patna,Bihar,East,Consumer,2024-02-09,35-44
+CU0233,Aadhya Desai,Jaipur,Rajasthan,North,Consumer,2024-01-21,35-44
+CU0234,Nikhil Menon,Chennai,Tamil Nadu,South,Business,2024-03-03,35-44
+CU0235,Reyansh Menon,Bhubaneswar,Odisha,East,Consumer,2024-01-03,25-34
+CU0236,Ishaan Singh,Bengaluru,Karnataka,South,Consumer,2024-03-05,35-44
+CU0237,Pari Sharma,Kochi,Kerala,South,Consumer,2024-01-21,25-34
+CU0238,Ananya Mishra,Bhubaneswar,Odisha,East,Consumer,2024-02-26,45-54
+CU0239,Rohan Sen,Mumbai,Maharashtra,West,Consumer,2023-02-09,35-44
+CU0240,Diya Nair,Pune,Maharashtra,West,Business,2024-04-09,25-34
+CU0241,Aarav Menon,Chandigarh,Chandigarh,North,Consumer,2024-06-08,25-34
+CU0242,Imran Khan,Kochi,Kerala,South,Consumer,2023-08-04,35-44
+CU0243,Vivaan Patel,Lucknow,Uttar Pradesh,North,Consumer,2023-12-25,25-34
+CU0244,Fatima Desai,Chandigarh,Chandigarh,North,Consumer,2024-03-06,35-44
+CU0245,Saanvi Ghosh,Lucknow,Uttar Pradesh,North,Business,2024-02-28,55+
+CU0246,Reyansh Reddy,Indore,Madhya Pradesh,West,Business,2023-08-06,18-24
+CU0247,Fatima Sen,Pune,Maharashtra,West,Consumer,2024-04-25,35-44
+CU0248,Kabir Mishra,Chandigarh,Chandigarh,North,Consumer,2024-04-24,18-24
+CU0249,Sneha Bose,Ahmedabad,Gujarat,West,Consumer,2024-03-24,25-34
+CU0250,Reyansh Kapoor,Kochi,Kerala,South,Consumer,2024-04-02,35-44
+CU0251,Kabir Mehta,Chennai,Tamil Nadu,South,Consumer,2024-02-19,25-34
+CU0252,Dev Shah,Patna,Bihar,East,Business,2023-06-06,18-24
+CU0253,Sai Ghosh,Ahmedabad,Gujarat,West,Business,2024-04-26,35-44
+CU0254,Aditya Menon,Delhi,Delhi,North,Consumer,2023-08-03,35-44
+CU0255,Rahul Joshi,Bhubaneswar,Odisha,East,Consumer,2023-07-10,18-24
+CU0256,Tara Desai,Pune,Maharashtra,West,Consumer,2024-04-03,35-44
+CU0257,Meera Desai,Patna,Bihar,East,Consumer,2023-07-22,18-24
+CU0258,Arjun Patel,Mumbai,Maharashtra,West,Consumer,2024-01-25,45-54
+CU0259,Pari Reddy,Bengaluru,Karnataka,South,Consumer,2024-02-15,25-34
+CU0260,Neha Mehta,Delhi,Delhi,North,Consumer,2023-06-14,25-34
+CU0261,Aadhya Rao,Guwahati,Assam,East,Business,2024-01-19,35-44
+CU0262,Fatima Sharma,Lucknow,Uttar Pradesh,North,Consumer,2024-02-22,18-24
+CU0263,Arjun Ghosh,Ahmedabad,Gujarat,West,Consumer,2024-12-23,35-44
+CU0264,Aadhya Menon,Jaipur,Rajasthan,North,Consumer,2023-12-24,18-24
+CU0265,Rahul Ghosh,Patna,Bihar,East,Consumer,2024-02-14,45-54
+CU0266,Rohan Sen,Hyderabad,Telangana,South,Consumer,2024-03-08,25-34
+CU0267,Ananya Ghosh,Kochi,Kerala,South,Business,2024-02-18,45-54
+CU0268,Meera Nair,Chennai,Tamil Nadu,South,Consumer,2024-04-10,25-34
+CU0269,Vivaan Singh,Bengaluru,Karnataka,South,Consumer,2023-12-15,45-54
+CU0270,Kabir Nair,Bengaluru,Karnataka,South,Consumer,2024-01-10,18-24
+CU0271,Isha Sen,Mumbai,Maharashtra,West,Consumer,2025-03-18,35-44
+CU0272,Vivaan Kulkarni,Kolkata,West Bengal,East,Consumer,2023-08-06,35-44
+CU0273,Aadhya Mishra,Jaipur,Rajasthan,North,Consumer,2023-02-07,45-54
+CU0274,Kabir Sen,Jaipur,Rajasthan,North,Consumer,2024-01-07,45-54
+CU0275,Aarav Rao,Delhi,Delhi,North,Consumer,2023-11-23,25-34
+CU0276,Isha Verma,Indore,Madhya Pradesh,West,Business,2024-03-28,35-44
+CU0277,Aditya Sharma,Kochi,Kerala,South,Consumer,2024-01-18,35-44
+CU0278,Rahul Rao,Pune,Maharashtra,West,Consumer,2024-01-12,18-24
+CU0279,Aarav Rao,Chennai,Tamil Nadu,South,Consumer,2024-04-29,35-44
+CU0280,Sneha Nair,Delhi,Delhi,North,Consumer,2023-08-12,18-24
+CU0281,Nikhil Chatterjee,Bhubaneswar,Odisha,East,Consumer,2024-01-25,18-24
+CU0282,Rahul Iyer,Pune,Maharashtra,West,Consumer,2023-12-09,25-34
+CU0283,Farhan Verma,Hyderabad,Telangana,South,Consumer,2023-02-23,18-24
+CU0284,Kabir Shah,Kolkata,West Bengal,East,Consumer,2023-12-03,18-24
+CU0285,Vivaan Mehta,Indore,Madhya Pradesh,West,Consumer,2024-03-09,25-34
+CU0286,Priya Nair,Chennai,Tamil Nadu,South,Consumer,2023-05-29,35-44
+CU0287,Saanvi Mishra,Guwahati,Assam,East,Consumer,2024-01-10,55+
+CU0288,Rohan Verma,Ahmedabad,Gujarat,West,Consumer,2023-10-27,35-44
+CU0289,Nikhil Sharma,Ahmedabad,Gujarat,West,Business,2024-09-12,35-44
+CU0290,Saanvi Singh,Kochi,Kerala,South,Consumer,2023-09-10,35-44
+CU0291,Farhan Sharma,Indore,Madhya Pradesh,West,Consumer,2023-10-18,25-34
+CU0292,Neha Reddy,Delhi,Delhi,North,Consumer,2023-10-23,45-54
+CU0293,Priya Sen,Patna,Bihar,East,Consumer,2024-01-02,45-54
+CU0294,Kavya Kapoor,Bengaluru,Karnataka,South,Consumer,2024-07-06,25-34
+CU0295,Zoya Verma,Pune,Maharashtra,West,Consumer,2023-11-13,25-34
+CU0296,Rahul Sharma,Lucknow,Uttar Pradesh,North,Consumer,2024-01-14,25-34
+CU0297,Aditya Bose,Lucknow,Uttar Pradesh,North,Consumer,2023-11-12,25-34
+CU0298,Isha Ali,Hyderabad,Telangana,South,Consumer,2023-12-06,25-34
+CU0299,Riya Ali,Lucknow,Uttar Pradesh,North,Consumer,2024-01-07,35-44
+CU0300,Dev Kapoor,Pune,Maharashtra,West,Consumer,2023-02-15,18-24
+CU0301,Ananya Pillai,Kolkata,West Bengal,East,Consumer,2023-06-09,25-34
+CU0302,Krishna Ali,Kolkata,West Bengal,East,Consumer,2023-02-04,25-34
+CU0303,Arjun Joshi,Hyderabad,Telangana,South,Consumer,2024-01-24,35-44
+CU0304,Vivaan Mehta,Ahmedabad,Gujarat,West,Consumer,2023-12-18,18-24
+CU0305,Kavya Gupta,Delhi,Delhi,North,Business,2023-02-05,25-34
+CU0306,Fatima Singh,Mumbai,Maharashtra,West,Business,2024-02-14,35-44
+CU0307,Ishaan Menon,Lucknow,Uttar Pradesh,North,Consumer,2024-06-02,45-54
+CU0308,Sneha Khan,Chennai,Tamil Nadu,South,Consumer,2023-12-17,25-34
+CU0309,Rohan Gupta,Bhubaneswar,Odisha,East,Consumer,2023-02-09,25-34
+CU0310,Priya Ghosh,Delhi,Delhi,North,Consumer,2023-09-22,35-44
+CU0311,Sai Mehta,Mumbai,Maharashtra,West,Consumer,2023-04-14,45-54
+CU0312,Riya Joshi,Patna,Bihar,East,Consumer,2024-08-26,18-24
+CU0313,Arjun Gupta,Hyderabad,Telangana,South,Consumer,2024-02-04,18-24
+CU0314,Tara Sharma,Jaipur,Rajasthan,North,Consumer,2024-02-06,45-54
+CU0315,Ishaan Iyer,Pune,Maharashtra,West,Business,2023-11-13,45-54
+CU0316,Pari Nair,Pune,Maharashtra,West,Business,2023-12-10,25-34
+CU0317,Ananya Mehta,Delhi,Delhi,North,Business,2024-04-08,25-34
+CU0318,Ishaan Chatterjee,Bhubaneswar,Odisha,East,Consumer,2023-12-06,35-44
+CU0319,Sneha Reddy,Bhubaneswar,Odisha,East,Consumer,2024-03-25,25-34
+CU0320,Neha Shah,Lucknow,Uttar Pradesh,North,Consumer,2023-12-01,18-24
+CU0321,Tara Kapoor,Hyderabad,Telangana,South,Consumer,2024-04-12,55+
+CU0322,Meera Shah,Jaipur,Rajasthan,North,Consumer,2024-01-20,35-44
+CU0323,Ishaan Bose,Indore,Madhya Pradesh,West,Consumer,2023-09-25,25-34
+CU0324,Nikhil Shah,Mumbai,Maharashtra,West,Consumer,2025-05-02,35-44
+CU0325,Sai Joshi,Hyderabad,Telangana,South,Consumer,2023-11-15,45-54
+CU0326,Aadhya Verma,Chennai,Tamil Nadu,South,Business,2024-01-04,25-34
+CU0327,Reyansh Ghosh,Bhubaneswar,Odisha,East,Consumer,2023-12-17,35-44
+CU0328,Aditya Pillai,Delhi,Delhi,North,Consumer,2024-01-04,35-44
+CU0329,Imran Desai,Jaipur,Rajasthan,North,Consumer,2024-07-14,18-24
+CU0330,Farhan Chatterjee,Bengaluru,Karnataka,South,Consumer,2023-03-09,45-54
+CU0331,Kabir Menon,Ahmedabad,Gujarat,West,Business,2023-12-10,25-34
+CU0332,Sneha Kulkarni,Chandigarh,Chandigarh,North,Consumer,2023-05-17,18-24
+CU0333,Reyansh Desai,Ahmedabad,Gujarat,West,Consumer,2023-02-07,35-44
+CU0334,Aditya Nair,Chandigarh,Chandigarh,North,Consumer,2024-03-23,25-34
+CU0335,Farhan Singh,Ahmedabad,Gujarat,West,Consumer,2024-01-02,45-54
+CU0336,Meera Joshi,Bengaluru,Karnataka,South,Consumer,2024-06-20,25-34
+CU0337,Aditya Bose,Bengaluru,Karnataka,South,Consumer,2023-09-07,18-24
+CU0338,Arjun Desai,Bengaluru,Karnataka,South,Consumer,2023-01-20,25-34
+CU0339,Ishaan Desai,Indore,Madhya Pradesh,West,Consumer,2024-03-29,25-34
+CU0340,Rohan Nair,Jaipur,Rajasthan,North,Consumer,2023-02-16,35-44
+CU0341,Arjun Singh,Mumbai,Maharashtra,West,Business,2023-05-05,25-34
+CU0342,Imran Ali,Jaipur,Rajasthan,North,Consumer,2023-05-31,25-34
+CU0343,Saanvi Desai,Mumbai,Maharashtra,West,Consumer,2024-05-16,45-54
+CU0344,Rahul Gupta,Kochi,Kerala,South,Consumer,2023-02-23,25-34
+CU0345,Riya Mehta,Kochi,Kerala,South,Consumer,2024-05-16,45-54
+CU0346,Dev Gupta,Jaipur,Rajasthan,North,Consumer,2024-08-23,25-34
+CU0347,Isha Khan,Patna,Bihar,East,Consumer,2023-04-22,25-34
+CU0348,Sai Rao,Bengaluru,Karnataka,South,Business,2023-08-19,35-44
+CU0349,Tara Verma,Mumbai,Maharashtra,West,Consumer,2024-01-18,35-44
+CU0350,Kavya Verma,Hyderabad,Telangana,South,Consumer,2024-02-04,25-34
+CU0351,Vivaan Shah,Kochi,Kerala,South,Consumer,2023-08-31,25-34
+CU0352,Dev Ghosh,Delhi,Delhi,North,Business,2024-04-13,18-24
+CU0353,Arjun Ghosh,Bhubaneswar,Odisha,East,Consumer,2023-12-17,25-34
+CU0354,Ishaan Chatterjee,Hyderabad,Telangana,South,Consumer,2023-10-08,25-34
+CU0355,Saanvi Das,Pune,Maharashtra,West,Consumer,2023-12-03,25-34
+CU0356,Meera Kapoor,Ahmedabad,Gujarat,West,Consumer,2024-05-12,18-24
+CU0357,Kavya Singh,Chennai,Tamil Nadu,South,Business,2024-02-25,25-34
+CU0358,Ananya Sen,Pune,Maharashtra,West,Consumer,2023-09-02,25-34
+CU0359,Vivaan Mishra,Pune,Maharashtra,West,Consumer,2023-10-30,25-34
+CU0360,Imran Verma,Patna,Bihar,East,Consumer,2024-01-14,45-54
+CU0361,Ishaan Kulkarni,Bengaluru,Karnataka,South,Consumer,2023-12-29,18-24
+CU0362,Imran Das,Hyderabad,Telangana,South,Consumer,2023-05-24,45-54
+CU0363,Sneha Chatterjee,Mumbai,Maharashtra,West,Business,2023-12-15,55+
+CU0364,Sneha Nair,Chennai,Tamil Nadu,South,Consumer,2023-11-19,35-44
+CU0365,Riya Reddy,Guwahati,Assam,East,Consumer,2023-12-22,35-44
+CU0366,Sneha Joshi,Mumbai,Maharashtra,West,Consumer,2023-12-24,25-34
+CU0367,Isha Sen,Hyderabad,Telangana,South,Consumer,2024-02-05,35-44
+CU0368,Pari Shah,Chandigarh,Chandigarh,North,Consumer,2024-01-03,25-34
+CU0369,Ishaan Iyer,Chandigarh,Chandigarh,North,Business,2024-08-18,25-34
+CU0370,Krishna Rao,Pune,Maharashtra,West,Business,2023-11-30,55+
+CU0371,Tara Kapoor,Lucknow,Uttar Pradesh,North,Consumer,2024-01-01,25-34
+CU0372,Neha Ghosh,Kochi,Kerala,South,Consumer,2024-06-13,25-34
+CU0373,Imran Gupta,Bengaluru,Karnataka,South,Consumer,2024-08-31,18-24
+CU0374,Aadhya Gupta,Jaipur,Rajasthan,North,Consumer,2023-04-12,35-44
+CU0375,Aadhya Kapoor,Pune,Maharashtra,West,Consumer,2023-07-12,35-44
+CU0376,Isha Chatterjee,Ahmedabad,Gujarat,West,Consumer,2024-02-21,18-24
+CU0377,Kabir Ghosh,Bengaluru,Karnataka,South,Consumer,2023-12-21,35-44
+CU0378,Dev Ghosh,Hyderabad,Telangana,South,Business,2024-03-15,25-34
+CU0379,Isha Das,Lucknow,Uttar Pradesh,North,Consumer,2024-01-01,18-24
+CU0380,Riya Menon,Delhi,Delhi,North,Consumer,2023-12-28,18-24
+CU0381,Farhan Desai,Bengaluru,Karnataka,South,Consumer,2023-11-11,45-54
+CU0382,Aarav Kulkarni,Bengaluru,Karnataka,South,Consumer,2024-07-16,18-24
+CU0383,Tara Sen,Ahmedabad,Gujarat,West,Consumer,2024-07-25,18-24
+CU0384,Reyansh Ghosh,Delhi,Delhi,North,Consumer,2023-05-29,18-24
+CU0385,Meera Joshi,Jaipur,Rajasthan,North,Consumer,2024-01-21,35-44
+CU0386,Rahul Ali,Delhi,Delhi,North,Consumer,2024-05-05,35-44
+CU0387,Rohan Menon,Chennai,Tamil Nadu,South,Consumer,2023-02-03,45-54
+CU0388,Pari Pillai,Patna,Bihar,East,Consumer,2023-07-16,18-24
+CU0389,Vivaan Pillai,Mumbai,Maharashtra,West,Consumer,2024-03-26,25-34
+CU0390,Aarav Joshi,Jaipur,Rajasthan,North,Consumer,2023-11-19,35-44
+CU0391,Ishaan Kulkarni,Indore,Madhya Pradesh,West,Consumer,2023-03-11,35-44
+CU0392,Tara Desai,Lucknow,Uttar Pradesh,North,Consumer,2024-02-13,35-44
+CU0393,Diya Singh,Jaipur,Rajasthan,North,Consumer,2023-06-24,55+
+CU0394,Ananya Sen,Hyderabad,Telangana,South,Business,2023-04-28,25-34
+CU0395,Neha Gupta,Kolkata,West Bengal,East,Consumer,2023-11-13,25-34
+CU0396,Aadhya Verma,Hyderabad,Telangana,South,Consumer,2023-08-31,18-24
+CU0397,Sai Iyer,Pune,Maharashtra,West,Consumer,2023-12-17,25-34
+CU0398,Neha Bose,Indore,Madhya Pradesh,West,Consumer,2024-02-28,25-34
+CU0399,Riya Das,Guwahati,Assam,East,Consumer,2024-03-30,25-34
+CU0400,Sai Desai,Chandigarh,Chandigarh,North,Business,2024-01-31,35-44

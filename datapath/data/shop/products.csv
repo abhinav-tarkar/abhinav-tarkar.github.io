@@ -1,0 +1,25 @@
+product_id,product_name,category,brand,cost_price,list_price
+P01,Galaxy A55 Phone,Phones,Samsung,24000,31999
+P02,Redmi Note 13,Phones,Xiaomi,13500,17999
+P03,iPhone 15,Phones,Apple,62000,69900
+P04,OnePlus Nord CE4,Phones,OnePlus,18500,24999
+P05,IdeaPad Slim 3,Laptops,Lenovo,38000,48990
+P06,Inspiron 15,Laptops,Dell,42000,54990
+P07,MacBook Air M2,Laptops,Apple,82000,99900
+P08,Vivobook 15,Laptops,Asus,34000,44990
+P09,Galaxy Tab A9,Tablets,Samsung,11000,14999
+P10,iPad 10th Gen,Tablets,Apple,30000,34900
+P11,Airdopes 141,Audio,boAt,700,1299
+P12,Rockerz 450,Audio,boAt,900,1499
+P13,WH-1000XM5,Audio,Sony,22000,29990
+P14,Buds 2 Pro,Audio,Samsung,9000,12999
+P15,Mi Power Bank 20000,Accessories,Xiaomi,1300,1999
+P16,USB-C Charger 33W,Accessories,Samsung,900,1499
+P17,Laptop Backpack,Accessories,Wildcraft,1100,1999
+P18,Wireless Mouse,Accessories,Logitech,500,899
+P19,Mechanical Keyboard,Accessories,Redragon,1800,2999
+P20,Smartwatch Fit,Wearables,Noise,1500,2499
+P21,Galaxy Watch 6,Wearables,Samsung,20000,26999
+P22,Fitness Band 8,Wearables,Xiaomi,1800,2799
+P23,"27"" Monitor",Monitors,LG,11500,15999
+P24,"24"" Monitor",Monitors,Samsung,7200,9999

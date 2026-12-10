@@ -1,0 +1,24 @@
+customer_id,name,city,region,segment,signup_date
+C01,Aarav Sharma,Delhi,North,Consumer,2023-11-24
+C02,Diya Iyer,Chennai,South,Business,2023-01-13
+C03,Kabir Khan,Patna,East,Consumer,2023-05-21
+C04,Meera Das,Mumbai,West,Consumer,2023-04-25
+C05,Rohan Patel,Jaipur,North,Business,2023-02-22
+C06,Ananya Reddy,Hyderabad,South,Consumer,2023-10-07
+C07,Vikram Singh,Kolkata,East,Consumer,2023-10-30
+C08,Isha Nair,Pune,West,Consumer,2023-01-17
+C09,Arjun Bose,Lucknow,North,Consumer,2023-02-17
+C10,Sara Mehta,Bengaluru,South,Business,2023-04-30
+C11,Dev Gupta,Bhubaneswar,East,Consumer,2023-11-05
+C12,Priya Rao,Ahmedabad,West,Consumer,2023-10-15
+C13,Nikhil Joshi,Delhi,North,Business,2023-11-29
+C14,Tara Sen,Chennai,South,Consumer,2023-10-07
+C15,Zoya Ali,Patna,East,Consumer,2023-04-23
+C16,Rahul Verma,Mumbai,West,Consumer,2023-10-29
+C17,Neha Kapoor,Jaipur,North,Consumer,2023-01-04
+C18,Aditya Pillai,Hyderabad,South,Consumer,2023-12-24
+C19,Kavya Ghosh,Kolkata,East,Consumer,2023-06-24
+C20,Imran Shah,Pune,West,Consumer,2023-03-21
+C21,Ishaan Malhotra,Pune,West,Consumer,2024-05-02
+C22,Riya Banerjee,Kolkata,East,Business,2024-05-18
+C23,Farhan Qureshi,Lucknow,North,Consumer,2024-06-07
