@@ -11,7 +11,7 @@ Banking operations at Axis Bank (credit-card Loan-on-Product processing) and cus
 
 | Project | Question | Data |
 |---|---|---|
-| [Card Pulse](projects/card-pulse/) | Are banks issuing credit cards faster than people use them? | RBI card statistics, Jan–Sep 2026 |
+| [Card Pulse](projects/card-pulse/) | Are banks issuing credit cards faster than people use them? | RBI card statistics, Jan–Oct 2026 |
 | [UPI × Credit](projects/upi-credit/) | How can a premium card issuer take part in small-ticket UPI spending? | NPCI UPI statistics, Jan–Nov 2026 |
 | [Complaint Radar](projects/complaint-radar/) | Can better dispute visibility keep credit-card complaints away from the RBI Ombudsman? | RBI Ombudsman Annual Report 2024-25 |
 
