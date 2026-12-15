@@ -25,6 +25,7 @@ Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, eve
 ## Products I've shipped
 
 - [Expert Copilot](https://abhinav-tarkar.github.io/expert-copilot-app/): a guided compliance workspace that lets a non-specialist audit GST invoices, rental agreements and insurance claims like an expert. Every rule comes back PASS, WARNING or FAIL with the exact line it relies on; code checks GSTINs and tax types exactly, free AI tiers handle judgement calls with automatic fallback. Free to use; source private.
+- [DataPath](datapath/): a free, animated data analyst course for complete beginners. Nine modules from spreadsheets and statistics to SQL, Python and dashboards, with narrated animations, 62 days of exercises, and SQL and Python labs that run in the browser. No sign-up. [Details](datapath/README.md).
 
 ### Open source
 
@@ -68,11 +69,11 @@ Figures were compiled from press reports of official releases. To verify or refr
 
 ## Standalone repositories
 
-Each project also lives in its own repository: [card-pulse](https://github.com/abhinav-tarkar/card-pulse) · [upi-credit](https://github.com/abhinav-tarkar/upi-credit) · [complaint-radar](https://github.com/abhinav-tarkar/complaint-radar) · [sql-workbench](https://github.com/abhinav-tarkar/sql-workbench) · [india-payments-data](https://github.com/abhinav-tarkar/india-payments-data) · [munshi-crm](https://github.com/abhinav-tarkar/munshi-crm) · [openpage-studio](https://github.com/abhinav-tarkar/openpage-studio) · [openflow](https://github.com/abhinav-tarkar/openflow) · [buy-me-a-tofu](https://github.com/abhinav-tarkar/buy-me-a-tofu)
+These projects also live in their own repositories: [openpay](https://github.com/abhinav-tarkar/openpay) · [card-pulse](https://github.com/abhinav-tarkar/card-pulse) · [upi-credit](https://github.com/abhinav-tarkar/upi-credit) · [complaint-radar](https://github.com/abhinav-tarkar/complaint-radar) · [sql-workbench](https://github.com/abhinav-tarkar/sql-workbench) · [india-payments-data](https://github.com/abhinav-tarkar/india-payments-data) · [munshi-crm](https://github.com/abhinav-tarkar/munshi-crm) · [openpage-studio](https://github.com/abhinav-tarkar/openpage-studio) · [openflow](https://github.com/abhinav-tarkar/openflow) · [buy-me-a-tofu](https://github.com/abhinav-tarkar/buy-me-a-tofu)
 
 ## Website features
 
-The home page is one dependency-free HTML file: aurora background, glass cards with a cursor spotlight and gentle 3D tilt, scroll-reveal animations, count-up stats, self-drawing charts, a project filter that opens on three pinned "Top picks", collapsible project details, and a light/dark theme switch that remembers the choice (with a circular reveal in browsers that support View Transitions). The header tucks away while you read and returns when you scroll up, and a pill slides to the section you're in. All motion turns off for visitors who prefer reduced motion. Hosted free on GitHub Pages.
+The home page is one dependency-free HTML file: aurora background, a payment card that tilts with the cursor and flips from "back office" to "product", project cards with a cursor spotlight, scroll-reveal animations, count-up stats, a collapsible "More work" list, and a light/dark theme switch that remembers the choice (with a circular reveal in browsers that support View Transitions). The header tucks away while you read and returns when you scroll up, and a pill slides to the section you're in. All motion turns off for visitors who prefer reduced motion. Hosted free on GitHub Pages.
 
 **Live visitor counter.** The pill in the header shows total visits and opens a dropdown with today's visits (IST) and your visit number. Counts come from [Abacus](https://abacus.jasoncameron.dev) (free, no sign-up, CORS) and update live over its event stream, with polling as a fallback. Each browser session counts once; nothing personal is stored. `BASE = 41` in `index.html` carries over the visits recorded by the earlier hidden counter before the switch on 8 Dec 2026. If the service is unreachable, the pill simply stays hidden.
 
@@ -102,7 +103,11 @@ projects/card-pulse/           dashboard + data + analysis
 projects/upi-credit/
 projects/complaint-radar/       (+ prototype.html)
 sql/                           schema.sql, queries.sql, run.py, index.html
-case-studies/                  cred.html, amex-india.html
+case-studies/                  credit-line-upi.html, cred.html, amex-india.html
+products/                      one full site per major product
+datapath/                      DataPath, the data analyst course
+play/                          UPI Rush game
+cv/                            CV (PDF) and its HTML source
 ```
 
 Figures come from public RBI and NPCI releases as reported in the press and are used for portfolio analysis only. Product proposals are personal ideas and do not reflect any employer's plans.
