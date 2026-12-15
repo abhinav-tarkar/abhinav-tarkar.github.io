@@ -1,0 +1,69 @@
+% Source for Abhinav-Tarkar-CV.pdf. Build: pdflatex cv.tex
+\documentclass[a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage{lmodern,textcomp,microtype,xcolor,enumitem}
+\usepackage[a4paper,left=14mm,right=14mm,top=9.5mm,bottom=8mm]{geometry}
+\usepackage[hidelinks,pdftitle={Abhinav Kumar Tarkar - CV},pdfauthor={Abhinav Kumar Tarkar}]{hyperref}
+\definecolor{head}{HTML}{2E5077}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\newcommand{\size}{\fontsize{10.5}{12.3}\selectfont}
+\newcommand{\head}[1]{\vspace{5.6pt}{\fontsize{11.5}{13}\selectfont\bfseries\color{head}#1}\par\vspace{-9.5pt}{\color{head}\rule{\linewidth}{0.8pt}}\par\vspace{0.6pt}}
+\newcommand{\entry}[4]{\vspace{1.8pt}\textbf{#1}\hfill\textbf{#2}\par\textit{#3}\hfill\textit{#4}\par}
+\setlist[itemize]{leftmargin=11pt,labelsep=5pt,topsep=1pt,itemsep=0.2pt,parsep=0pt,partopsep=0pt,label={\raisebox{0.9pt}{\fontsize{7}{7}\selectfont\textbullet}}}
+\newcommand{\sep}{~~|~~}
+\begin{document}\size
+\begin{center}
+{\fontsize{19}{21}\selectfont\bfseries Abhinav Kumar Tarkar}\\[2.5pt]
+\href{mailto:abhinavspambox@gmail.com}{abhinavspambox@gmail.com}\sep\href{https://www.linkedin.com/in/abhinavtarkar/}{linkedin.com/in/abhinavtarkar}\sep\href{https://github.com/abhinav-tarkar}{github.com/abhinav-tarkar}\\
+Noida (Delhi NCR), India\sep\href{https://abhinav-tarkar.github.io/}{abhinav-tarkar.github.io}
+\end{center}\vspace{-5pt}
+
+\head{Summary}
+Product-focused professional with credit-card EMI operations experience at Axis Bank, payments case studies and PRDs built on RBI and NPCI data, and a live GST compliance app. Skilled in SQL, advanced Excel and data analysis. Seeking Associate Product Manager, Product Analyst and Product Operations roles in fintech and payments. Available immediately; open to Mumbai, Bengaluru or remote work.
+
+\head{Experience}
+\entry{Axis Bank}{Feb 2026 -- Jun 2026}{Assistant Manager, Retail Operations}{}
+\begin{itemize}
+\item Handled about 50 client calls a day on credit-card Loan-on-Product (EMI) requests, processing cases in CRM within SLA.
+\item Partnered with cross-functional credit, operations and service teams to resolve exceptions and improve compliance.
+\item Built MIS reports and leadership dashboards in advanced Excel to track case volumes, TAT and SLA adherence.
+\end{itemize}
+\entry{Career break}{Jul 2024 -- Jan 2026}{Family and health reasons; upskilled in product management, SQL and data analysis}{}
+\entry{iEnergizer}{Apr 2022 -- Jun 2024}{Customer Care Executive}{}
+\begin{itemize}
+\item Handled 500+ customer tickets and calls a month in Zendesk with a 98\% average quality-audit score.
+\item Reduced average response time by 30\% by re-prioritising the case queue and rebalancing workload across channels.
+\item Resolved cross-team escalations end to end; recognised as a top CSAT performer.
+\end{itemize}
+
+\head{Projects}
+\entry{Payments product work}{2026}{Public RBI and NPCI data, SQL, SQLite, PRDs}{}
+\begin{itemize}
+\item \textbf{Credit Line on UPI:} Case study and two PRDs (activation, EMI repayment) on why credit lines carry only 1--2\% of credit on UPI; recommended an EMI-first line for a bank's salaried customers without a credit card.
+\item \textbf{Complaint Radar:} Analysed a 20\% rise in RBI Ombudsman credit-card complaints in FY25; scoped an in-app dispute tracker with SLA countdown, a clickable prototype and a usability test plan.
+\item \textbf{Card Pulse:} Showed cards outstanding grew 7.4\% while monthly spend per card fell 5\% (Jan--Sep 2026); designed a 90-day activation journey with a north-star metric and guardrails.
+\item \textbf{UPI \texttimes{} Credit and SQL Workbench:} Found UPI moves about 14\texttimes{} the value of card spend each month and proposed a ``credit on QR'' RuPay card; modelled the data in SQLite with joins, CTEs and window functions.
+\end{itemize}
+\entry{Expert Copilot --- GST compliance app}{Live}{Next.js, TypeScript, Cloudflare}{}
+\begin{itemize}
+\item Spotted that small firms pay experts for routine GST invoice, rental agreement and insurance claim checks; built a copilot that lets a junior accountant do them with an expert checklist and sign-off.
+\item Used fixed rules, not AI, for tax logic (GSTIN checks, IGST vs CGST + SGST) so every result is auditable; AI only drafts, with citations verified and personal data redacted.
+\item Kept running cost at zero by chaining free AI tiers (Gemini, Groq, OpenRouter) with an offline demo mode.
+\end{itemize}
+\entry{Munshi CRM --- open-source sales CRM}{2026}{Node.js, SQLite, REST API}{}
+\begin{itemize}
+\item Built a free CRM that captures every website signup as a scored lead and tracks it to a won deal, so small businesses stop losing leads.
+\item Made follow-up emails stop on a reply, unsubscribe or sale to protect customer trust; dropped planned paid tiers so the smallest teams could adopt it.
+\end{itemize}
+
+\head{Skills}
+\textbf{Product:} Product management, product discovery, user research, customer journey mapping, PRDs, user stories, RICE prioritisation, prototyping, usability testing\par
+\textbf{Analytics:} SQL, advanced Excel, data analysis, MIS reporting, dashboards, KPI and funnel metrics, experiment design\par
+\textbf{Domain:} Credit-card lifecycle, Loan-on-Product (EMI), UPI payments, RBI compliance, GST\par
+\textbf{Tools and business:} Zendesk, CRM systems, AI-assisted development, stakeholder management, SLAs, customer experience. \textbf{Languages:} English, Hindi
+
+\head{Education}
+\entry{GLA University, Mathura}{2020}{Bachelor of Technology (B.Tech), Mechanical Engineering}{}
+\end{document}
