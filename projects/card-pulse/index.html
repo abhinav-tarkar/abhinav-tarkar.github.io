@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Card Pulse</title>
-<meta name="description" content="RBI credit card data, Jan–Sep 2026: card issuance is outpacing card usage. A 90-day activation product proposal.">
+<meta name="description" content="RBI credit card data, Jan–Oct 2026: card issuance outpaced card usage until the festive season. A 90-day activation product proposal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -114,11 +114,11 @@ a{text-underline-offset:3px}
 <div class="wrap">
   <a class="back" href="../../index.html">← Back to portfolio</a>
   <header class="phead">
-    <div class="eyebrow">Project 01 · Activation · RBI card statistics, Jan–Sep 2026</div>
+    <div class="eyebrow">Project 01 · Activation · RBI card statistics, Jan–Oct 2026</div>
     <h1>Banks are issuing credit cards faster than people use them</h1>
-    <p class="lede">India's credit card base kept growing through 2026, but spend per card did not keep pace. This project sizes the gap with RBI data and proposes a first-90-days activation journey that a card issuer could ship.</p>
+    <p class="lede">India's credit card base kept growing through 2026, but from January to September spend per card did not keep pace. October's festive sales lifted it. This project sizes the gap with RBI data and proposes a first-90-days activation journey that a card issuer could ship.</p>
   </header>
-  <div class="kpis"><div class="kpi"><b>125.3 mn</b><span>cards outstanding, Sep 2026</span></div><div class="kpi"><b>+8.65 mn</b><span>cards added, Jan → Sep 2026</span></div><div class="kpi warn"><b>₹16,281</b><span>monthly spend per card, Sep 2026</span></div><div class="kpi warn"><b>−14.8%</b><span>spend per card, Sep 2026 vs Sep 2025</span></div></div>
+  <div class="kpis"><div class="kpi"><b>126.7 mn</b><span>cards outstanding, Oct 2026</span></div><div class="kpi"><b>+10.07 mn</b><span>cards added, Jan → Oct 2026</span></div><div class="kpi warn"><b>−5.0%</b><span>spend per card, Jan → Sep 2026</span></div><div class="kpi warn"><b>+3%</b><span>spend per card, Oct 2026 vs Oct 2025 (festive month)</span></div></div>
   
   <div class="grid2">
     <div class="panel"><h3>Cards outstanding</h3><p class="src">Millions, end of month</p><div id="a"></div></div>
@@ -127,9 +127,10 @@ a{text-underline-offset:3px}
   <div class="prose">
     <h2>What the data shows</h2>
     <ul>
-      <li><b>Issuance is steady.</b> Cards outstanding rose from 116.65 million in January to 125.30 million in September 2026, up 7.4% in nine months.</li>
-      <li><b>Usage is not.</b> Monthly spend per card fell from ₹17,145 in January to ₹16,281 in September. Apart from the March year-end spike, it has stayed below ₹17,000 every month since April.</li>
-      <li><b>The year-on-year picture is sharper.</b> September 2026 spend fell 5.9% from a year earlier, the first annual decline since February 2021, while average spend per card fell 14.8% (RBI data via Moneycontrol).</li>
+      <li><b>Issuance is steady.</b> Cards outstanding rose from 116.65 million in January to 126.72 million in October 2026, up 8.6%. By September the rise was 7.4%.</li>
+      <li><b>Usage lagged until the festive season.</b> Monthly spend per card fell 5.0%, from ₹17,145 in January to ₹16,281 in September, and stayed below ₹17,000 every month from April.</li>
+      <li><b>October rebounded.</b> Spend per card jumped to ₹19,334 as online festive sales began on 8 October. That is only about 3% above October 2025, so it looks more like a seasonal peak than a change in habit.</li>
+      <li><b>Sale dates blur single months.</b> September 2026 spend fell 5.9% from a year earlier, the first annual decline since February 2021, while average spend per card fell 14.8% (RBI data via Moneycontrol). But in 2025 the online sales began on 23 September. Taking September and October together, spend per card was still about 6% lower than a year earlier (my calculation).</li>
       <li><b>Issuers differ a lot.</b> In April 2026 an HDFC Bank card averaged ₹21,977 of spend, 30% more than an ICICI Bank card at ₹16,927.</li>
     </ul>
     <div class="tablewrap"><table>
@@ -140,7 +141,7 @@ a{text-underline-offset:3px}
         <tr><td>ICICI Bank</td><td class="num">32,499</td><td class="num">19.20</td><td class="num">₹16,927</td><td class="num">−7.35%</td></tr>
       </tbody>
     </table></div>
-    <div class="callout"><b>Reading this carefully.</b> Card spend is seasonal. March carries year-end corporate and tax payments, and in 2026 part of the festive spending moved from September into October. That is why I compare the trend across months and the same month year on year, not one month against the next.</div>
+    <div class="callout"><b>Reading this carefully.</b> Card spend is seasonal. March carries year-end corporate and tax payments, and in 2026 part of the festive spending moved from September into October. That is why I compare the trend across months and the same month year on year, not one month against the next. Diwali also moved from October in 2025 to November in 2026, so the November data is needed to complete the festive picture.</div>
 
     <h2>The user problem</h2>
     <p><b>Persona: Neha, 26, salaried, Pune.</b> She accepted a lifetime-free card through an app offer. She pays for groceries, auto rides and chai by scanning UPI QR codes from her debit account. The card stays in her wallet for the occasional online sale. She doesn't know her reward rate and worries about missing a due date.</p>
@@ -209,11 +210,11 @@ a{text-underline-offset:3px}
     <p class="src">Research status: not yet run. Findings and quotes will be added here.</p>
 
     <h2>Method</h2>
-    <p>I compiled monthly cards outstanding and total spend for January–September 2026 from RBI's bank-wise card statistics as reported in the press, and calculated spend per card and a January-based index. The data and the script are in this folder (<span class="mono">data.csv</span>, <span class="mono">issuers_apr2026.csv</span>, <span class="mono">analysis.py</span>), each row with its source link. The same numbers are queried in SQL in the <a href="../../sql/index.html">data workbench</a>.</p>
+    <p>I compiled monthly cards outstanding and total spend for January–October 2026 from RBI's bank-wise card statistics as reported in the press, and calculated spend per card and a January-based index. The data and the script are in this folder (<span class="mono">data.csv</span>, <span class="mono">issuers_apr2026.csv</span>, <span class="mono">analysis.py</span>), each row with its source link. The same numbers are queried in SQL in the <a href="../../sql/index.html">data workbench</a>.</p>
   </div>
 
   <footer>
-    <p>Built by Abhinav Kumar Tarkar as a portfolio project. Data: RBI bank-wise ATM/POS/card statistics as reported by Business Standard, Angel One, Outlook Money, Tribune and Moneycontrol; CareEdge Ratings. Files in this folder: <span class="mono">data.csv</span>, <span class="mono">analysis.py</span>.</p>
+    <p>Built by Abhinav Kumar Tarkar as a portfolio project. Data: RBI bank-wise ATM/POS/card statistics as reported by Business Standard, Angel One, Outlook Money, Tribune, Moneycontrol and MediaNama; CareEdge Ratings via Business Standard. Files in this folder: <span class="mono">data.csv</span>, <span class="mono">analysis.py</span>.</p>
   </footer>
 </div>
 <script>
@@ -279,12 +280,12 @@ a{text-underline-offset:3px}
 })();
 
 
-var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"];
-var cards=[116.65,117.70,118.63,119.44,120.50,121.60,122.86,124.05,125.30];
-var spend=[2.00,1.77,2.19,1.97,2.02,2.01,2.08,2.02,2.04];
+var m=["J","F","M","A","M","J","J","A","S","O"];
+var cards=[116.65,117.70,118.63,119.44,120.50,121.60,122.86,124.05,125.30,126.72];
+var spend=[2.00,1.77,2.19,1.97,2.02,2.01,2.08,2.02,2.04,2.45];
 var ppc=spend.map(function(s,i){return Math.round(s*1e12/(cards[i]*1e6));});
-lineChart(document.getElementById("a"),{labels:m,series:[{values:cards,color:"--accent",area:true}],min:114,max:126,fmt:function(v){return v;},endFmt:function(v){return v.toFixed(1);},label:"Cards outstanding in millions"});
-lineChart(document.getElementById("b"),{labels:m,series:[{values:ppc,color:"--signal"}],min:14000,max:19000,left:56,right:80,fmt:function(v){return "₹"+(v/1000)+"k";},endFmt:function(v){return "₹"+v.toLocaleString("en-IN");},label:"Spend per card in rupees"});
+lineChart(document.getElementById("a"),{labels:m,series:[{values:cards,color:"--accent",area:true}],min:114,max:128,fmt:function(v){return v;},endFmt:function(v){return v.toFixed(1);},label:"Cards outstanding in millions"});
+lineChart(document.getElementById("b"),{labels:m,series:[{values:ppc,color:"--signal"}],min:14000,max:20000,left:56,right:80,fmt:function(v){return "₹"+(v/1000)+"k";},endFmt:function(v){return "₹"+v.toLocaleString("en-IN");},label:"Spend per card in rupees"});
 
 </script>
 </body>

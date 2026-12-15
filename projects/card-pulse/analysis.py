@@ -1,5 +1,5 @@
 """Card Pulse: is credit card usage keeping up with issuance?
-Reads data.csv (RBI monthly card statistics, Jan-Sep 2026) and prints spend per card and growth.
+Reads data.csv (RBI monthly card statistics, Jan-Oct 2026) and prints spend per card and growth.
 Run: python analysis.py   (Python 3, no extra packages)"""
 import csv, pathlib
 

@@ -129,7 +129,7 @@ a{text-underline-offset:3px}
     <ul>
       <li><b>Frequency belongs to UPI.</b> Monthly volume rose 13.9% from January to November 2026, from 21.70 to 24.72 billion transactions, with a record 25.47 billion in October. Value grew more slowly, 9.9%.</li>
       <li><b>Payments are getting smaller.</b> The average UPI payment fell from ₹1,306 in January to ₹1,259 in November, as everyday purchases move to QR. It has risen each month since its low of ₹1,217 in August.</li>
-      <li><b>The value gap is large.</b> In every month from January to September 2026, UPI moved 13.5 to 15.2 times the value of all credit card spending.</li>
+      <li><b>The value gap is large.</b> In every month from January to October 2026, UPI moved 12.9 to 15.2 times the value of all credit card spending.</li>
       <li><b>Credit is already arriving on UPI.</b> RuPay credit cards on UPI carried about 38% of credit card transactions by volume but only around 8% by value (Bernstein, October 2025). Only RuPay credit cards can be linked to UPI today.</li>
       <li><b>Share is shifting.</b> UPI's share of digital merchant payment value rose to 77.3% in July 2026 from 74.9% a year earlier, while credit cards slipped to 17.7% from 19.8% (Equirus).</li>
     </ul>
@@ -261,11 +261,11 @@ a{text-underline-offset:3px}
 var m=["J","F","M","A","M","J","J","A","S","O","N"];
 var vol=[21.70,20.39,22.64,22.35,23.20,22.72,23.66,24.51,24.07,25.47,24.72];
 var val=[28.33,26.84,29.53,29.03,29.90,28.92,29.88,29.82,29.37,31.53,31.13];
-var card=[2.00,1.77,2.19,1.97,2.02,2.01,2.08,2.02,2.04];
+var card=[2.00,1.77,2.19,1.97,2.02,2.01,2.08,2.02,2.04,2.45];
 var tkt=val.map(function(v,i){return Math.round(v*1e12/(vol[i]*1e9));});
 barChart(document.getElementById("a"),{labels:m,values:vol,fmt:function(v){return v;},valFmt:function(v){return v.toFixed(2);},label:"UPI transactions in billions"});
 lineChart(document.getElementById("b"),{labels:m,series:[{values:tkt,color:"--signal",area:true}],min:1150,max:1350,left:52,fmt:function(v){return "₹"+v.toLocaleString("en-IN");},label:"Average UPI payment in rupees"});
-var names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep"], tb=document.getElementById("ratio");
+var names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct"], tb=document.getElementById("ratio");
 card.forEach(function(c,i){ tb.insertAdjacentHTML("beforeend","<tr><td>"+names[i]+"</td><td class='num'>"+val[i].toFixed(2)+"</td><td class='num'>"+c.toFixed(2)+"</td><td class='num'>"+(val[i]/c).toFixed(1)+"×</td></tr>"); });
 
 </script>

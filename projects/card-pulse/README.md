@@ -1,6 +1,6 @@
 # Card Pulse: banks are issuing credit cards faster than people use them
 
-**Signal.** India's cards outstanding rose 7.4% between January and September 2026 (116.65 mn → 125.30 mn), while monthly spend per card fell from ₹17,145 to ₹16,281. In September 2026 spend per card was down 14.8% year on year.
+**Signal.** India's cards outstanding rose 7.4% between January and September 2026 (116.65 mn → 125.30 mn), while monthly spend per card fell from ₹17,145 to ₹16,281. October's festive sales lifted it to ₹19,334, about 3% above October 2025. Taking September and October together, because the online sales started later this year, spend per card was still about 6% lower than a year earlier.
 
 **Product.** A first-90-days activation journey for new cardholders: first-spend nudge, pick-your-category welcome offer, a small-ticket UPI rail for RuPay variants and a plain-language first bill.
 
@@ -10,4 +10,4 @@
 
 Files: `index.html` (dashboard) · `data.csv` · `issuers_apr2026.csv` · `analysis.py` (`python analysis.py`)
 
-Source: RBI bank-wise ATM/POS/card statistics as reported by Business Standard, Angel One, Outlook Money, Tribune and Moneycontrol.
+Source: RBI bank-wise ATM/POS/card statistics as reported by Business Standard, Angel One, Outlook Money, Tribune, Moneycontrol and MediaNama.
