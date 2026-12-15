@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>UPI × Credit</title>
-<meta name="description" content="NPCI UPI data, Jan–Oct 2026: everyday spending lives on UPI. A 'credit on QR' proposition for a premium card issuer.">
+<meta name="description" content="NPCI UPI data, Jan–Nov 2026: everyday spending lives on UPI. A 'credit on QR' proposition for a premium card issuer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -114,11 +114,11 @@ a{text-underline-offset:3px}
 <div class="wrap">
   <a class="back" href="../../index.html">← Back to portfolio</a>
   <header class="phead">
-    <div class="eyebrow">Project 02 · Payments strategy · NPCI UPI statistics, Jan–Oct 2026</div>
+    <div class="eyebrow">Project 02 · Payments strategy · NPCI UPI statistics, Jan–Nov 2026</div>
     <h1>Everyday spending lives on the QR code. Where does that leave the credit card?</h1>
     <p class="lede">UPI keeps setting records while its average payment gets smaller. Credit cards win the large purchases; UPI wins the daily habit. This project measures the split and designs a product that lets a premium issuer take part in small-ticket spending.</p>
   </header>
-  <div class="kpis"><div class="kpi"><b>25.47 bn</b><span>UPI transactions, Oct 2026 (record)</span></div><div class="kpi"><b>₹31.53 L cr</b><span>UPI value, Oct 2026</span></div><div class="kpi warn"><b>₹1,238</b><span>average UPI payment, Oct 2026</span></div><div class="kpi warn"><b>~14×</b><span>UPI value vs all card spend, monthly</span></div></div>
+  <div class="kpis"><div class="kpi"><b>24.72 bn</b><span>UPI transactions, Nov 2026</span></div><div class="kpi"><b>₹31.13 L cr</b><span>UPI value, Nov 2026</span></div><div class="kpi warn"><b>₹1,259</b><span>average UPI payment, Nov 2026</span></div><div class="kpi warn"><b>~14×</b><span>UPI value vs all card spend, monthly</span></div></div>
   
   <div class="grid2">
     <div class="panel"><h3>UPI transactions per month</h3><p class="src">Billions</p><div id="a"></div></div>
@@ -127,8 +127,8 @@ a{text-underline-offset:3px}
   <div class="prose">
     <h2>What the data shows</h2>
     <ul>
-      <li><b>Frequency belongs to UPI.</b> Monthly volume rose 17.4% from January to October 2026, from 21.70 to 25.47 billion transactions. Value grew more slowly, 11.3%.</li>
-      <li><b>Payments are getting smaller.</b> The average UPI payment fell from ₹1,306 in January to ₹1,238 in October, as everyday purchases move to QR.</li>
+      <li><b>Frequency belongs to UPI.</b> Monthly volume rose 13.9% from January to November 2026, from 21.70 to 24.72 billion transactions, with a record 25.47 billion in October. Value grew more slowly, 9.9%.</li>
+      <li><b>Payments are getting smaller.</b> The average UPI payment fell from ₹1,306 in January to ₹1,259 in November, as everyday purchases move to QR. It has risen each month since its low of ₹1,217 in August.</li>
       <li><b>The value gap is large.</b> In every month from January to September 2026, UPI moved 13.5 to 15.2 times the value of all credit card spending.</li>
       <li><b>Credit is already arriving on UPI.</b> RuPay credit cards on UPI carried about 38% of credit card transactions by volume but only around 8% by value (Bernstein, October 2025). Only RuPay credit cards can be linked to UPI today.</li>
       <li><b>Share is shifting.</b> UPI's share of digital merchant payment value rose to 77.3% in July 2026 from 74.9% a year earlier, while credit cards slipped to 17.7% from 19.8% (Equirus).</li>
@@ -188,11 +188,11 @@ a{text-underline-offset:3px}
     <p class="src">Research status: not yet run.</p>
 
     <h2>Method</h2>
-    <p>Monthly UPI volume and value for January–October 2026 come from NPCI releases as reported in the press. I derived average ticket size and the ratio of UPI value to RBI-reported card spend. The data (each row with its source link) and the script are in this folder; the SQL version is in the <a href="../../sql/index.html">data workbench</a>.</p>
+    <p>Monthly UPI volume and value for January–November 2026 come from NPCI releases as reported in the press. I derived average ticket size and the ratio of UPI value to RBI-reported card spend. The data (each row with its source link) and the script are in this folder; the SQL version is in the <a href="../../sql/index.html">data workbench</a>.</p>
   </div>
 
   <footer>
-    <p>Built by Abhinav Kumar Tarkar as a portfolio project. Data: NPCI monthly UPI statistics as reported by Angel One, Outlook Money, Entrepreneur and Lokmat; RBI card data; Bernstein via Mint; Equirus Securities via Kotak Neo. Files in this folder: <span class="mono">data.csv</span>, <span class="mono">analysis.py</span>.</p>
+    <p>Built by Abhinav Kumar Tarkar as a portfolio project. Data: NPCI monthly UPI statistics as reported by Angel One, Outlook Money, Entrepreneur, Inc42 and Lokmat; RBI card data; Bernstein via Mint; Equirus Securities via Kotak Neo. Files in this folder: <span class="mono">data.csv</span>, <span class="mono">analysis.py</span>.</p>
   </footer>
 </div>
 <script>
@@ -219,7 +219,7 @@ a{text-underline-offset:3px}
     var X=function(i){ return m.l + i*(W-m.l-m.r)/(n-1); }, Y=function(v){ return H-m.b - (v-y0)/(y1-y0)*(H-m.t-m.b); };
     var svg=svgFor(host,W,H,o.label);
     ticks.forEach(function(t){ el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:"grid"},svg); txt(svg,m.l-8,Y(t)+4,(o.fmt||String)(t),"end"); });
-    o.labels.forEach(function(l,i){ if(n<=10 || i%2===0) txt(svg,X(i),H-8,l,"middle"); });
+    o.labels.forEach(function(l,i){ if(n<=12 || i%2===0) txt(svg,X(i),H-8,l,"middle"); });
     o.series.forEach(function(s){
       var d=s.values.map(function(v,i){ return (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1); }).join(" ");
       if(s.area){ el("path",{d:d+" L"+X(n-1)+" "+(H-m.b)+" L"+X(0)+" "+(H-m.b)+" Z", style:"fill:var("+s.color+");opacity:.10"},svg); }
@@ -258,9 +258,9 @@ a{text-underline-offset:3px}
 })();
 
 
-var m=["J","F","M","A","M","J","J","A","S","O"];
-var vol=[21.70,20.39,22.64,22.35,23.20,22.72,23.66,24.51,24.07,25.47];
-var val=[28.33,26.84,29.53,29.03,29.90,28.92,29.88,29.82,29.37,31.53];
+var m=["J","F","M","A","M","J","J","A","S","O","N"];
+var vol=[21.70,20.39,22.64,22.35,23.20,22.72,23.66,24.51,24.07,25.47,24.72];
+var val=[28.33,26.84,29.53,29.03,29.90,28.92,29.88,29.82,29.37,31.53,31.13];
 var card=[2.00,1.77,2.19,1.97,2.02,2.01,2.08,2.02,2.04];
 var tkt=val.map(function(v,i){return Math.round(v*1e12/(vol[i]*1e9));});
 barChart(document.getElementById("a"),{labels:m,values:vol,fmt:function(v){return v;},valFmt:function(v){return v.toFixed(2);},label:"UPI transactions in billions"});
