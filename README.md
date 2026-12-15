@@ -73,9 +73,15 @@ These projects also live in their own repositories: [openpay](https://github.com
 
 ## Website features
 
-The home page is one dependency-free HTML file: aurora background, a payment card that tilts with the cursor and flips from "back office" to "product", project cards with a cursor spotlight, scroll-reveal animations, count-up stats, a collapsible "More work" list, and a light/dark theme switch that remembers the choice (with a circular reveal in browsers that support View Transitions). The header tucks away while you read and returns when you scroll up, and a pill slides to the section you're in. All motion turns off for visitors who prefer reduced motion. Hosted free on GitHub Pages.
+The home page is one HTML file with no framework and no build step. Each section is an object from the world of cards and payments:
 
-**Live visitor counter.** The pill in the header shows total visits and opens a dropdown with today's visits (IST) and your visit number. Counts come from [Abacus](https://abacus.jasoncameron.dev) (free, no sign-up, CORS) and update live over its event stream, with polling as a fallback. Each browser session counts once; nothing personal is stored. `BASE = 41` in `index.html` carries over the visits recorded by the earlier hidden counter before the switch on 8 Dec 2026. If the service is unreachable, the pill simply stays hidden.
+- **Card machine:** prints a receipt about me. Press a key or tap the card for another.
+- **Card piles:** the Card Pulse chart, where one card is about ₹1,000 of monthly spend per credit card.
+- **Snakes and ladders:** a playable card dispute, to explain Complaint Radar.
+- **QR stand:** a working code that opens the Credit Line on UPI case study. 2% of its dark squares are orange, to show the 1–2% share.
+- **Wallet, instalment plan and cheque:** other projects, career and contact.
+
+Animations play once as each section scrolls into view, and switch off for visitors who prefer reduced motion. The page still reads in full without JavaScript. Fonts: Archivo and Homemade Apple, from Google Fonts. Hosted free on GitHub Pages.
 
 **UPI Rush** ([play/](play/)): a 30-second canvas game. Catch successful UPI payments with your QR, dodge failed ones, grab cashback for extra time; five catches in a row raise the combo. Mouse, touch or arrow keys; soundbox-style chimes with a mute toggle; best score saved in the browser.
 
