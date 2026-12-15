@@ -1,5 +1,5 @@
 """UPI x Credit: how big is everyday UPI spending next to credit cards?
-Reads data.csv (NPCI monthly UPI statistics, Jan-Oct 2026) and ../card-pulse/data.csv (RBI card spend).
+Reads data.csv (NPCI monthly UPI statistics, Jan-Nov 2026) and ../card-pulse/data.csv (RBI card spend).
 Run: python analysis.py   (Python 3, no extra packages)"""
 import csv, pathlib
 
