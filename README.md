@@ -87,7 +87,7 @@ Animations play once as each section scrolls into view, and switch off for visit
 
 ## CV
 
-[Download the one-page CV (PDF)](cv/Abhinav-Tarkar-CV.pdf). Its source is `cv/cv.html`: edit it, open it in Chrome and use Print → Save as PDF (A4) to regenerate.
+[Download the one-page CV (PDF)](cv/Abhinav-Tarkar-CV.pdf). Its source is `cv/cv.tex`: edit it and run `pdflatex cv.tex` (or paste it into Overleaf) to regenerate.
 
 ## Visitor analytics (free, optional)
 
@@ -113,7 +113,7 @@ case-studies/                  credit-line-upi.html, cred.html, amex-india.html
 products/                      one full site per major product
 datapath/                      DataPath, the data analyst course
 play/                          UPI Rush game
-cv/                            CV (PDF) and its HTML source
+cv/                            CV (PDF) and its LaTeX source
 ```
 
 Figures come from public RBI and NPCI releases as reported in the press and are used for portfolio analysis only. Product proposals are personal ideas and do not reflect any employer's plans.
