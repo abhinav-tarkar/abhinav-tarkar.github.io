@@ -23,3 +23,13 @@ print("\nIssuer spend per card, April 2026")
 for r in csv.DictReader(open(here / "issuers_apr2026.csv")):
     ppc = float(r["spend_inr_cr"]) * 1e7 / (float(r["cards_outstanding_mn"]) * 1e6)  # 1 crore = 10^7
     print(f"  {r['issuer']:<12} Rs {ppc:,.0f}  (spend YoY {float(r['spend_yoy_pct']):+.2f}%)")
+
+print("\nIssuer spend per card over time (issuers.csv)")
+trend = {}
+for r in csv.DictReader(open(here / "issuers.csv")):
+    ppc = float(r["spend_inr_cr"]) * 1e7 / (float(r["cards_outstanding_mn"]) * 1e6)
+    trend.setdefault(r["issuer"], {})[r["month"]] = (ppc, float(r["cards_outstanding_mn"]))
+for issuer, m in trend.items():
+    j, a, o = m["2026-01"], m["2026-04"], m["2026-10"]
+    print(f"  {issuer:<12} Jan Rs {j[0]:,.0f}  Apr Rs {a[0]:,.0f}  Oct Rs {o[0]:,.0f}"
+          f"  Jan->Apr {a[0]/j[0]-1:+.1%}  cards Jan->Oct {o[1]/j[1]-1:+.1%}")

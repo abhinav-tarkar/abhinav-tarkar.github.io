@@ -8,6 +8,6 @@
 
 **Discovery plan.** Three hypotheses with how each will be tested, and a 20-minute interview guide for 10 new cardholders (on the dashboard page; interviews not yet run).
 
-Files: `index.html` (dashboard) · `data.csv` · `issuers_apr2026.csv` · `analysis.py` (`python analysis.py`)
+Files: `index.html` (dashboard) · `data.csv` · `issuers.csv` (HDFC, SBI Card, ICICI, Axis: Jan, Apr, Oct 2026) · `issuers_apr2026.csv` · `analysis.py` (`python analysis.py`)
 
 Source: RBI bank-wise ATM/POS/card statistics as reported by Business Standard, Angel One, Outlook Money, Tribune, Moneycontrol and MediaNama.

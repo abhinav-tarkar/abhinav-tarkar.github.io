@@ -14,11 +14,14 @@ Banking operations at Axis Bank (credit-card Loan-on-Product processing) and cus
 | [Card Pulse](projects/card-pulse/) | Are banks issuing credit cards faster than people use them? | RBI card statistics, Jan–Oct 2026 |
 | [UPI × Credit](projects/upi-credit/) | How can a premium card issuer take part in small-ticket UPI spending? | NPCI UPI statistics, Jan–Nov 2026 |
 | [Complaint Radar](projects/complaint-radar/) | Can better dispute visibility keep credit-card complaints away from the RBI Ombudsman? | RBI Ombudsman Annual Report 2024-25 |
+| [Activation Lab](projects/activation-lab/) | Did Card Pulse's first-spend nudge work? Funnel, cohorts and an A/B test with a guardrail | Synthetic data (`generate.py`, fixed seed) |
 
 Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, every row with its source link) and a Python script (`analysis.py`, standard library only) that reproduces every number.
 
 **Also included**
 - [Dispute tracker prototype](projects/complaint-radar/prototype.html): clickable prototype for Complaint Radar, with a 5-task usability test plan.
+- [Dispute operations queue](projects/complaint-radar/ops.html): the disputes team's side of the tracker, every open dispute ranked by time left before its SLA breaches.
+- [Pilot P&L for Credit Line on UPI](case-studies/credit-line-upi.html#pilot-economics): an editable unit-economics model, plus wireframes for the activation flow.
 - [Discovery plans](projects/card-pulse/index.html#discovery): hypotheses, how each will be tested and what would change my mind, plus an interview guide.
 - [SQL workbench](sql/index.html): all datasets in SQLite with six queries (joins, CTEs, window functions). Run `python sql/run.py`.
 
@@ -29,7 +32,7 @@ Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, eve
 
 ### Open source
 
-- [OpenFlow](projects/openflow/): free, open-source voice typing for any app. Hold a key, speak, and clean text appears at the cursor; select text to edit it by voice. Self-hosted open-source models (Whisper, Qwen2.5 on vLLM), no paid APIs, tested with 200 people speaking at once. [Interactive demo](projects/openflow/demo.html); code at [abhinav-tarkar/openflow](https://github.com/abhinav-tarkar/openflow).
+- [OpenFlow](projects/openflow/): free, open-source voice typing for any app. Hold a key, speak, and clean text appears at the cursor; select text to edit it by voice. Self-hosted open-source models (Whisper, Qwen2.5 on vLLM), no paid APIs, designed for 200 people dictating at once, with a load-test script to measure it on your own hardware. [Interactive demo](projects/openflow/demo.html); code at [abhinav-tarkar/openflow](https://github.com/abhinav-tarkar/openflow).
 - [OpenPage Studio](projects/openpage-studio/): a free, open-source website builder. Click-to-edit sections, one theme for the whole site, free AI writing help (Ollama, in-browser models, Gemini or OpenRouter free tiers) and a contrast and SEO check, then export clean HTML/CSS to host for free on GitHub Pages, Cloudflare or Netlify. No account, no paywall. [Open the builder](projects/openpage-studio/app/); code at [abhinav-tarkar/openpage-studio](https://github.com/abhinav-tarkar/openpage-studio).
 - [Munshi CRM](projects/munshi-crm/): a free, open-source sales CRM I designed and built. It captures every website signup as a lead, follows up automatically and tracks deals to the end. Demo video on the page; code at [abhinav-tarkar/munshi-crm](https://github.com/abhinav-tarkar/munshi-crm).
 
@@ -38,7 +41,6 @@ Each project folder has a dashboard (`index.html`), the dataset (`data.csv`, eve
 Built and tested, not deployed yet:
 
 - **OpenPay** (early stage): a free, open-source (MIT) payment gateway, in its initial build phase. Drop-in `checkout.js` for UPI, cards with 3-D Secure and NetBanking against a built-in bank simulator, a double-entry append-only ledger, idempotent APIs, signed webhooks with retries, T+1 settlements and a Next.js merchant dashboard; 16 end-to-end tests, no paid services. All payments are simulated; the project page explains where the RBI license line sits and the license-free orchestration path. [Project page](projects/openpay/); code at [abhinav-tarkar/openpay](https://github.com/abhinav-tarkar/openpay). Features, hardening and a public demo come next.
-- **OpenInspect**: a free, open-source (MIT), self-hosted tool that analyzes websites, Android apps, source code and screenshots you're allowed to inspect, explains how they're built, and rebuilds the interface as original React, Next.js or HTML code. Local AI through Ollama, no paid APIs; 106 automated tests. Public hosting and code coming next.
 - **Buy Me a Tofu**: a free, open-source (MIT), India-first way for creators to receive support by UPI, cards or netbanking with no platform fee; money goes straight to the creator's own Razorpay account or UPI ID. 18 languages. Code at [abhinav-tarkar/buy-me-a-tofu](https://github.com/abhinav-tarkar/buy-me-a-tofu); launch pending a production database and payment setup.
 
 ## Product sites

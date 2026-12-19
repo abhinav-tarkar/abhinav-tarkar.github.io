@@ -8,6 +8,8 @@
 
 **Prototype.** `prototype.html` is a clickable version of the tracker with a 5-task usability test plan (testing not yet run).
 
-Files: `index.html` (dashboard) · `prototype.html` · `data.csv` · `analysis.py`
+**Operations view.** `ops.html` ranks every open dispute by time left before its step misses its SLA, breaches first and repeat callers breaking ties, and shows what the cardholder was told. Sample data and illustrative SLAs.
+
+Files: `index.html` (dashboard) · `prototype.html` · `ops.html` · `data.csv` · `analysis.py`
 
 Source: RBI Annual Report of the Ombudsman Scheme 2024-25; RBI press release 2025-2026/1245.
