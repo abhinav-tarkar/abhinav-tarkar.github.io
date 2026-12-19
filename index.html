@@ -25,12 +25,15 @@
 {"@context":"https://schema.org","@type":"Person","name":"Abhinav Kumar Tarkar","url":"https://abhinav-tarkar.github.io/","jobTitle":"Product Analyst / Associate Product Manager (payments)","address":{"@type":"PostalAddress","addressLocality":"Noida","addressCountry":"IN"},"alumniOf":"GLA University","sameAs":["https://www.linkedin.com/in/abhinavtarkar/","https://github.com/abhinav-tarkar"]}
 </script>
 <style>
-html{scroll-behavior:smooth}body{margin:0}p{text-wrap:pretty}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+a,button{transition:color .25s,background-color .25s,transform .25s cubic-bezier(.2,.8,.2,1)}body{margin:0}p{text-wrap:pretty}
 a{color:#000}a:hover{color:#0f3a5f}
 a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3px}
 .bar a,.bar a:hover,.sea a,.sea a:hover{color:#fff}
 .key:hover{background:#fff!important}.key:active{transform:translateY(3px)}
-.slip{transition:transform .2s}.slip:hover{transform:translateY(-16px) rotate(0deg)!important}
+.slip{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;will-change:transform}.slip:hover{box-shadow:0 -10px 24px -14px rgba(15,58,95,.5)}.slip:hover{transform:translateY(-16px) rotate(0deg)!important}
 @keyframes pa{from{transform:translateY(-100%)}to{transform:none}}@keyframes pb{from{transform:translateY(-100%)}to{transform:none}}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 48px}.machine{margin:44px 0 -260px}
 .mycard{position:absolute;left:-252px;top:262px;width:268px}
@@ -47,8 +50,17 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
 .snake{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite}.tongue{transform-box:fill-box;transform-origin:50% 100%;animation:lick 3s infinite}.due{animation:nudge 3.5s infinite}.mycard{animation:nudge 5s 3s infinite}.box{transform-box:fill-box;transform-origin:50% 100%}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.machine{margin:28px auto -40px}.mycard{position:relative;left:auto;top:auto;width:230px;margin:0 auto -16px}.up{margin-top:-64px!important}.drop{padding-top:0!important}.emi .when{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-old(root),::view-transition-new(root){animation:none}}
 .stack{flex:1 1 0;min-width:0;display:flex;flex-direction:column;text-align:center}.stack b{font-size:clamp(13px,1.9vw,24px);font-weight:800;font-stretch:75%;margin-bottom:6px}.stack i{display:block;height:clamp(8px,1.15vw,14px);margin-bottom:3px;border-radius:4px}
 #token{transition:transform .2s ease-in-out}#token.slow{transition:transform .75s cubic-bezier(.5,0,.3,1)}#bits span{position:absolute;width:16px;height:10px;border-radius:2px}
+.vc{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid #3a3a3a;border-radius:99px;font-size:14px;color:#cfd8de;white-space:nowrap}
+.vc .dot{display:block;width:7px;height:7px;border-radius:50%;background:#4ade80;animation:vcp 2.2s infinite}
+@keyframes vcp{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}80%,100%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
+.vc.bump{animation:vcb .9s cubic-bezier(.2,.8,.2,1)}@keyframes vcb{30%{border-color:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}}
+.odo{display:inline-flex;color:#fff;font-weight:700;height:1.2em;line-height:1.2em;overflow:hidden}
+.odo .d{display:inline-block;height:1.2em;overflow:hidden}.odo .d>span{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.2,1.1,.3,1)}.odo .d>span>i{font-style:normal;height:1.2em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:520px){.vcl{display:none}}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;padding:12px 18px;border-radius:8px}
 </style>
 </head>
@@ -63,6 +75,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
 <a href="#work" style="text-decoration: none; padding: 9px 0">Work</a>
 <a href="#about" style="text-decoration: none; padding: 9px 0">About</a>
 <a href="#contact" style="text-decoration: none; padding: 9px 0">Contact</a>
+<span class="vc" id="vc" hidden title="Visits to this portfolio, updated live"><b class="dot" aria-hidden="true"></b><span class="odo" id="vcN" aria-hidden="true"></span><span class="vcl">visits</span><span class="sr" id="vcSr"></span></span>
 </nav>
 </div>
 <div class="hero" style="max-width: 1200px; margin: 0 auto; padding: clamp(36px, 5vw, 64px) clamp(20px, 5vw, 48px) clamp(28px, 2.6vw, 36px); box-sizing: border-box">
@@ -71,7 +84,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
 <span class="squeeze" style="display: block; font-size: clamp(62px, 9.2vw, 124px); line-height: 0.88; font-weight: 800; font-stretch: 62%; letter-spacing: -0.015em">I've worked the back office of a credit card.</span>
 <span class="open" style="display: block; margin-top: 22px; font-size: clamp(33px, 4.5vw, 60px); line-height: 1.02; font-weight: 800; font-stretch: 125%; letter-spacing: -0.02em">Now I design <br>the front.</span>
 </h1>
-<p style="margin: 28px 0 0; max-width: 400px; font-size: 19px">About 50 credit-card EMI calls a day at Axis Bank taught me where payments break. Now I build the fix.</p>
+<p style="margin: 28px 0 0; max-width: 450px; font-size: 19px">At Axis Bank, about 50 cardholders a day called me to turn a purchase into EMIs, a job an app should do in one tap. Now I design that tap, and back it with RBI and NPCI data.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px">
 <a href="#work" style="background: #000; color: #fff; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 99px">See the work</a>
 <a href="cv/Abhinav-Tarkar-CV.pdf" download style="background: #fff; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 99px">Download CV</a>
@@ -121,7 +134,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
 <div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end">
 <h2 style="flex: 1.3 1 330px; min-width: 0; margin: 0; font-size: clamp(44px, 6.6vw, 88px); line-height: 0.94; font-weight: 800; font-stretch: 75%; letter-spacing: -0.015em; text-wrap: balance">8.65 million more cards. 5% less spent on each.</h2>
 <div style="flex: 1 1 320px; min-width: 0; max-width: 480px">
-<p style="margin: 0">That's India, January to September 2026. Then the festive sales arrived and everyone remembered they had a card. My plan covers a new card's first 90 days, so they remember sooner.</p>
+<p style="margin: 0">That's India, January to September 2026, in RBI data. Banks kept issuing cards; people kept paying by UPI. Only October's festive sales woke the cards up. My plan gets a new card used in its first 90 days: a first-spend nudge, rewards on a category you pick, and a first bill in plain words. Then I put the nudge through an A/B test.</p>
 <p style="margin: 14px 0 0"><a href="projects/card-pulse/" style="font-weight: 700; text-underline-offset: 4px">Read the Card Pulse study</a>, then <a href="projects/activation-lab/" style="font-weight: 700; text-underline-offset: 4px">see the A/B test of its top fix</a>.</p>
 </div>
 </div>
@@ -156,7 +169,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
 <div style="flex: 1 1 320px; min-width: 0">
 <h2 style="margin: 0; font-size: clamp(40px, 5.2vw, 70px); line-height: 0.95; font-weight: 800; font-stretch: 75%; letter-spacing: -0.015em; text-wrap: balance">Disputing a card charge is snakes and ladders.</h2>
 <p style="margin: 24px 0 0">Card complaints to the RBI Ombudsman rose 20% in a year. In customer care I saw why people escalate: no update, so they call again and explain it all again. Back to square two.</p>
-<p style="margin: 16px 0 0">Complaint Radar keeps the ladders and takes out the snakes. Every dispute shows who has it, what's done and when the next update is due.</p>
+<p style="margin: 16px 0 0">Complaint Radar keeps the ladders and takes out the snakes. Like a parcel tracker, every dispute shows who has it, what's done and the date of the next update. Behind it, a queue tells the ops team which cases are about to miss that date, before the customer has to call.</p>
 <p style="margin: 16px 0 0"><a href="projects/complaint-radar/prototype.html" style="font-weight: 700; text-underline-offset: 4px">Try the prototype</a>, or <a href="projects/complaint-radar/ops.html" style="font-weight: 700; text-underline-offset: 4px">see the ops team's queue</a>.</p>
 </div>
 </div>
@@ -166,8 +179,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
 <section style="max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px) clamp(72px, 9vw, 120px); box-sizing: border-box; display: flex; flex-wrap: wrap-reverse; gap: 40px 72px; align-items: flex-end">
 <div class="drop" style="flex: 1.2 1 330px; min-width: 0; padding-top: clamp(56px, 6.5vw, 84px)">
 <h2 style="margin: 0; font-size: clamp(44px, 6vw, 80px); line-height: 0.94; font-weight: 800; font-stretch: 75%; letter-spacing: -0.015em; text-wrap: balance">Spot the credit line. It's the orange bits.</h2>
-<p style="margin: 24px 0 0; max-width: 500px">Banks can attach a loan to your UPI ID. After three years it makes up only 1–2% of credit on UPI, about as much as the orange in this code. I worked out why, and what a bank should build instead, with two product requirement docs.</p>
-<p style="margin: 14px 0 0"><a href="case-studies/credit-line-upi.html" style="font-weight: 700; text-underline-offset: 4px">Read the case study</a>, with wireframes and a pilot P&amp;L you can change, or scan the code. It works.</p>
+<p style="margin: 24px 0 0; max-width: 500px">Banks can attach a loan to your UPI ID. After three years it makes up only 1–2% of credit on UPI, about as much as the orange in this code. I worked out why it stalled, and what a bank should build instead: an EMI-first credit line for salaried customers who don't have a card, with repayment on autopilot.</p>
+<p style="margin: 14px 0 0"><a href="case-studies/credit-line-upi.html" style="font-weight: 700; text-underline-offset: 4px">Read the case study</a>: two PRDs, six wireframes and a pilot P&amp;L you can tweak. Or scan the code. It works.</p>
 </div>
 <div class="up fx" style="flex: 0 1 330px; min-width: 0; margin: -84px auto 0; position: relative; z-index: 2">
 <div class="q" style="background: #ff8a4c; border-radius: 22px; padding: 18px 22px 22px; transform: rotate(3deg)">
@@ -184,28 +197,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
 <h2 style="margin: 0 0 44px; font-size: clamp(44px, 6.6vw, 88px); line-height: 0.94; font-weight: 800; font-stretch: 75%; letter-spacing: -0.015em">What else is in my wallet</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 48px 24px; align-items: end">
 <div class="fx" style="display: flex; flex-direction: column">
-<a class="slip" href="https://abhinav-tarkar.github.io/expert-copilot-app/" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #fff; transform: rotate(-1.5deg); line-height: 1.3"><b style="font-size: 20px">Expert Copilot</b><br>Checks GST invoices against 16 rules</a>
-<a class="slip" href="projects/openpage-studio/app/" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #ff8a4c; transform: rotate(1deg); line-height: 1.3"><b style="font-size: 20px">OpenPage Studio</b><br>A website builder, no sign-up</a>
-<a class="slip" href="datapath/" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #eaf3f9; transform: rotate(-0.6deg); line-height: 1.3"><b style="font-size: 20px">DataPath</b><br>An animated data analyst course</a>
-<a class="slip" href="sql/" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 30px; border-radius: 14px 14px 0 0; background: #cdeedd; transform: rotate(1.2deg); line-height: 1.3"><b style="font-size: 20px">SQL Workbench</b><br>SQL practice on payments data</a>
-<div style="position: relative; background: #0f3a5f; color: #fff; border-radius: 10px 10px 22px 22px; padding: 10px"><h3 style="margin: 0; border: 2px dashed #8fb3cd; border-radius: 6px 6px 16px 16px; padding: 22px 14px; font-size: 24px; line-height: 1.1; font-weight: 800; font-stretch: 80%">Use it today</h3></div>
+<a class="slip" href="projects/activation-lab/" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 30px; border-radius: 14px 14px 0 0; background: #ff8a4c; transform: rotate(-0.8deg); line-height: 1.3"><b style="font-size: 20px">Activation Lab</b><br>One nudge, +5.8 points of first-month card use. Luck? The A/B test says no.<br><small style="font-size: 14px">SQL · A/B test · synthetic data</small></a>
+<div style="position: relative; background: #0f3a5f; color: #fff; border-radius: 10px 10px 22px 22px; padding: 10px"><h3 style="margin: 0; border: 2px dashed #8fb3cd; border-radius: 6px 6px 16px 16px; padding: 22px 14px; font-size: 24px; line-height: 1.1; font-weight: 800; font-stretch: 80%">Measured</h3></div>
 </div>
 <div class="fx" style="display: flex; flex-direction: column">
-<a class="slip" href="https://github.com/abhinav-tarkar/munshi-crm" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #cdeedd; transform: rotate(1.4deg); line-height: 1.3"><b style="font-size: 20px">Munshi CRM</b><br>Turns website signups into sales</a>
-<a class="slip" href="https://github.com/abhinav-tarkar/openflow" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #fff; transform: rotate(-1deg); line-height: 1.3"><b style="font-size: 20px">OpenFlow</b><br>Voice typing in any app</a>
-<a class="slip" href="https://github.com/abhinav-tarkar/india-payments-data" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 30px; border-radius: 14px 14px 0 0; background: #ff8a4c; transform: rotate(0.8deg); line-height: 1.3"><b style="font-size: 20px">India Payments Data</b><br>Card and UPI figures, with sources</a>
-<div style="position: relative; background: #0f3a5f; color: #fff; border-radius: 10px 10px 22px 22px; padding: 10px"><h3 style="margin: 0; border: 2px dashed #8fb3cd; border-radius: 6px 6px 16px 16px; padding: 22px 14px; font-size: 24px; line-height: 1.1; font-weight: 800; font-stretch: 80%">Take the code</h3></div>
+<a class="slip" href="projects/complaint-radar/ops.html" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #cdeedd; transform: rotate(1.2deg); line-height: 1.3"><b style="font-size: 20px">Dispute ops queue</b><br>Which dispute misses its SLA next? Breaches first, repeat callers break ties.<br><small style="font-size: 14px">Prototype · SLAs</small></a>
+<a class="slip" href="case-studies/credit-line-upi.html#pilot-economics" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 30px; border-radius: 14px 14px 0 0; background: #fff; transform: rotate(-1deg); line-height: 1.3"><b style="font-size: 20px">Credit line pilot P&amp;L</b><br>Breaks even if losses stay under 4.6%, on my assumptions. Change them yourself.<br><small style="font-size: 14px">Unit economics · wireframes</small></a>
+<div style="position: relative; background: #0f3a5f; color: #fff; border-radius: 10px 10px 22px 22px; padding: 10px"><h3 style="margin: 0; border: 2px dashed #8fb3cd; border-radius: 6px 6px 16px 16px; padding: 22px 14px; font-size: 24px; line-height: 1.1; font-weight: 800; font-stretch: 80%">Behind the scenes</h3></div>
 </div>
 <div class="fx" style="display: flex; flex-direction: column">
-<a class="slip" href="projects/openpay/" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #ff8a4c; transform: rotate(-1.2deg); line-height: 1.3"><b style="font-size: 20px">OpenPay</b><br>A payment gateway, pretend banks</a>
-<a class="slip" href="https://github.com/abhinav-tarkar/buy-me-a-tofu" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #eaf3f9; transform: rotate(1.5deg); line-height: 1.3"><b style="font-size: 20px">Buy Me a Tofu</b><br>Support creators by UPI, no fee</a>
-<div style="position: relative; background: #0f3a5f; color: #fff; border-radius: 10px 10px 22px 22px; padding: 10px"><h3 style="margin: 0; border: 2px dashed #8fb3cd; border-radius: 6px 6px 16px 16px; padding: 22px 14px; font-size: 24px; line-height: 1.1; font-weight: 800; font-stretch: 80%">Still building</h3></div>
-</div>
-<div class="fx" style="display: flex; flex-direction: column">
-<a class="slip" href="projects/activation-lab/" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #ff8a4c; transform: rotate(-0.8deg); line-height: 1.3"><b style="font-size: 20px">Activation Lab</b><br>Did the nudge work? An A/B test<br><small style="font-size: 14px">SQL · A/B test · 2026</small></a>
-<a class="slip" href="projects/upi-credit/" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #eaf3f9; transform: rotate(1deg); line-height: 1.3"><b style="font-size: 20px">UPI × Credit</b><br>Card rewards on everyday QR<br><small style="font-size: 14px">NPCI data · strategy · 2026</small></a>
-<a class="slip" href="case-studies/cred.html" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #cdeedd; transform: rotate(-1.4deg); line-height: 1.3"><b style="font-size: 20px">CRED</b><br>Can a rewards app lend?<br><small style="font-size: 14px">Teardown · 2026</small></a>
-<a class="slip" href="case-studies/amex-india.html" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 30px; border-radius: 14px 14px 0 0; background: #fff; transform: rotate(0.7deg); line-height: 1.3"><b style="font-size: 20px">Amex India</b><br>Premium cards in a UPI-first market<br><small style="font-size: 14px">Strategy · 2026</small></a>
+<a class="slip" href="projects/upi-credit/" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #eaf3f9; transform: rotate(1deg); line-height: 1.3"><b style="font-size: 20px">UPI × Credit</b><br>Everyday spending moved to the QR code. Can a credit card follow it?<br><small style="font-size: 14px">NPCI data · strategy</small></a>
+<a class="slip" href="case-studies/cred.html" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 28px; border-radius: 14px 14px 0 0; background: #cdeedd; transform: rotate(-1.4deg); line-height: 1.3"><b style="font-size: 20px">CRED</b><br>Can a rewards app for good borrowers become a profitable lender?<br><small style="font-size: 14px">Teardown</small></a>
+<a class="slip" href="case-studies/amex-india.html" style="display: block; text-decoration: none; margin: 0 14px -14px; padding: 14px 16px 30px; border-radius: 14px 14px 0 0; background: #fff; transform: rotate(0.7deg); line-height: 1.3"><b style="font-size: 20px">Amex India</b><br>How a premium card wins in a country that pays by QR.<br><small style="font-size: 14px">Strategy</small></a>
 <div style="position: relative; background: #0f3a5f; color: #fff; border-radius: 10px 10px 22px 22px; padding: 10px"><h3 style="margin: 0; border: 2px dashed #8fb3cd; border-radius: 6px 6px 16px 16px; padding: 22px 14px; font-size: 24px; line-height: 1.1; font-weight: 800; font-stretch: 80%">More studies</h3></div>
 </div>
 </div>
@@ -218,9 +221,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
 <thead><tr><th scope="col" class="when" style="width: 14%">Period</th><th scope="col" style="width: 64%">Instalment</th><th scope="col" style="width: 22%">Status</th></tr></thead>
 <tbody>
 <tr class="fx"><td class="when">2020</td><td><b style="font-size: 21px; line-height: 1.25">B.Tech, Mechanical Engineering</b><br>GLA University, Mathura.</td><td><span class="k" style="display: inline-block; border: 3px solid #0f3a5f; border-radius: 6px; color: #0f3a5f; font-size: 20px; line-height: 1; font-weight: 800; padding: 7px 10px; transform: rotate(-6deg)">Paid</span></td></tr>
-<tr class="fx"><td class="when">Apr 2022 – Jun 2024</td><td><b style="font-size: 21px; line-height: 1.25">Customer Care Executive, iEnergizer</b><br>500+ tickets and calls a month in Zendesk, 98% average quality score. Cut average response time by 30% by re-prioritising the case queue and rebalancing work across channels.</td><td><span class="k" style="display: inline-block; border: 3px solid #0f3a5f; border-radius: 6px; color: #0f3a5f; font-size: 20px; line-height: 1; font-weight: 800; padding: 7px 10px; transform: rotate(4deg)">Paid</span></td></tr>
-<tr class="fx"><td class="when">Jul 2024 – Jan 2026</td><td><b style="font-size: 21px; line-height: 1.25">Career break</b><br>Family and health. I used the time to learn product, SQL and data analysis.</td><td><span class="k" style="display: inline-block; border: 3px solid #0f3a5f; border-radius: 6px; color: #0f3a5f; font-size: 20px; line-height: 1; font-weight: 800; padding: 7px 10px; transform: rotate(-3deg)">Paid</span></td></tr>
-<tr class="fx"><td class="when">Feb–Jun 2026</td><td><b style="font-size: 21px; line-height: 1.25">Assistant Manager, Retail Operations, Axis Bank</b><br>About 50 client calls a day on credit-card EMI (Loan-on-Product) requests, each processed in CRM within SLA. Worked with credit, operations and service teams to clear exceptions. Built MIS reports and leadership dashboards in advanced Excel tracking case volumes, turnaround time and SLA adherence.</td><td><span class="k" style="display: inline-block; border: 3px solid #0f3a5f; border-radius: 6px; color: #0f3a5f; font-size: 20px; line-height: 1; font-weight: 800; padding: 7px 10px; transform: rotate(7deg)">Paid</span></td></tr>
+<tr class="fx"><td class="when">Apr 2022 – Jun 2024</td><td><b style="font-size: 21px; line-height: 1.25">Customer Care Executive, iEnergizer</b><br>500+ tickets and calls a month in Zendesk, with a 98% average quality score. Re-prioritised the case queue and rebalanced work across channels, and average response time fell by 30%.</td><td><span class="k" style="display: inline-block; border: 3px solid #0f3a5f; border-radius: 6px; color: #0f3a5f; font-size: 20px; line-height: 1; font-weight: 800; padding: 7px 10px; transform: rotate(4deg)">Paid</span></td></tr>
+<tr class="fx"><td class="when">Jul 2024 – Jan 2026</td><td><b style="font-size: 21px; line-height: 1.25">Career break</b><br>Family and health. I used the time to learn product management, SQL and data analysis, and to build the studies on this page.</td><td><span class="k" style="display: inline-block; border: 3px solid #0f3a5f; border-radius: 6px; color: #0f3a5f; font-size: 20px; line-height: 1; font-weight: 800; padding: 7px 10px; transform: rotate(-3deg)">Paid</span></td></tr>
+<tr class="fx"><td class="when">Feb–Jun 2026</td><td><b style="font-size: 21px; line-height: 1.25">Assistant Manager, Retail Operations, Axis Bank</b><br>About 50 calls a day from cardholders turning purchases into EMIs (Loan-on-Product), each closed in CRM within SLA. When a case got stuck, I worked it through with the credit, operations and service teams. My Excel dashboards showed leadership the case volumes, turnaround times and SLA misses.</td><td><span class="k" style="display: inline-block; border: 3px solid #0f3a5f; border-radius: 6px; color: #0f3a5f; font-size: 20px; line-height: 1; font-weight: 800; padding: 7px 10px; transform: rotate(7deg)">Paid</span></td></tr>
 <tr class="fx"><td class="when">Next</td><td><b style="font-size: 21px; line-height: 1.25">Your product team</b><br>User research, requirement docs, RICE, metrics, A/B tests, prototypes, SQL and advanced Excel. Cards, EMI, UPI and GST included at no extra charge.</td><td><span class="due" style="display: inline-block; border-radius: 6px; background: #ff8a4c; font-size: 20px; line-height: 1; font-weight: 800; padding: 10px 12px; transform: rotate(-5deg)">Due now</span></td></tr>
 </tbody>
 </table>
@@ -274,8 +277,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
 
   /* ---------- card machine ---------- */
   const slips = {
-    who: ['Approved', 'Printing who I am', 'Abhinav Tarkar', [['Card EMI calls a day', 'about 50'], ['Customer tickets a month', '500+'], ['Quality score', '98%'], ['Response time', '30% faster'], ['Projects made', '16']], 'Total: one product person'],
-    work: ['Approved', 'Printing best sellers', 'Today’s specials', [['Card Pulse', 'data study'], ['Complaint Radar', 'prototype'], ['Credit Line on UPI', '2 PRDs'], ['Expert Copilot', 'live app']], 'Scroll down to collect'],
+    who: ['Approved', 'Printing who I am', 'Abhinav Tarkar', [['Card EMI calls a day', 'about 50'], ['Customer tickets a month', '500+'], ['Quality score', '98%'], ['Response time', '30% faster'], ['Payments studies', '7']], 'Total: one product person'],
+    work: ['Approved', 'Printing best sellers', 'Today’s specials', [['Card Pulse', '−5% spend per card'], ['Complaint Radar', '+20% complaints, prototyped'], ['Credit Line on UPI', '2 PRDs and a P&L'], ['Activation Lab', '+5.8 pt lift']], 'Scroll down to collect'],
     hire: ['Excellent choice', 'Printing the offer', 'Order: one hire', [['Roles', 'APM, Product Analyst, Product Ops'], ['Where', 'Delhi NCR, Mumbai, Bengaluru, remote'], ['Delivery', 'can start now']], 'Copy for your hiring manager'],
     refund: ['Declined', 'Nice try', 'Refund policy', [['Refunds', 'none'], ['Exchanges', 'for an interview'], ['Complaints', 'tracked, see below']], 'Thank you, come again']
   };
@@ -348,6 +351,29 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
     const done = (x) => { $('copy').textContent = x; setTimeout(() => { $('copy').textContent = 'Copy email'; }, 1800); };
     try { navigator.clipboard.writeText('abhinavspambox@gmail.com').then(() => done('Copied'), () => done('Select and copy')); } catch (e) { done('Select and copy'); }
   });
+
+
+  /* ---------- live visitor counter (Abacus: free, no sign-up; continues the earlier count) ---------- */
+  (() => {
+    const API = 'https://abacus.jasoncameron.dev', NS = 'abhinav-tarkar-github-io', BASE = 41;
+    const vc = $('vc'), out = $('vcN'), sr = $('vcSr'), fmt = (n) => Math.max(0, Math.round(n)).toLocaleString('en-IN');
+    let total = null;
+    const odo = (n) => { const t = fmt(n); if (out.dataset.v === t) return; out.dataset.v = t;
+      if (out.children.length !== t.length) out.innerHTML = [...t].map((ch) => /\d/.test(ch) ? `<span class="d"><span>${[...Array(10).keys()].map((k) => `<i>${k}</i>`).join('')}</span></span>` : `<span>${ch}</span>`).join('');
+      [...t].forEach((ch, i) => { const c = out.children[i]; if (/\d/.test(ch) && c.firstElementChild) { if (still) c.firstElementChild.style.transition = 'none'; c.firstElementChild.style.transform = `translateY(-${+ch * 1.2}em)`; } }); };
+    const show = (n, bump) => { total = n; odo(n); sr.textContent = `${fmt(n)} visits to this portfolio`; if (bump && !still) { vc.classList.remove('bump'); void vc.offsetWidth; vc.classList.add('bump'); } };
+    const call = (op) => fetch(`${API}/${op}/${NS}/total`, { cache: 'no-store' }).then((r) => r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject()).then((j) => +j.value || 0);
+    let first = true; try { first = sessionStorage.getItem('vcSeen') === null; } catch (e) {}
+    const onSite = location.hostname === 'abhinav-tarkar.github.io';
+    call(first && onSite ? 'hit' : 'get').then((v) => {
+      try { sessionStorage.setItem('vcSeen', '1'); } catch (e) {}
+      vc.hidden = false; show(v + BASE, false);
+      const onTotal = (v2) => { const n = v2 + BASE; if (total !== null && n > total) show(n, true); };
+      let poll = null; const startPoll = () => { if (!poll) poll = setInterval(() => { if (!document.hidden) call('get').then(onTotal).catch(() => {}); }, 20000); };
+      if ('EventSource' in window) { try { const es = new EventSource(`${API}/stream/${NS}/total`); es.onmessage = (e) => { try { onTotal(+JSON.parse(e.data).value); } catch (_) {} }; es.onerror = () => { es.close(); startPoll(); }; } catch (e) { startPoll(); } }
+      else startPoll();
+    }).catch(() => { vc.hidden = true; });
+  })();
 
   /* Free analytics (optional): put a GoatCounter site code here to turn it on. */
   const GOATCOUNTER_CODE = '';
