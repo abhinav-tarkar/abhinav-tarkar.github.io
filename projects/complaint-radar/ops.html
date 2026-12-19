@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dispute Ops Queue</title>
+<meta name="description" content="Operations view for the Complaint Radar dispute tracker: every open dispute ranked by time left before its SLA breaches. Sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light}
+/* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
+:root{
+  --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
+  --accent:#2747d0; --accent-soft:#e3e8fb; --signal:#c77700; --signal-soft:#fbefd9; --good:#13795b;
+  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
+  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
+  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark }
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1040px; margin:0 auto}
+h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700}
+h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem); font-weight:650}
+h3{font-size:1.25rem; font-weight:650}
+p{margin:0; max-width:65ch}
+a{color:var(--accent); text-underline-offset:3px}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+section{padding-block:var(--s8) 0}
+.sec-head{display:grid; gap:var(--s3); margin-bottom:var(--s6)}
+.chip{display:inline-flex; align-items:center; gap:.35em; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em;
+  padding:.2rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface); white-space:nowrap}
+.chip.work{border-color:transparent; background:var(--accent-soft); color:var(--accent)}
+.chip.learn{border-color:transparent; background:var(--signal-soft); color:var(--signal)}
+.btn{display:inline-flex; align-items:center; gap:.4rem; font:600 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
+  border:1px solid var(--accent); background:var(--accent); color:var(--bg); text-decoration:none; cursor:pointer}
+.btn.ghost{background:transparent; color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+.chart{width:100%; height:auto; display:block}
+.chart text{fill:var(--muted); font-family:var(--f-mono); font-size:11px}
+.chart .grid{stroke:var(--line); stroke-width:1}
+.src{font-size:.8rem; color:var(--muted)}
+footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
+@media (prefers-reduced-motion: no-preference){ .rise{animation:rise .6s ease-out both} @keyframes rise{from{transform:translateY(8px)}to{transform:none}} }
+
+:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
+.back:hover{color:var(--ink)}
+</style>
+<style id="minimal-theme">
+/* Minimal paper & ink theme shared with the home page: overrides the tokens above.
+   Same fonts, quiet lowercase labels, no entrance animation. */
+:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
+  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --radius:8px; --subtle:#f4f3ef;
+  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c} }
+:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600; letter-spacing:-.02em}
+.eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
+table th{text-transform:lowercase; letter-spacing:0}
+/* ink instead of bright blue for text, numbers and buttons (blue stays in the charts) */
+body a{color:inherit; text-decoration-color:var(--line)}
+body a:hover{text-decoration-color:currentColor}
+body .kpi b{color:var(--ink); font-weight:500}
+body .btn{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:500}
+body .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+body .btn:hover{filter:none}
+body .btn.ghost:hover{border-color:var(--ink)}
+body .chip.work{background:var(--subtle); color:var(--ink)}
+body .answer{border-left-color:var(--ink); background:transparent}
+.rise{animation:none}
+a{text-underline-offset:3px}
+</style>
+</head>
+<body>
+<style>
+.ophead{display:grid; gap:var(--s3); padding-block:var(--s4) var(--s5)}
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--s4); padding-block:var(--s4)}
+.kpi{border:1px solid var(--line); border-radius:var(--radius); padding:var(--s3) var(--s4); background:var(--surface); display:grid; gap:2px}
+.kpi b{font:500 1.6rem var(--f-mono)}
+.kpi span{font-size:.82rem; color:var(--muted)}
+.kpi.bad b{color:var(--signal)}
+.filters{display:flex; flex-wrap:wrap; gap:var(--s3); align-items:center; padding-block:var(--s3); font-size:.9rem}
+.filters select{font:500 .88rem var(--f-body); padding:.35rem .5rem; border:1px solid var(--line); border-radius:6px; background:var(--surface); color:var(--ink)}
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:.88rem; min-width:900px}
+th,td{text-align:left; padding:.55rem .65rem; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-family:var(--f-mono); font-size:.72rem; color:var(--muted); font-weight:600}
+td.num{font-family:var(--f-mono); text-align:right; white-space:nowrap}
+td small{display:block; color:var(--muted); font-size:.78rem}
+tr:last-child td{border-bottom:0}
+.st{font:600 .72rem var(--f-mono); padding:.15rem .5rem; border-radius:999px; white-space:nowrap}
+.st.breach{background:var(--signal); color:var(--bg)}
+.st.today{background:var(--signal-soft); color:var(--signal)}
+.st.risk{background:var(--subtle,#f4f3ef); color:var(--ink); border:1px solid var(--line)}
+.st.ok{background:color-mix(in srgb, var(--good) 14%, transparent); color:var(--good)}
+.rank{font-family:var(--f-mono); color:var(--muted)}
+.rules{display:grid; gap:var(--s3); padding-block:var(--s6) 0}
+.rules ol, .rules ul{margin:0; padding-left:1.2rem; display:grid; gap:var(--s2); max-width:72ch}
+.slatable{min-width:520px}
+</style>
+<div class="wrap">
+  <a class="back" href="index.html">← Back to Complaint Radar</a>
+  <header class="ophead">
+    <div class="eyebrow">Prototype · Complaint Radar · operations view</div>
+    <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">Work the disputes about to breach first</h1>
+    <p class="muted">The cardholder app shows a promised date for every step. This is the other side of that promise: one queue for the disputes team, ranked by time left before each step misses its SLA. All disputes, names and dates are sample data. The clock is fixed at <b class="mono">9 Nov, 11:00</b> so the demo always looks the same.</p>
+    <p><a href="prototype.html">See the cardholder side of the same disputes →</a></p>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="filters">
+    <label>Stage <select id="f-stage"><option value="">All stages</option></select></label>
+    <label>Team <select id="f-team"><option value="">All teams</option></select></label>
+    <span class="muted" id="f-count" aria-live="polite"></span>
+  </div>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Dispute</th><th>Stage</th><th>Team</th><th style="text-align:right">Step due</th><th style="text-align:right">Time left</th><th>Status</th><th style="text-align:right">Customer contacts</th><th>Customer sees</th></tr></thead>
+    <tbody id="q"></tbody>
+  </table></div>
+
+  <section class="rules">
+    <h2>How the queue is ranked</h2>
+    <ol>
+      <li><b>Breached steps first,</b> oldest breach at the top. The customer has already been let down, and each one is a step closer to an ombudsman complaint.</li>
+      <li><b>Then by time left</b> before the current step's SLA date.</li>
+      <li><b>Ties go to the dispute with more customer contacts.</b> Repeat calls are the strongest sign that someone is about to escalate.</li>
+    </ol>
+    <h3>Step SLAs used in this demo</h3>
+    <div class="tablewrap" style="border:0; background:none"><table class="slatable">
+      <thead><tr><th>Stage</th><th>Owner</th><th>SLA for the step</th></tr></thead>
+      <tbody>
+        <tr><td>Raised</td><td>Disputes desk</td><td>First response within 1 day</td></tr>
+        <tr><td>Under review</td><td>Disputes desk</td><td>Decide within 3 days, and give temporary credit if the claim is valid</td></tr>
+        <tr><td>With merchant / network</td><td>Chargebacks</td><td>Merchant reply window, about 9 days</td></tr>
+        <tr><td>Credit balance refund</td><td>Payments ops</td><td>Send within 1 working day of the customer's request</td></tr>
+        <tr><td>Final decision</td><td>Disputes desk</td><td>Close within 2 days of the merchant's reply</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src">Illustrative SLAs for a portfolio demo, not any bank's actual rules. A real version would read them from the bank's policy and card network timelines.</p>
+    <h3>What this view is for</h3>
+    <ul>
+      <li><b>Team leads</b> see breaches and the next 24 hours at a glance, and can move work between people before a date is missed.</li>
+      <li><b>The customer's date stays honest.</b> When a step runs late, the "customer sees" column shows the delay message the app sends, so the team knows exactly what the cardholder was told.</li>
+      <li><b>Metrics it feeds:</b> % of disputes resolved within SLA and repeat contacts per dispute (Complaint Radar's input metrics), with time to first response as a guardrail.</li>
+    </ul>
+  </section>
+
+  <footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample data only.</p></footer>
+</div>
+<script>
+(function(){
+  var NOW=new Date(2026,10,9,11,0);
+  function d(day,h){return new Date(2026,10,day,h||18,0);}
+  var data=[
+    {id:"DSP-20418",what:"Duplicate charge · ShopKart",amt:3499,stage:"With merchant / network",team:"Chargebacks",due:d(14,18),contacts:1},
+    {id:"DSP-20431",what:"Item not received · ShopKart",amt:2199,stage:"Raised",team:"Disputes desk",due:d(10,11),contacts:0},
+    {id:"DSP-20377",what:"Refund not credited · TravelNest",amt:12480,stage:"With merchant / network",team:"Chargebacks",due:d(8,18),contacts:4},
+    {id:"DSP-20402",what:"Charged after cancelling · StreamPlus",amt:649,stage:"Under review",team:"Disputes desk",due:d(9,17),contacts:2},
+    {id:"DSP-20395",what:"Wrong amount · Metro Fuel",amt:1800,stage:"Final decision",team:"Disputes desk",due:d(9,13),contacts:3},
+    {id:"DSP-20389",what:"Credit balance refund request",amt:1240,stage:"Credit balance refund",team:"Payments ops",due:d(7,18),contacts:2},
+    {id:"DSP-20412",what:"EMI not converted · PhoneHub",amt:24999,stage:"Under review",team:"Disputes desk",due:d(11,18),contacts:1},
+    {id:"DSP-20366",what:"Not recognised · overseas site",amt:5320,stage:"With merchant / network",team:"Chargebacks",due:d(10,18),contacts:2},
+    {id:"DSP-20425",what:"Duplicate charge · FreshCart",amt:842,stage:"Raised",team:"Disputes desk",due:d(9,20),contacts:0},
+    {id:"DSP-20398",what:"Refund not credited · StyleLane",amt:2750,stage:"With merchant / network",team:"Chargebacks",due:d(16,18),contacts:1},
+    {id:"DSP-20409",what:"Annual fee reversal",amt:1499,stage:"Under review",team:"Disputes desk",due:d(10,15),contacts:3},
+    {id:"DSP-20416",what:"Credit balance refund request",amt:310,stage:"Credit balance refund",team:"Payments ops",due:d(10,12),contacts:0},
+    {id:"DSP-20381",what:"Service not provided · FitZone",amt:4800,stage:"Final decision",team:"Disputes desk",due:d(11,12),contacts:1},
+    {id:"DSP-20420",what:"Charged twice · CityCabs",amt:236,stage:"Under review",team:"Disputes desk",due:d(12,18),contacts:0},
+    {id:"DSP-20372",what:"Item damaged · HomeMart",amt:7990,stage:"With merchant / network",team:"Chargebacks",due:d(13,18),contacts:2},
+    {id:"DSP-20429",what:"Late fee charged in error",amt:500,stage:"Raised",team:"Disputes desk",due:d(9,15),contacts:1}
+  ];
+  var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmt(t){return t.getDate()+" "+MON[t.getMonth()]+", "+String(t.getHours()).padStart(2,"0")+":00";}
+  function left(h){var a=Math.abs(h), s=a>=24?Math.floor(a/24)+"d "+Math.round(a%24)+"h":Math.round(a)+"h"; return h<0?s+" over":s;}
+  data.forEach(function(r){
+    r.h=(r.due-NOW)/36e5;
+    r.status=r.h<0?"breach":r.h<=24?"today":r.h<=48?"risk":"ok";
+    var nd=new Date(r.due.getTime()+2*864e5);
+    r.sees=r.h<0?"Delayed · new date "+nd.getDate()+" "+MON[nd.getMonth()]:"Update by "+r.due.getDate()+" "+MON[r.due.getMonth()];
+  });
+  data.sort(function(a,b){ if((a.h<0)!==(b.h<0)) return a.h<0?-1:1; if(Math.abs(a.h-b.h)>0.01) return a.h-b.h; return b.contacts-a.contacts; });
+  var LABEL={breach:"Breached",today:"Due in 24h",risk:"Due in 48h",ok:"On track"};
+  var fs=document.getElementById("f-stage"), ft=document.getElementById("f-team");
+  [...new Set(data.map(function(r){return r.stage;}))].forEach(function(s){fs.add(new Option(s,s));});
+  [...new Set(data.map(function(r){return r.team;}))].forEach(function(s){ft.add(new Option(s,s));});
+  function render(){
+    var rows=data.filter(function(r){return (!fs.value||r.stage===fs.value)&&(!ft.value||r.team===ft.value);});
+    document.getElementById("q").innerHTML=rows.map(function(r,i){
+      return "<tr><td class=\"rank\">"+(i+1)+"</td><td><b>"+r.id+"</b><small>"+r.what+" · ₹"+r.amt.toLocaleString("en-IN")+"</small></td><td>"+r.stage+"</td><td>"+r.team+"</td><td class=\"num\">"+fmt(r.due)+"</td><td class=\"num\">"+left(r.h)+"</td><td><span class=\"st "+r.status+"\">"+LABEL[r.status]+"</span></td><td class=\"num\">"+r.contacts+"</td><td>"+r.sees+"</td></tr>";
+    }).join("");
+    document.getElementById("f-count").textContent=rows.length+" of "+data.length+" open disputes";
+    var n=function(s){return rows.filter(function(r){return r.status===s;}).length;};
+    var within=rows.length?Math.round((rows.length-n("breach"))/rows.length*100):0;
+    var rc=rows.length?(rows.reduce(function(a,r){return a+r.contacts;},0)/rows.length).toFixed(1):"0";
+    document.getElementById("kpis").innerHTML=
+      "<div class=\"kpi\"><b>"+rows.length+"</b><span>open disputes</span></div>"+
+      "<div class=\"kpi bad\"><b>"+n("breach")+"</b><span>steps past SLA</span></div>"+
+      "<div class=\"kpi\"><b>"+n("today")+"</b><span>due in the next 24 hours</span></div>"+
+      "<div class=\"kpi\"><b>"+within+"%</b><span>open steps within SLA</span></div>"+
+      "<div class=\"kpi\"><b>"+rc+"</b><span>customer contacts per dispute</span></div>";
+  }
+  fs.addEventListener("change",render); ft.addEventListener("change",render); render();
+})();
+</script>
+</body>
+</html>

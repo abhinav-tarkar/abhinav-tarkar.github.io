@@ -98,6 +98,42 @@ body .answer{border-left-color:var(--ink); background:transparent}
 .rise{animation:none}
 a{text-underline-offset:3px}
 </style>
+<style>
+.callout{border-left:3px solid var(--signal); background:var(--signal-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
+/* pilot P&L model */
+.model{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--s5); padding:var(--s5); border:1px solid var(--line); border-radius:var(--radius); background:var(--surface)}
+.model fieldset{border:0; padding:0; margin:0; display:grid; gap:var(--s2)}
+.model legend{font-weight:600; margin-bottom:var(--s2)}
+.model label{display:grid; grid-template-columns:1fr 8.5rem; align-items:center; gap:var(--s3); font-size:.9rem}
+.model input{font:500 .9rem var(--f-mono); padding:.35rem .5rem; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); width:100%; text-align:right}
+.model table{min-width:0}
+.model .total td{font-weight:600; border-top:2px solid var(--ink)}
+.model .neg{color:var(--signal)}
+.model .verdict{font-size:.95rem}
+.model button{justify-self:start}
+@media (max-width:760px){ .model{grid-template-columns:1fr} }
+/* wireframes */
+.wires{display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:var(--s5) var(--s4)}
+.wire{display:grid; gap:var(--s2); align-content:start}
+.phone{height:360px; border:2px solid var(--ink); border-radius:22px; padding:14px 12px; display:flex; flex-direction:column; gap:8px; background:var(--surface); font-size:11.5px; line-height:1.35}
+.phone .bar{height:6px; width:40%; margin:0 auto 4px; border-radius:3px; background:var(--line)}
+.phone .ttl{font-weight:600; font-size:12.5px}
+.phone .box{border:1px solid var(--line); border-radius:8px; padding:8px; display:grid; gap:4px}
+.phone .hl{border:1.5px solid var(--ink)}
+.phone .row{display:flex; justify-content:space-between; gap:6px}
+.phone .mono{font-size:11px}
+.phone .ln{height:6px; border-radius:3px; background:var(--line)}
+.phone .cta{margin-top:auto; text-align:center; padding:8px; border-radius:8px; background:var(--ink); color:var(--bg); font-weight:600}
+.phone .ghostcta{text-align:center; padding:7px; border-radius:8px; border:1px solid var(--line)}
+.phone .tag{display:inline-block; font-size:10px; padding:1px 6px; border-radius:999px; border:1px solid var(--ink); font-weight:600}
+.phone .pin{display:flex; gap:6px; justify-content:center; margin-top:8px}
+.phone .pin i{width:14px; height:14px; border-radius:50%; border:1.5px solid var(--ink)}
+.phone .pin i.f{background:var(--ink)}
+.phone .chk{display:flex; gap:6px; align-items:flex-start}
+.phone .chk b{flex:none; width:12px; height:12px; border:1.5px solid var(--ink); border-radius:3px; margin-top:1px}
+.wire .cap{font-size:.82rem; color:var(--muted)}
+.wire .cap b{color:var(--ink)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -201,6 +237,35 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
     </tbody>
   </table></div>
 
+
+  <h2 id="pilot-economics">Does the pilot pay for itself?</h2>
+  <p>A bank will ask this before anything else, so here is a simple P&amp;L per active user for a full year at pilot scale; the 6-month pilot is how you find out whether the inputs hold. Every input below is <b>my assumption, not bank data</b>. Change any of them and the numbers update. The point is to find which inputs decide the answer, so the pilot can measure those first.</p>
+  <div class="model" id="pnl">
+    <fieldset>
+      <legend>Assumptions</legend>
+      <label for="m-offers">Pre-approved customers offered<input id="m-offers" type="number" value="50000" min="0" step="1000"></label>
+      <label for="m-act">Offer-to-activation rate (%)<input id="m-act" type="number" value="15" min="1" max="100" step="1"></label>
+      <label for="m-bal">Average drawn balance per user (₹)<input id="m-bal" type="number" value="10000" min="0" step="500"></label>
+      <label for="m-emi">Share of balance on EMI (%)<input id="m-emi" type="number" value="60" min="0" max="100" step="5"></label>
+      <label for="m-rate">Interest rate on EMI balance (% a year)<input id="m-rate" type="number" value="22" min="0" max="48" step="0.5"></label>
+      <label for="m-fee">EMI processing fees per user (₹ a year)<input id="m-fee" type="number" value="300" min="0" step="50"></label>
+      <label for="m-cof">Cost of funds (% a year)<input id="m-cof" type="number" value="6.5" min="0" max="20" step="0.25"></label>
+      <label for="m-loss">Credit losses (% of drawn balance a year)<input id="m-loss" type="number" value="4" min="0" max="30" step="0.5"></label>
+      <label for="m-serv">Servicing and tech per user (₹ a month)<input id="m-serv" type="number" value="20" min="0" step="5"></label>
+      <label for="m-acq">Pre-approval and messaging per offer (₹)<input id="m-acq" type="number" value="40" min="0" step="5"></label>
+      <button class="btn ghost" type="button" id="m-reset">Reset to my assumptions</button>
+    </fieldset>
+    <div style="display:grid; gap:var(--s4); align-content:start">
+      <div class="tablewrap"><table>
+        <thead><tr><th>Per active user, per year</th><th style="text-align:right">Year 1</th><th style="text-align:right">Year 2</th></tr></thead>
+        <tbody id="m-body"></tbody>
+      </table></div>
+      <p class="verdict" id="m-verdict" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="src">Year 2 drops the one-time cost of pre-approval and messaging. Interest is charged only on the EMI share; the rest is repaid in full each month at no interest. Merchant fees and interchange are left out on purpose, since the planned UPI MDR excludes credit lines and CLOU interchange isn't settled; any future interchange is upside.</p>
+  <div class="callout"><b>What the model says.</b> At my assumptions the line roughly breaks even in year 1 and makes a modest profit in year 2. Two inputs swing the answer most: <b>credit losses</b> and the <b>share of balance on EMI</b>. So the pilot's first job is to measure those two, which is why the PRDs start new-to-credit users on small limits and make EMI conversion one tap.</div>
+
   <h2>PRD 1: Activation and first use</h2>
   <div class="prd">
     <div class="eyebrow">Goal</div>
@@ -216,6 +281,71 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
       <li>The line appears in UPI apps, clearly labelled "Credit line", with the bank account as default.</li>
       <li>After paying: amount used, limit left and due date.</li>
     </ol>
+    <div class="eyebrow">Wireframes</div>
+    <p class="src">Low-fidelity screens for the flow above, each tied to the requirement it covers. Amounts are examples.</p>
+    <div class="wires" role="list">
+      <div class="wire" role="listitem">
+        <div class="phone" aria-label="Wireframe: offer in bank app"><div class="bar"></div>
+          <div class="ttl">Good morning, Neha</div>
+          <div class="box"><div class="row"><span>Savings ••4821</span><span class="mono">₹38,240</span></div></div>
+          <div class="box hl"><span class="tag">Pre-approved</span><b>Credit line on UPI: ₹25,000</b><span>Pay any QR now, repay next month at no cost, or split into EMIs at 22% a year.</span><span class="ghostcta">See how it works</span></div>
+          <div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div>
+          <div class="cta">Get my credit line</div>
+        </div>
+        <div class="cap"><b>1 · Offer</b> Limit and cost in one line. Shown only to pre-approved customers (A1).</div>
+      </div>
+      <div class="wire" role="listitem">
+        <div class="phone" aria-label="Wireframe: key fact statement"><div class="bar"></div>
+          <div class="ttl">Key facts, before you agree</div>
+          <div class="box"><div class="row"><span>Limit</span><b class="mono">₹25,000</b></div><div class="row"><span>Pay in full by due date</span><b>No interest</b></div><div class="row"><span>EMI interest</span><b class="mono">22% a year</b></div><div class="row"><span>Annual fee</span><b>None</b></div><div class="row"><span>Late fee</span><b class="mono">₹250</b></div></div>
+          <div class="box hl"><b>Example</b><span>Spend ₹6,000, split into 6 EMIs:</span><div class="row"><span>Monthly</span><b class="mono">₹1,065</b></div><div class="row"><span>Total interest</span><b class="mono">₹391</b></div></div>
+          <div class="cta">Continue</div>
+        </div>
+        <div class="cap"><b>2 · Key fact statement</b> Interest, fees and an EMI example in rupees on one screen (A2).</div>
+      </div>
+      <div class="wire" role="listitem">
+        <div class="phone" aria-label="Wireframe: consent"><div class="bar"></div>
+          <div class="ttl">Your consent</div>
+          <div class="chk"><b></b><span>I've read the key facts and agree to the credit line terms (v1.3).</span></div>
+          <div class="chk"><b></b><span>Link this credit line to UPI so I can pay QR codes with it.</span></div>
+          <div class="box"><span>Identity check</span><div class="row"><span>Aadhaar OTP</span><span class="tag">Only if needed</span></div></div>
+          <span class="mono" style="color:var(--muted)">Consent time and terms version are saved to your account.</span>
+          <div class="cta">I agree</div>
+        </div>
+        <div class="cap"><b>3 · Consent</b> Explicit, recorded with time and terms version; e-KYC only if needed (A3).</div>
+      </div>
+      <div class="wire" role="listitem">
+        <div class="phone" aria-label="Wireframe: set credit line UPI PIN"><div class="bar"></div>
+          <div class="ttl">Set a UPI PIN for your credit line</div>
+          <span>This PIN is different from your savings account PIN, so you always know which one you're paying from.</span>
+          <div class="pin"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+          <div class="ln" style="width:60%; margin:10px auto 0"></div>
+          <div class="cta">Set PIN</div>
+        </div>
+        <div class="cap"><b>4 · Separate PIN</b> A different UPI PIN for credit, so a payment from it is always deliberate (A4).</div>
+      </div>
+      <div class="wire" role="listitem">
+        <div class="phone" aria-label="Wireframe: paying in a UPI app"><div class="bar"></div>
+          <div class="ttl">Pay Sharma General Store</div>
+          <div class="box"><b class="mono" style="font-size:18px">₹840</b></div>
+          <span>Pay from</span>
+          <div class="box"><div class="row"><span>Savings ••4821</span><span class="tag">Default</span></div></div>
+          <div class="box hl"><div class="row"><span><b>Credit line</b> · Bank</span><span class="tag">Credit</span></div><span>₹25,000 available · repay by 5 Feb</span></div>
+          <div class="cta">Pay ₹840</div>
+        </div>
+        <div class="cap"><b>5 · Pay at a QR</b> Savings stays the default; the credit line is labelled differently (A5).</div>
+      </div>
+      <div class="wire" role="listitem">
+        <div class="phone" aria-label="Wireframe: receipt"><div class="bar"></div>
+          <div class="ttl">Paid ₹840 from your credit line</div>
+          <div class="box"><div class="row"><span>Used</span><b class="mono">₹840</b></div><div class="row"><span>Left</span><b class="mono">₹24,160</b></div><div class="row"><span>Due date</span><b>5 Feb</b></div></div>
+          <div class="box hl"><b>Want to split it?</b><span>EMIs open for spends of ₹2,000 or more, up to 30 days after you pay.</span></div>
+          <div class="ghostcta">Set up auto-repay</div>
+          <div class="cta">Done</div>
+        </div>
+        <div class="cap"><b>6 · Receipt</b> Limit used, limit left and due date after every payment (A6), with a path to EMIs (PRD 2).</div>
+      </div>
+    </div>
     <div class="eyebrow">Requirements</div>
     <div class="tablewrap"><table>
       <thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
@@ -312,5 +442,29 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
 
   <footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample and public data only.</p></footer>
 </div>
+<script>
+(function(){
+  var ids=["offers","act","bal","emi","rate","fee","cof","loss","serv","acq"];
+  var defaults={}; ids.forEach(function(k){defaults[k]=document.getElementById("m-"+k).value;});
+  var inr=function(n){var s=Math.round(Math.abs(n)).toLocaleString("en-IN"); return (n<0?"−₹":"₹")+s;};
+  function v(k){var x=parseFloat(document.getElementById("m-"+k).value); return isFinite(x)?x:0;}
+  function calc(){
+    var act=Math.max(v("act"),0.1)/100, bal=v("bal"), emi=v("emi")/100;
+    var interest=bal*emi*v("rate")/100, fees=v("fee");
+    var cof=bal*v("cof")/100, loss=bal*v("loss")/100, serv=v("serv")*12, acq=v("acq")/act;
+    var y1=interest+fees-cof-loss-serv-acq, y2=interest+fees-cof-loss-serv;
+    var rows=[["Interest on EMI balance",interest,interest],["EMI processing fees",fees,fees],["Cost of funds",-cof,-cof],["Credit losses",-loss,-loss],["Servicing and tech",-serv,-serv],["Pre-approval and messaging (one-time)",-acq,0]];
+    var html=rows.map(function(r){return "<tr><td>"+r[0]+"</td><td class=\"num"+(r[1]<0?" neg":"")+"\">"+inr(r[1])+"</td><td class=\"num"+(r[2]<0?" neg":"")+"\">"+(r[2]===0&&r[1]!==0?"—":inr(r[2]))+"</td></tr>";}).join("");
+    html+="<tr class=\"total\"><td>Profit per active user</td><td class=\"num"+(y1<0?" neg":"")+"\">"+inr(y1)+"</td><td class=\"num"+(y2<0?" neg":"")+"\">"+inr(y2)+"</td></tr>";
+    document.getElementById("m-body").innerHTML=html;
+    var users=Math.round(v("offers")*act);
+    var beLoss=bal>0?(interest+fees-cof-serv-acq)/bal*100:0;
+    document.getElementById("m-verdict").innerHTML="With <b>"+users.toLocaleString("en-IN")+"</b> active users, the pilot makes <b>"+inr(y1*users)+"</b> in year 1 and <b>"+inr(y2*users)+"</b> in year 2. Year 1 breaks even if credit losses stay below <b>"+beLoss.toFixed(1)+"%</b> of the drawn balance.";
+  }
+  ids.forEach(function(k){document.getElementById("m-"+k).addEventListener("input",calc);});
+  document.getElementById("m-reset").addEventListener("click",function(){ids.forEach(function(k){document.getElementById("m-"+k).value=defaults[k];}); calc();});
+  calc();
+})();
+</script>
 </body>
 </html>

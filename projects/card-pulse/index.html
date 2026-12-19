@@ -131,17 +131,20 @@ a{text-underline-offset:3px}
       <li><b>Usage lagged until the festive season.</b> Monthly spend per card fell 5.0%, from ₹17,145 in January to ₹16,281 in September, and stayed below ₹17,000 every month from April.</li>
       <li><b>October rebounded.</b> Spend per card jumped to ₹19,334 as online festive sales began on 8 October. That is only about 3% above October 2025, so it looks more like a seasonal peak than a change in habit.</li>
       <li><b>Sale dates blur single months.</b> September 2026 spend fell 5.9% from a year earlier, the first annual decline since February 2021, while average spend per card fell 14.8% (RBI data via Moneycontrol). But in 2025 the online sales began on 23 September. Taking September and October together, spend per card was still about 6% lower than a year earlier (my calculation).</li>
-      <li><b>Issuers differ a lot.</b> In April 2026 an HDFC Bank card averaged ₹21,977 of spend, 30% more than an ICICI Bank card at ₹16,927.</li>
+      <li><b>Issuers differ a lot, and the gap holds over time.</b> An HDFC Bank card averaged ₹21,000–22,000 of spend a month in January and April 2026, while an Axis Bank card averaged under ₹14,500.</li>
+      <li><b>Outside the festive month, the big four flatlined.</b> From January to April, spend per card fell at SBI Card, ICICI Bank and Axis Bank and rose only 1.5% at HDFC Bank, while each kept adding cards. October lifted all four, most of all Axis Bank (+25% on January), which also added the most cards that month.</li>
     </ul>
     <div class="tablewrap"><table>
-      <thead><tr><th>Issuer · Apr 2026</th><th style="text-align:right">Spend (₹ cr)</th><th style="text-align:right">Cards (mn)</th><th style="text-align:right">Spend per card</th><th style="text-align:right">Spend YoY</th></tr></thead>
+      <thead><tr><th>Issuer · spend per card</th><th style="text-align:right">Jan 2026</th><th style="text-align:right">Apr 2026</th><th style="text-align:right">Oct 2026</th><th style="text-align:right">Jan → Apr</th><th style="text-align:right">Cards, Jan → Oct</th></tr></thead>
       <tbody>
-        <tr><td>HDFC Bank</td><td class="num">58,106</td><td class="num">26.44</td><td class="num">₹21,977</td><td class="num">+12.34%</td></tr>
-        <tr><td>SBI Card</td><td class="num">37,940</td><td class="num">22.24</td><td class="num">₹17,060</td><td class="num">+28.98%</td></tr>
-        <tr><td>ICICI Bank</td><td class="num">32,499</td><td class="num">19.20</td><td class="num">₹16,927</td><td class="num">−7.35%</td></tr>
+        <tr><td>HDFC Bank</td><td class="num">₹21,655</td><td class="num">₹21,977</td><td class="num">₹25,589</td><td class="num">+1.5%</td><td class="num">+5.0%</td></tr>
+        <tr><td>SBI Card</td><td class="num">₹17,364</td><td class="num">₹17,060</td><td class="num">₹19,571</td><td class="num">−1.8%</td><td class="num">+6.8%</td></tr>
+        <tr><td>ICICI Bank</td><td class="num">₹18,742</td><td class="num">₹16,927</td><td class="num">₹21,042</td><td class="num">−9.7%</td><td class="num">+7.1%</td></tr>
+        <tr><td>Axis Bank</td><td class="num">₹14,336</td><td class="num">₹13,687</td><td class="num">₹17,983</td><td class="num">−4.5%</td><td class="num">+6.8%</td></tr>
       </tbody>
     </table></div>
-    <div class="callout"><b>Reading this carefully.</b> Card spend is seasonal. March carries year-end corporate and tax payments, and in 2026 part of the festive spending moved from September into October. That is why I compare the trend across months and the same month year on year, not one month against the next. Diwali also moved from October in 2025 to November in 2026, so the November data is needed to complete the festive picture.</div>
+    <p class="src">Spend per card = monthly spend ÷ cards outstanding, from RBI bank-wise data as reported by Business Standard (Jan), Angel One (Apr) and LoansJagat (Oct). October card counts were reported in crore to two decimals, so those rows are accurate to about ±0.5%. Data: <span class="mono">issuers.csv</span>.</p>
+    <div class="callout"><b>Reading this carefully.</b> Card spend is seasonal. March carries year-end corporate and tax payments, and in 2026 part of the festive spending moved from September into October. That is why I compare the trend across months and the same month year on year, not one month against the next. Diwali also moved from October in 2025 to November in 2026, so the November data is needed to complete the festive picture. RBI usually publishes it in the last week of December; this page will be updated then.</div>
 
     <h2>The user problem</h2>
     <p><b>Persona: Neha, 26, salaried, Pune.</b> She accepted a lifetime-free card through an app offer. She pays for groceries, auto rides and chai by scanning UPI QR codes from her debit account. The card stays in her wallet for the occasional online sale. She doesn't know her reward rate and worries about missing a due date.</p>
@@ -210,7 +213,7 @@ a{text-underline-offset:3px}
     <p class="src">Research status: not yet run. Findings and quotes will be added here.</p>
 
     <h2>Method</h2>
-    <p>I compiled monthly cards outstanding and total spend for January–October 2026 from RBI's bank-wise card statistics as reported in the press, and calculated spend per card and a January-based index. The data and the script are in this folder (<span class="mono">data.csv</span>, <span class="mono">issuers_apr2026.csv</span>, <span class="mono">analysis.py</span>), each row with its source link. The same numbers are queried in SQL in the <a href="../../sql/index.html">data workbench</a>.</p>
+    <p>I compiled monthly cards outstanding and total spend for January–October 2026 from RBI's bank-wise card statistics as reported in the press, and calculated spend per card and a January-based index. The data and the script are in this folder (<span class="mono">data.csv</span>, <span class="mono">issuers.csv</span>, <span class="mono">issuers_apr2026.csv</span>, <span class="mono">analysis.py</span>), each row with its source link. The same numbers are queried in SQL in the <a href="../../sql/index.html">data workbench</a>.</p>
   </div>
 
   <footer>
