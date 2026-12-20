@@ -453,7 +453,7 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   var ids=["offers","act","bal","emi","rate","fee","cof","loss","serv","acq"];
   var defaults={}; ids.forEach(function(k){defaults[k]=document.getElementById("m-"+k).value;});
   var inr=function(n){var s=Math.round(Math.abs(n)).toLocaleString("en-IN"); return (n<0?"−₹":"₹")+s;};
-  function v(k){var x=parseFloat(document.getElementById("m-"+k).value); return isFinite(x)?x:0;}
+  function v(k){var el=document.getElementById("m-"+k), x=parseFloat(el.value); if(!isFinite(x)) x=parseFloat(defaults[k]); var lo=parseFloat(el.min), hi=parseFloat(el.max); if(isFinite(lo)) x=Math.max(x,lo); if(isFinite(hi)) x=Math.min(x,hi); return x;}
   function calc(){
     var act=Math.max(v("act"),0.1)/100, bal=v("bal"), emi=v("emi")/100;
     var interest=bal*emi*v("rate")/100, fees=v("fee");
@@ -467,7 +467,7 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
     var beLoss=bal>0?(interest+fees-cof-serv-acq)/bal*100:0;
     document.getElementById("m-verdict").innerHTML="With <b>"+users.toLocaleString("en-IN")+"</b> active users, the pilot makes <b>"+inr(y1*users)+"</b> in year 1 and <b>"+inr(y2*users)+"</b> in year 2. Year 1 breaks even if credit losses stay below <b>"+beLoss.toFixed(1)+"%</b> of the drawn balance.";
   }
-  ids.forEach(function(k){document.getElementById("m-"+k).addEventListener("input",calc);});
+  ids.forEach(function(k){var el=document.getElementById("m-"+k); el.addEventListener("input",calc); el.addEventListener("change",function(){el.value=v(k); calc();});});
   document.getElementById("m-reset").addEventListener("click",function(){ids.forEach(function(k){document.getElementById("m-"+k).value=defaults[k];}); calc();});
   calc();
 })();

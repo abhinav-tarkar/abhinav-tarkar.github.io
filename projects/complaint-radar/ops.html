@@ -113,6 +113,7 @@ th{font-family:var(--f-mono); font-size:.72rem; color:var(--muted); font-weight:
 td.num{font-family:var(--f-mono); text-align:right; white-space:nowrap}
 td small{display:block; color:var(--muted); font-size:.78rem}
 tr:last-child td{border-bottom:0}
+@media (max-width:480px){table{min-width:760px} th,td{padding:.5rem .45rem} td b{white-space:nowrap}}
 .st{font:600 .72rem var(--f-mono); padding:.15rem .5rem; border-radius:999px; white-space:nowrap}
 .st.breach{background:var(--signal); color:var(--bg)}
 .st.today{background:var(--signal-soft); color:var(--signal)}
@@ -141,7 +142,7 @@ tr:last-child td{border-bottom:0}
   </div>
 
   <div class="tablewrap"><table>
-    <thead><tr><th>#</th><th>Dispute</th><th>Stage</th><th>Team</th><th style="text-align:right">Step due</th><th style="text-align:right">Time left</th><th>Status</th><th style="text-align:right">Customer contacts</th><th>Customer sees</th></tr></thead>
+    <thead><tr><th>#</th><th>Dispute</th><th style="text-align:right">Time left</th><th>Status</th><th>Stage</th><th>Team</th><th style="text-align:right">Step due</th><th style="text-align:right">Customer contacts</th><th>Customer sees</th></tr></thead>
     <tbody id="q"></tbody>
   </table></div>
 
@@ -150,7 +151,7 @@ tr:last-child td{border-bottom:0}
     <ol>
       <li><b>Breached steps first,</b> oldest breach at the top. The customer has already been let down, and each one is a step closer to an ombudsman complaint.</li>
       <li><b>Then by time left</b> before the current step's SLA date.</li>
-      <li><b>Ties go to the dispute with more customer contacts.</b> Repeat calls are the strongest sign that someone is about to escalate.</li>
+      <li><b>Ties go to the dispute with more customer contacts.</b> Repeat calls are the strongest sign that someone is about to escalate. Example: DSP-20409 and DSP-20416 are both due 10 Nov, 15:00, and DSP-20409 ranks first because that customer has already been in touch three times.</li>
     </ol>
     <h3>Step SLAs used in this demo</h3>
     <div class="tablewrap" style="border:0; background:none"><table class="slatable">
@@ -158,7 +159,7 @@ tr:last-child td{border-bottom:0}
       <tbody>
         <tr><td>Raised</td><td>Disputes desk</td><td>First response within 1 day</td></tr>
         <tr><td>Under review</td><td>Disputes desk</td><td>Decide within 3 days, and give temporary credit if the claim is valid</td></tr>
-        <tr><td>With merchant / network</td><td>Chargebacks</td><td>Merchant reply window, about 9 days</td></tr>
+        <tr><td>With merchant / network</td><td>Chargebacks</td><td>Merchant reply window, about 18 days on Visa outside the US and Canada (varies by network)</td></tr>
         <tr><td>Credit balance refund</td><td>Payments ops</td><td>Send within 1 working day of the customer's request</td></tr>
         <tr><td>Final decision</td><td>Disputes desk</td><td>Close within 2 days of the merchant's reply</td></tr>
       </tbody>
@@ -190,7 +191,7 @@ tr:last-child td{border-bottom:0}
     {id:"DSP-20425",what:"Duplicate charge · FreshCart",amt:842,stage:"Raised",team:"Disputes desk",due:d(9,20),contacts:0},
     {id:"DSP-20398",what:"Refund not credited · StyleLane",amt:2750,stage:"With merchant / network",team:"Chargebacks",due:d(16,18),contacts:1},
     {id:"DSP-20409",what:"Annual fee reversal",amt:1499,stage:"Under review",team:"Disputes desk",due:d(10,15),contacts:3},
-    {id:"DSP-20416",what:"Credit balance refund request",amt:310,stage:"Credit balance refund",team:"Payments ops",due:d(10,12),contacts:0},
+    {id:"DSP-20416",what:"Credit balance refund request",amt:310,stage:"Credit balance refund",team:"Payments ops",due:d(10,15),contacts:0},
     {id:"DSP-20381",what:"Service not provided · FitZone",amt:4800,stage:"Final decision",team:"Disputes desk",due:d(11,12),contacts:1},
     {id:"DSP-20420",what:"Charged twice · CityCabs",amt:236,stage:"Under review",team:"Disputes desk",due:d(12,18),contacts:0},
     {id:"DSP-20372",what:"Item damaged · HomeMart",amt:7990,stage:"With merchant / network",team:"Chargebacks",due:d(13,18),contacts:2},
@@ -213,15 +214,15 @@ tr:last-child td{border-bottom:0}
   function render(){
     var rows=data.filter(function(r){return (!fs.value||r.stage===fs.value)&&(!ft.value||r.team===ft.value);});
     document.getElementById("q").innerHTML=rows.map(function(r,i){
-      return "<tr><td class=\"rank\">"+(i+1)+"</td><td><b>"+r.id+"</b><small>"+r.what+" · ₹"+r.amt.toLocaleString("en-IN")+"</small></td><td>"+r.stage+"</td><td>"+r.team+"</td><td class=\"num\">"+fmt(r.due)+"</td><td class=\"num\">"+left(r.h)+"</td><td><span class=\"st "+r.status+"\">"+LABEL[r.status]+"</span></td><td class=\"num\">"+r.contacts+"</td><td>"+r.sees+"</td></tr>";
+      return "<tr><td class=\"rank\">"+(i+1)+"</td><td><b>"+r.id+"</b><small>"+r.what+" · ₹"+r.amt.toLocaleString("en-IN")+"</small></td><td class=\"num\">"+left(r.h)+"</td><td><span class=\"st "+r.status+"\">"+LABEL[r.status]+"</span></td><td>"+r.stage+"</td><td>"+r.team+"</td><td class=\"num\">"+fmt(r.due)+"</td><td class=\"num\">"+r.contacts+"</td><td>"+r.sees+"</td></tr>";
     }).join("");
-    document.getElementById("f-count").textContent=rows.length+" of "+data.length+" open disputes";
+    document.getElementById("f-count").textContent=rows.length+" of "+data.length+" open dispute"+(data.length===1?"":"s");
     var n=function(s){return rows.filter(function(r){return r.status===s;}).length;};
     var within=rows.length?Math.round((rows.length-n("breach"))/rows.length*100):0;
     var rc=rows.length?(rows.reduce(function(a,r){return a+r.contacts;},0)/rows.length).toFixed(1):"0";
     document.getElementById("kpis").innerHTML=
-      "<div class=\"kpi\"><b>"+rows.length+"</b><span>open disputes</span></div>"+
-      "<div class=\"kpi bad\"><b>"+n("breach")+"</b><span>steps past SLA</span></div>"+
+      "<div class=\"kpi\"><b>"+rows.length+"</b><span>open dispute"+(rows.length===1?"":"s")+"</span></div>"+
+      "<div class=\"kpi bad\"><b>"+n("breach")+"</b><span>"+(n("breach")===1?"step":"steps")+" past SLA</span></div>"+
       "<div class=\"kpi\"><b>"+n("today")+"</b><span>due in the next 24 hours</span></div>"+
       "<div class=\"kpi\"><b>"+within+"%</b><span>open steps within SLA</span></div>"+
       "<div class=\"kpi\"><b>"+rc+"</b><span>customer contacts per dispute</span></div>";
