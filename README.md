@@ -91,6 +91,12 @@ Animations play once as each section scrolls into view, and switch off for visit
 
 [Download the one-page CV (PDF)](cv/Abhinav-Tarkar-CV.pdf). Its source is `cv/cv.tex`: edit it and run `pdflatex cv.tex` (or paste it into Overleaf) to regenerate.
 
+## Visits and sources
+
+- **Visits:** the home page counts each visit once per browser session, using [Abacus](https://abacus.jasoncameron.dev) (free, no sign-up). It counts the total, the day (India time) and the source. Test copies, automated browsers and browsers marked as mine are left out.
+- **Sources:** a tagged link such as `https://abhinav-tarkar.github.io/?from=linkedin` is the most reliable, because many apps hide where a click came from. Tags: `linkedin`, `cv`, `whatsapp`, `email`, `github`, `naukri`, `x`. Without a tag, the page uses the site that linked to it.
+- **Records:** [visits/](visits/) shows the counts and has the tagged links to copy. It isn't linked from the site, but it is public, and it holds only counts.
+
 ## Visitor analytics (free, optional)
 
 The home page has a ready slot for [GoatCounter](https://www.goatcounter.com) (free, no card, privacy-friendly). Sign up, then set `GOATCOUNTER_CODE` near the end of `index.html` to your site code. CV downloads are counted as their own event.

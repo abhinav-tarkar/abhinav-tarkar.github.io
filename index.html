@@ -258,7 +258,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
 <a href="cv/Abhinav-Tarkar-CV.pdf" download style="font-weight: 700; text-underline-offset: 4px; padding: 10px 0">Download CV</a>
 <a href="play/" style="font-weight: 700; text-underline-offset: 4px; padding: 10px 0">Play UPI Rush</a>
 </div>
-<p style="margin: 24px auto 0; max-width: 640px; text-align: center; font-size: 14px; line-height: 1.5">© 2026 Abhinav Kumar Tarkar. Data from public RBI and NPCI releases. Product ideas are my own and don't reflect any employer's plans. No real money, cards or snakes were used.</p>
+<p style="margin: 24px auto 0; max-width: 640px; text-align: center; font-size: 14px; line-height: 1.5">© 2026 Abhinav Kumar Tarkar. Data from public RBI and NPCI releases. Product ideas are my own and don't reflect any employer's plans. No real money, cards or snakes were used. This page counts visits and which site they came from, without cookies or names.</p>
 </div>
 </div>
 </footer>
@@ -356,6 +356,23 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
   });
 
 
+  /* ---------- where this visit came from ----------
+     A tagged link (?from=linkedin) wins, then the site that linked here.
+     The keys are listed again in visits/index.html, which shows the counts. */
+  const source = (() => {
+    const RULES = [['linkedin', /linkedin|^lnkd\.in$/], ['whatsapp', /whatsapp|^wa\.me$/], ['email', /mail|outlook|android\.gm$/], ['github', /^github$|github\.com$/], ['naukri', /naukri/], ['x', /^x$|^(www\.)?x\.com$|twitter|^t\.co$/], ['cv', /^cv$|^resume$/], ['google', /google|bing|duckduckgo|yahoo|ecosia/]];
+    const match = (x) => (RULES.find(([, re]) => re.test(x)) || ['other'])[0];
+    let kept = null; try { kept = sessionStorage.getItem('vcSource'); } catch (e) {}
+    if (kept) return kept;
+    const q = new URLSearchParams(location.search), tag = (q.get('from') || q.get('utm_source') || '').trim().toLowerCase();
+    let host = ''; try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+    const found = tag ? match(tag) : !host ? 'direct' : host === location.hostname ? 'site' : match(host);
+    try { sessionStorage.setItem('vcSource', found); } catch (e) {}
+    return found;
+  })();
+  /* Drop the tag from the address, so a copied link doesn't carry it to someone else. */
+  if (/[?&]from=/.test(location.search)) { const u = new URL(location.href); u.searchParams.delete('from'); history.replaceState(null, '', u); }
+
   /* ---------- live visitor counter (Abacus: free, no sign-up; continues the earlier count) ---------- */
   (() => {
     const API = 'https://abacus.jasoncameron.dev', NS = 'abhinav-tarkar-github-io', BASE = 41;
@@ -366,9 +383,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3p
       [...t].forEach((ch, i) => { const c = out.children[i]; if (/\d/.test(ch) && c.firstElementChild) { if (still) c.firstElementChild.style.transition = 'none'; c.firstElementChild.style.transform = `translateY(-${+ch * 1.2}em)`; } }); };
     const show = (n, bump) => { total = n; odo(n); sr.textContent = `${fmt(n)} visits to this portfolio`; if (bump && !still) { vc.classList.remove('bump'); void vc.offsetWidth; vc.classList.add('bump'); } };
     const call = (op) => fetch(`${API}/${op}/${NS}/total`, { cache: 'no-store' }).then((r) => r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject()).then((j) => +j.value || 0);
-    let first = true; try { first = sessionStorage.getItem('vcSeen') === null; } catch (e) {}
-    const onSite = location.hostname === 'abhinav-tarkar.github.io';
-    call(first && onSite ? 'hit' : 'get').then((v) => {
+    let first = true, mine = false; try { first = sessionStorage.getItem('vcSeen') === null; mine = localStorage.getItem('vcMine') === '1'; } catch (e) {}
+    /* Only real visits to the live site count: not test copies, automated browsers or my own browsers (set in visits/). */
+    const counts = first && !mine && !navigator.webdriver && location.hostname === 'abhinav-tarkar.github.io';
+    if (counts) {
+      const day = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10).replace(/-/g, ''); // India time
+      [`src-${source}`, `d${day}`].forEach((k) => fetch(`${API}/hit/${NS}/${k}`, { cache: 'no-store' }).catch(() => {}));
+    }
+    call(counts ? 'hit' : 'get').then((v) => {
       try { sessionStorage.setItem('vcSeen', '1'); } catch (e) {}
       vc.hidden = false; show(v + BASE, false);
       const onTotal = (v2) => { const n = v2 + BASE; if (total !== null && n > total) show(n, true); };

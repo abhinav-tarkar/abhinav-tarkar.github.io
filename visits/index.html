@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visit record · Abhinav Tarkar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%23ff8a4c'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23000'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap">
+<style>
+body{margin:0;font-family:Archivo,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.5;color:#000;background:#fff;font-variant-numeric:tabular-nums}
+.wrap{max-width:1000px;margin:0 auto;padding:0 clamp(20px,5vw,48px);box-sizing:border-box}
+header{background:#b5dcf5;padding:36px 0 40px}
+a{color:#000}a:hover{color:#0f3a5f}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff8a4c;outline-offset:3px}
+h1{margin:20px 0 0;font-size:clamp(56px,10vw,104px);line-height:.9;font-weight:800;font-stretch:62%}
+h2{margin:0;font-size:clamp(26px,3.6vw,36px);line-height:1.1;font-weight:800;font-stretch:75%}
+.sub{margin:14px 0 0;max-width:60ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px;padding-block:48px}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{text-align:left;font-weight:400;padding:9px 0;border-bottom:2px dotted #a9c4d9;vertical-align:middle}
+td.n{width:4.5em;text-align:right;font-weight:800}td.b{width:38%;padding-inline:14px}
+td.off{width:auto;text-align:right;color:#51606b;font-size:15px}
+.fill{display:block;height:12px;border-radius:3px;background:#0f3a5f;min-width:2px}.fill.zero{visibility:hidden}
+.note{margin:14px 0 0;font-size:15px;color:#3b4650;max-width:60ch}
+.band{background:#fff1b3;padding:44px 0}
+.links{list-style:none;margin:16px 0 0;padding:0}.links li{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:8px 0;border-top:2px dotted #8c7f45}
+.links b{flex:0 0 8.5em}.links code{flex:1 1 260px;min-width:0;font:inherit;font-size:16px;overflow-wrap:anywhere}
+button{min-height:44px;border:0;border-radius:99px;background:#000;color:#fff;font:inherit;font-size:16px;font-weight:700;padding:0 20px;cursor:pointer}
+.mine{display:flex;gap:12px;align-items:flex-start;font-weight:700;cursor:pointer}.mine input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:#0f3a5f}
+section.plain{padding-block:44px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.links b{flex:1 0 100%}.links code{flex:1 1 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="../">Back to the portfolio</a>
+<h1><span id="total">...</span> visits</h1>
+<p class="sub" id="status" role="status">Reading the counter.</p>
+</div></header>
+
+<main>
+<div class="wrap cols">
+<section>
+<h2>Where they came from</h2>
+<table><tbody id="sources"></tbody></table>
+<p class="note">“No source given” means the address was typed in, or an app hid where the click came from. Tagged links fix that.</p>
+</section>
+<section>
+<h2>Last 14 days</h2>
+<table><tbody id="days"></tbody></table>
+<p class="note">Days are in India time.</p>
+</section>
+</div>
+
+<div class="band"><div class="wrap">
+<h2>Links to share</h2>
+<p class="sub">Use the matching link in each place, so visits from there are recorded correctly.</p>
+<ul class="links" id="links"></ul>
+</div></div>
+
+<section class="plain wrap">
+<h2>Your own visits</h2>
+<p class="sub" style="margin-bottom: 14px">Tick this once in every browser you use.</p>
+<label class="mine"><input type="checkbox" id="mine"><span>Don't count visits from this browser</span></label>
+</section>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const API = 'https://abacus.jasoncameron.dev/get/abhinav-tarkar-github-io';
+  const BASE = 41;              // visits from the counter used before 8 Dec 2026
+  const SINCE = '20261222';     // first day with sources and daily counts
+  const EARLIER = ['20261208', '20261214']; // an older counter also kept these days
+  /* Same keys as in the home page. */
+  const SOURCES = { linkedin: 'LinkedIn', google: 'Google and other search', github: 'GitHub', cv: 'CV', email: 'Email', whatsapp: 'WhatsApp', naukri: 'Naukri', x: 'X', site: 'Another page on this site', other: 'Other websites', direct: 'No source given' };
+  const fmt = (n) => n.toLocaleString('en-IN');
+  const get = (k) => fetch(`${API}/${k}`, { cache: 'no-store' }).then((r) => r.status === 404 ? { value: 0 } : r.ok ? r.json() : Promise.reject(new Error(r.status))).then((j) => +j.value || 0);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const fill = (body, rows) => {
+    const max = Math.max(1, ...rows.map((r) => r[1] || 0));
+    body.replaceChildren(...rows.map(([label, n]) => {
+      const tr = el('tr'), th = el('th', '', label); th.scope = 'row'; tr.append(th);
+      if (n === null) { const td = el('td', 'off', 'Not recorded'); td.colSpan = 2; tr.append(td); return tr; }
+      const b = el('td', 'b'), bar = el('span', n ? 'fill' : 'fill zero'); bar.style.width = `${n / max * 100}%`; b.append(bar);
+      tr.append(b, el('td', 'n', fmt(n))); return tr;
+    }));
+  };
+
+  const days = Array.from({ length: 14 }, (_, i) => new Date(Date.now() + 5.5 * 3600e3 - i * 864e5).toISOString().slice(0, 10));
+  const kept = (d) => { const k = d.replace(/-/g, ''); return k >= SINCE || (k >= EARLIER[0] && k <= EARLIER[1]); };
+  const keys = Object.keys(SOURCES);
+
+  /* At most 26 reads: the counter allows 30 every 10 seconds. Reading never adds a visit. */
+  Promise.all([get('total'), Promise.all(keys.map((k) => get(`src-${k}`))), Promise.all(days.map((d) => kept(d) ? get(`d${d.replace(/-/g, '')}`) : null))]).then(([t, src, day]) => {
+    const total = t + BASE, known = src.reduce((a, b) => a + b, 0), before = Math.max(0, total - known);
+    $('total').textContent = fmt(total);
+    $('status').textContent = `Sources have been recorded since 22 December 2026, for ${fmt(known)} ${known === 1 ? 'visit' : 'visits'} so far. The other ${fmt(before)} came earlier.`;
+    fill($('sources'), keys.map((k, i) => [SOURCES[k], src[i]]).sort((a, b) => b[1] - a[1]));
+    fill($('days'), days.map((d, i) => [new Date(`${d}T00:00:00Z`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }), day[i]]));
+  }).catch(() => { $('total').textContent = '–'; $('status').textContent = "The counter didn't answer. Wait 10 seconds, then reload this page."; });
+
+  const tags = ['linkedin', 'cv', 'whatsapp', 'email', 'github', 'naukri', 'x'];
+  $('links').replaceChildren(...tags.map((k) => {
+    const url = `https://abhinav-tarkar.github.io/?from=${k}`, li = el('li'), btn = el('button', '', 'Copy'); btn.type = 'button'; btn.setAttribute('aria-label', `Copy the ${SOURCES[k]} link`);
+    btn.addEventListener('click', () => { const done = (x) => { btn.textContent = x; setTimeout(() => { btn.textContent = 'Copy'; }, 1800); }; try { navigator.clipboard.writeText(url).then(() => done('Copied'), () => done('Select it')); } catch (e) { done('Select it'); } });
+    li.append(el('b', '', SOURCES[k]), el('code', '', url), btn); return li;
+  }));
+
+  const mine = $('mine');
+  try { mine.checked = localStorage.getItem('vcMine') === '1'; } catch (e) { mine.disabled = true; }
+  mine.addEventListener('change', () => { try { mine.checked ? localStorage.setItem('vcMine', '1') : localStorage.removeItem('vcMine'); } catch (e) {} });
+})();
+</script>
+</body>
+</html>
