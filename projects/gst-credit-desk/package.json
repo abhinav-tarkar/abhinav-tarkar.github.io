@@ -1,0 +1,2 @@
+{ "name": "gst-credit-desk", "version": "1.0.0", "private": true, "description": "Reconcile a purchase register with GSTR-2B and follow up on held-back input tax credit", "license": "MIT",
+  "scripts": { "test": "node --test test/engine.test.js", "test:browser": "python3 test/e2e.py", "start": "python3 -m http.server 8080" }, "engines": { "node": ">=20" } }

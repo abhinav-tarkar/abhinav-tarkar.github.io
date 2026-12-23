@@ -1,0 +1,267 @@
+{
+ "chksum": "sample",
+ "data": {
+  "gstin": "27KVRCA0000A1Z0",
+  "rtnprd": "112026",
+  "version": "1.0",
+  "gendt": "14-12-2026",
+  "docdata": {
+   "b2b": [
+    {
+     "ctin": "27NNDCS0000A1Z9",
+     "trdnm": "NANDIVAR STEEL WORKS",
+     "supfildt": "11-12-2026",
+     "supprd": "112026",
+     "inv": [
+      {
+       "inum": "NSW/26-27/0398",
+       "typ": "R",
+       "dt": "02-11-2026",
+       "val": 1445500,
+       "txval": 1225000,
+       "igst": 0,
+       "cgst": 110250,
+       "sgst": 110250,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      }
+     ]
+    },
+    {
+     "ctin": "06KLVCR0000A1Z3",
+     "trdnm": "KELVARA LOGISTICS",
+     "supfildt": "11-12-2026",
+     "supprd": "112026",
+     "inv": [
+      {
+       "inum": "KL/NOV/91",
+       "typ": "R",
+       "dt": "21-11-2026",
+       "val": 495600,
+       "txval": 420000,
+       "igst": 75600,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      },
+      {
+       "inum": "KL/JUN/14",
+       "typ": "R",
+       "dt": "24-06-2026",
+       "val": 306800,
+       "txval": 260000,
+       "igst": 46800,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      }
+     ]
+    },
+    {
+     "ctin": "27PNGCT0000A1Z3",
+     "trdnm": "PINEGATE COMPONENTS",
+     "supfildt": "11-12-2026",
+     "supprd": "112026",
+     "inv": [
+      {
+       "inum": "PC-7714",
+       "typ": "R",
+       "dt": "17-11-2026",
+       "val": 1132800,
+       "txval": 960000,
+       "igst": 0,
+       "cgst": 86400,
+       "sgst": 86400,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      },
+      {
+       "inum": "PC-7690",
+       "typ": "R",
+       "dt": "04-11-2026",
+       "val": 365800,
+       "txval": 310000,
+       "igst": 0,
+       "cgst": 27900,
+       "sgst": 27900,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      },
+      {
+       "inum": "PC-7702",
+       "typ": "R",
+       "dt": "09-11-2026",
+       "val": 324500,
+       "txval": 275000,
+       "igst": 0,
+       "cgst": 24750,
+       "sgst": 24750,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      }
+     ]
+    },
+    {
+     "ctin": "24TMSCA0000A1ZE",
+     "trdnm": "TAMSA ELECTRICALS",
+     "supfildt": "11-12-2026",
+     "supprd": "112026",
+     "inv": [
+      {
+       "inum": "TE/2026/510",
+       "typ": "R",
+       "dt": "04-11-2026",
+       "val": 778800,
+       "txval": 660000,
+       "igst": 118800,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      },
+      {
+       "inum": "TE/2026/533",
+       "typ": "R",
+       "dt": "18-11-2026",
+       "val": 627200,
+       "txval": 540000,
+       "igst": 87200,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      }
+     ]
+    },
+    {
+     "ctin": "24VRDCH0000A1ZA",
+     "trdnm": "VIRDHAN CHEMICALS",
+     "supfildt": "11-12-2026",
+     "supprd": "112026",
+     "inv": [
+      {
+       "inum": "VC2611-07",
+       "typ": "R",
+       "dt": "07-11-2026",
+       "val": 1050200,
+       "txval": 890000,
+       "igst": 160200,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      }
+     ]
+    },
+    {
+     "ctin": "27LMRCS0000A1ZZ",
+     "trdnm": "LUMORA SUPPLIES",
+     "supfildt": "11-12-2026",
+     "supprd": "112026",
+     "inv": [
+      {
+       "inum": "LS-0091",
+       "typ": "R",
+       "dt": "05-11-2026",
+       "val": 67200,
+       "txval": 64000,
+       "igst": 0,
+       "cgst": 1600,
+       "sgst": 1600,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      },
+      {
+       "inum": "LS-0102",
+       "typ": "R",
+       "dt": "16-11-2026",
+       "val": 96760,
+       "txval": 82000,
+       "igst": 0,
+       "cgst": 7380,
+       "sgst": 7380,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      },
+      {
+       "inum": "LS-0117",
+       "typ": "R",
+       "dt": "28-11-2026",
+       "val": 55460,
+       "txval": 47000,
+       "igst": 0,
+       "cgst": 4230,
+       "sgst": 4230,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      }
+     ]
+    }
+   ],
+   "cdnr": [
+    {
+     "ctin": "24VRDCH0000A1ZA",
+     "trdnm": "VIRDHAN CHEMICALS",
+     "supfildt": "11-12-2026",
+     "supprd": "112026",
+     "nt": [
+      {
+       "ntnum": "CN-0044",
+       "typ": "C",
+       "suptyp": "R",
+       "dt": "24-11-2026",
+       "val": 88500,
+       "txval": 75000,
+       "igst": 13500,
+       "cgst": 0,
+       "sgst": 0,
+       "cess": 0,
+       "pos": "27",
+       "rev": "N",
+       "itcavl": "Y",
+       "rsn": ""
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

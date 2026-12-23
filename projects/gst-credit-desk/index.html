@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>GST credit desk</title>
+<meta name="claude:search" content="A working GST reconciliation tool. It reads a purchase register and GSTR-2B files, validates GSTINs, matches invoices, shows how much input tax credit to claim or hold, and manages supplier follow-up with exports. A guided demo explains each step with sample data and public figures. White and cobalt blue finance workspace, similar to reconciliation or accounts payable software.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<header class="band" style="padding-bottom:12px"><div class="in top"><div><h1>GST credit desk</h1><p class="mute">Find the credit you can claim, the credit that is held back, and what to do about it.</p></div><div class="row"><button id="play" class="main">Play the demo</button><button data-go="files">Use my files</button></div></div></header>
+<nav aria-label="Main"><button data-go="overview">Overview</button><button data-go="suppliers">Suppliers</button><button data-go="checks">Checks</button><button data-go="files">Files and export</button><button data-go="about">Why it helps</button></nav>
+<div class="note" id="banner"></div>
+<main id="view" tabindex="-1" style="outline:0"><section class="band"><div class="in"><p>Loading the workspace.</p></div></section></main>
+<footer class="band mute"><div class="in">Decision support, not tax advice. A qualified person should review the result before filing. Independent project, not affiliated with GSTN or any software company.</div></footer>
+<dialog id="dlg" aria-label="Invoice details"></dialog>
+<section id="tour" aria-label="Guided demo" hidden></section><div id="toast" role="status" hidden></div>
+<script src="js/rules.js"></script><script src="js/engine.js"></script><script src="js/sample.js"></script><script src="js/files.js"></script><script src="js/about.js"></script><script src="js/app.js"></script>
+</body></html>
