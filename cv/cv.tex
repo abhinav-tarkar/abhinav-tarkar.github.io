@@ -4,66 +4,77 @@
 \usepackage[utf8]{inputenc}
 \input{glyphtounicode}\pdfgentounicode=1
 \usepackage{lmodern,textcomp,microtype,xcolor,enumitem}
-\usepackage[a4paper,left=14mm,right=14mm,top=9.5mm,bottom=8mm]{geometry}
+\usepackage[a4paper,left=11mm,right=11mm,top=7mm,bottom=6mm]{geometry}
 \usepackage[hidelinks,pdftitle={Abhinav Kumar Tarkar - CV},pdfauthor={Abhinav Kumar Tarkar}]{hyperref}
 \definecolor{head}{HTML}{2E5077}
 \pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
-\newcommand{\size}{\fontsize{10.5}{12.3}\selectfont}
-\newcommand{\head}[1]{\vspace{5.6pt}{\fontsize{11.5}{13}\selectfont\bfseries\color{head}#1}\par\vspace{-9.5pt}{\color{head}\rule{\linewidth}{0.8pt}}\par\vspace{0.6pt}}
+\newcommand{\size}{\fontsize{9.2}{10.7}\selectfont}
+\newcommand{\head}[1]{\vspace{4.2pt}{\fontsize{10.4}{12}\selectfont\bfseries\color{head}#1}\par\vspace{-9.5pt}{\color{head}\rule{\linewidth}{0.8pt}}\par\vspace{0.6pt}}
 \newcommand{\entry}[4]{\vspace{1.8pt}\textbf{#1}\hfill\textbf{#2}\par\textit{#3}\hfill\textit{#4}\par}
 \setlist[itemize]{leftmargin=11pt,labelsep=5pt,topsep=1pt,itemsep=0.2pt,parsep=0pt,partopsep=0pt,label={\raisebox{0.9pt}{\fontsize{7}{7}\selectfont\textbullet}}}
 \newcommand{\sep}{~~|~~}
 \begin{document}\size
 \begin{center}
-{\fontsize{19}{21}\selectfont\bfseries Abhinav Kumar Tarkar}\\[2.5pt]
+{\fontsize{17}{19}\selectfont\bfseries Abhinav Kumar Tarkar}\\[1.5pt]
+{\fontsize{9.8}{11}\selectfont Product Analyst \textperiodcentered{} Associate Product Manager \sep Cards, Lending \& Payments}\\[2.5pt]
 \href{mailto:abhinavspambox@gmail.com}{abhinavspambox@gmail.com}\sep\href{https://www.linkedin.com/in/abhinavtarkar/}{linkedin.com/in/abhinavtarkar}\sep\href{https://github.com/abhinav-tarkar}{github.com/abhinav-tarkar}\\
 Noida (Delhi NCR), India\sep\href{https://abhinav-tarkar.github.io/?from=cv}{abhinav-tarkar.github.io}
 \end{center}\vspace{-5pt}
 
 \head{Summary}
-Product-focused professional with credit-card EMI operations experience at Axis Bank, payments case studies, PRDs and an A/B test built on RBI and NPCI data, and a live GST compliance app. Skilled in SQL, Python, advanced Excel and experiment analysis. Seeking Associate Product Manager, Product Analyst and Product Operations roles in fintech and payments. Available immediately; open to Mumbai, Bengaluru or remote work.
-
-\head{Experience}
-\entry{Axis Bank}{Feb 2026 -- Jun 2026}{Assistant Manager, Retail Operations}{}
-\begin{itemize}
-\item Handled about 50 client calls a day on credit-card Loan-on-Product (EMI) requests, processing cases in CRM within SLA.
-\item Partnered with cross-functional credit, operations and service teams to resolve exceptions and improve compliance.
-\item Built MIS reports and leadership dashboards in advanced Excel to track case volumes, TAT and SLA adherence.
-\end{itemize}
-\entry{Career break}{Jul 2024 -- Jan 2026}{Family and health reasons; upskilled in product management, SQL and data analysis}{}
-\entry{iEnergizer}{Apr 2022 -- Jun 2024}{Customer Care Executive}{}
-\begin{itemize}
-\item Handled 500+ customer tickets and calls a month in Zendesk with a 98\% average quality-audit score.
-\item Reduced average response time by 30\% by re-prioritising the case queue and rebalancing workload across channels.
-\item Resolved cross-team escalations end to end; recognised as a top CSAT performer.
-\end{itemize}
-
-\head{Projects}
-\entry{Payments product work}{2026}{Public RBI and NPCI data, SQL, Python, SQLite, PRDs}{}
-\begin{itemize}
-\item \textbf{Credit Line on UPI:} Case study, two PRDs, six wireframes and an editable pilot P\&L on why credit lines carry only 1--2\% of credit on UPI; recommended an EMI-first line for salaried customers without a card.
-\item \textbf{Complaint Radar:} Analysed a 20\% rise in RBI Ombudsman credit-card complaints in FY25; scoped an in-app dispute tracker with a clickable prototype, an ops queue ranked by SLA risk and a usability test plan.
-\item \textbf{Card Pulse:} Showed cards outstanding grew 7.4\% while monthly spend per card fell 5\% (Jan--Sep 2026); designed a 90-day activation journey with a north-star metric and guardrails.
-\item \textbf{Activation Lab:} A/B tested Card Pulse's top fix, a first-spend nudge, on 19,900 synthetic cardholders with a pre-set sample size, sample-ratio check and late-payment guardrail: +5.8 pts first-month activation (95\% CI +3.9 to +7.8).
-\item \textbf{UPI \texttimes{} Credit and SQL Workbench:} Found UPI moves about 14\texttimes{} the value of card spend each month and proposed a ``credit on QR'' RuPay card; modelled the data in SQLite with joins, CTEs and window functions.
-\end{itemize}
-\entry{Expert Copilot --- GST compliance app}{Live}{Next.js, TypeScript, Cloudflare}{}
-\begin{itemize}
-\item Small firms pay experts for routine GST invoice, rental and insurance claim checks; built a copilot that lets a junior accountant do them with an expert checklist.
-\item Used fixed rules, not AI, for tax logic (GSTIN checks, IGST vs CGST + SGST) so every result is auditable; AI only drafts, with citations verified and personal data redacted.
-\item Kept running cost at zero by chaining free AI tiers (Gemini, Groq, OpenRouter) with an offline demo mode.
-\end{itemize}
-\entry{Munshi CRM --- open-source sales CRM}{2026}{Node.js, SQLite, REST API}{}
-\begin{itemize}
-\item Built a free CRM that turns every website signup into a scored lead and tracks it to a won deal; follow-ups stop on a reply, unsubscribe or sale, and planned paid tiers were dropped so small teams could adopt it.
-\end{itemize}
+Credit card operations specialist moving into product analytics. Ran card EMI processing and the exception queue at Axis Bank, after cutting average customer response time 30\% at iEnergizer. Four published case studies on RBI and NPCI data turn that domain knowledge into product decisions, including a randomised A/B test with a pre-registered sample size and guardrail. Noida-based, open to relocating, available immediately.
 
 \head{Skills}
-\textbf{Product:} Product management, product discovery, user research, customer journey mapping, PRDs, user stories, RICE prioritisation, prototyping, usability testing\par
-\textbf{Analytics:} SQL, Python, A/B testing, advanced Excel, data analysis, dashboards, KPI and funnel metrics\par
-\textbf{Domain:} Credit-card lifecycle, Loan-on-Product (EMI), UPI payments, RBI compliance, GST\par
-\textbf{Tools and business:} Zendesk, CRM systems, AI-assisted development, stakeholder management, SLAs, customer experience. \textbf{Languages:} English, Hindi
+\textbf{Analytics:} SQL (joins, CTEs, window functions) \textperiodcentered{} Python for analysis \textperiodcentered{} Advanced Excel \textperiodcentered{} funnel and cohort analysis \textperiodcentered{} dashboards and MIS\par
+\textbf{Experimentation:} A/B test design \textperiodcentered{} sample sizing \textperiodcentered{} primary metrics and guardrails \textperiodcentered{} z-test, Welch's test, confidence intervals\par
+\textbf{Product:} PRDs and user stories \textperiodcentered{} RICE prioritisation \textperiodcentered{} prototyping \textperiodcentered{} usability testing \textperiodcentered{} success metrics\par
+\textbf{Business Analysis:} Requirements gathering \textperiodcentered{} BRD / FRD \textperiodcentered{} process mapping \textperiodcentered{} gap analysis \textperiodcentered{} UAT \textperiodcentered{} stakeholder management\par
+\textbf{Domain:} Credit cards and EMI lending \textperiodcentered{} repayments and collections \textperiodcentered{} UPI and payments \textperiodcentered{} disputes and chargebacks \textperiodcentered{} RBI compliance\par
+\textbf{Tools:} SQLite \textperiodcentered{} Excel \textperiodcentered{} Zendesk \textperiodcentered{} Notion \textperiodcentered{} GitHub \textperiodcentered{} Claude and Julius AI, used daily for queries, analysis and automation
+
+\head{Product \& Analytics Case Studies \hfill \normalfont\itshape Self-directed \textperiodcentered{} 2026}
+\entry{Activation Lab: First-Spend Nudge A/B Test}{}{\href{https://abhinav-tarkar.github.io/projects/activation-lab/}{live case study}}{}
+\begin{itemize}
+\item Designed and ran a randomised A/B test on \textasciitilde{}19,900 synthetic cardholders (50/50 split) to test whether a first-spend nudge within 7 days of card delivery lifts activation.
+\item Built the issued-to-habit funnel and monthly cohort retention in SQL (SQLite); sample size fixed up front, with first spend within 30 days as the primary metric and first-bill late payments as a 0.5-point guardrail.
+\item Ran the z-test, Welch's test and guardrail interval in Python, with a sample-ratio check and a known-answer check: the estimate's confidence interval recovered the +4-point effect built into the data, validating the pipeline before any result was read. The method transfers directly to live activation work.
+\end{itemize}
+\entry{Card Pulse: Credit Card Activation Plan}{}{\href{https://abhinav-tarkar.github.io/projects/card-pulse/}{live dashboard}}{}
+\begin{itemize}
+\item Wrote a 90-day activation plan for new cardholders and ranked four candidate features with RICE, setting spend per card in the first 90 days as the success metric and delinquency and complaints as guardrails.
+\item Built the case from nine months of RBI card data: circulation up 7.4\% (116.7 mn to 125.3 mn) while spend per card fell from Rs~17,145 to Rs~16,281 --- growth in cards, not in usage.
+\end{itemize}
+\entry{Complaint Radar: Card Dispute Tracker}{}{\href{https://abhinav-tarkar.github.io/projects/complaint-radar/}{clickable prototype}}{}
+\begin{itemize}
+\item Mapped the card dispute journey stage by stage and built a working prototype: live case status, SLA countdowns and automatic refund of leftover credit balances, with a 5-task usability test plan.
+\item Started from the escalation pattern seen on the floor at Axis Bank, and sized it against RBI Ombudsman data: 50,811 credit card complaints in FY2024--25, up 20\%.
+\end{itemize}
+\entry{UPI $\times$ Credit: Credit Cards on UPI QR}{}{\href{https://abhinav-tarkar.github.io/projects/upi-credit/}{live case study}}{}
+\begin{itemize}
+\item Proposed a virtual RuPay companion card sharing the main card's limit, so a premium cardholder can pay at any QR code; worked the MDR economics through to why the return has to come from engagement and retention, not interchange.
+\item Planned a fake-door test and 8 customer interviews to check demand before any build, against a market where UPI handled 25.47 bn transactions in Oct 2026 but only RuPay credit cards reach it.
+\end{itemize}
+
+\head{Experience}
+\entry{Assistant Manager, Retail Operations}{Feb 2026 -- Jun 2026}{Axis Bank --- Credit cards: EMI (Loan-on-Product) processing, exception handling and MIS}{}
+\begin{itemize}
+\item Processed and validated Loan-on-Product (EMI) requests on credit cards within SLA, alongside up to 50 client calls a day (around 1,000 a month) on EMI requests and queries, within quality benchmarks.
+\item Owned the exception queue: cases that fell outside the standard flow, resolved with the credit and operations teams.
+\item Analysed operations data in Advanced Excel to locate the stages where cases stalled, and proposed the resulting workflow changes to the team leads.
+\item Built the recurring financial and performance reporting that leadership used to track team output and turnaround time (TAT).
+\item Applied RBI and internal compliance rules case by case and kept CRM records audit-ready.
+\end{itemize}
+\entry{Customer Care Executive}{Apr 2022 -- Jun 2024}{iEnergizer --- Outsourced customer support for an American multinational}{}
+\begin{itemize}
+\item Cut average customer response time by 30\% by reworking query priorities and channel allocation.
+\item Resolved 500+ customer queries a month across inbound and outbound calls, email and chat, with a 98\% quality score.
+\item Escalated 70--80 high-priority cases a week to technical, billing and operations teams with clear case notes, within SLA.
+\item Spotted recurring customer pain points and process gaps, and fed them back to team leads to improve processes.
+\item Mentored 7--8 associates on onboarding, process training and quality monitoring; ranked among top performers on CSAT.
+\end{itemize}
 
 \head{Education}
-\entry{GLA University, Mathura}{2020}{Bachelor of Technology (B.Tech), Mechanical Engineering}{}
+\entry{B.Tech, Mechanical Engineering}{2020}{GLA University, Mathura}{}
+\vspace{2pt}
+\textbf{Languages:} English, Hindi\sep\textbf{Notice period:} immediate joiner (0 days)
 \end{document}
