@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Activation Lab</title>
-<meta name="description" content="A product analyst project on synthetic card data: activation funnel, monthly cohorts and an A/B test of a first-spend nudge, in SQL and Python.">
+<meta name="description" content="A product analyst project on synthetic card data: activation funnel, monthly cohorts and an A/B test of a first-spend nudge, built in SQL and SQLite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -146,7 +146,7 @@ pre{overflow-x:auto; font:400 .8rem/1.5 var(--f-mono); margin:var(--s3) 0 0; whi
   <header class="phead">
     <div class="eyebrow">Product analytics · A/B test · synthetic data</div>
     <h1>Did the first-spend nudge work? An activation funnel, cohorts and an A/B test</h1>
-    <p class="lede">Card Pulse found that new cards go unused. Its top-ranked fix was a first-spend nudge in the first week. This project shows how I'd measure that fix as a product analyst: the funnel, monthly cohorts, and a properly run A/B test with a guardrail, all in SQL and Python.</p>
+    <p class="lede">Card Pulse found that new cards go unused. Its top-ranked fix was a first-spend nudge in the first week. This project shows how I'd measure that fix as a product analyst: the funnel, monthly cohorts, and a properly run A/B test with a guardrail.</p>
     <p><span class="synth">Synthetic data</span> <span class="muted">About 19,900 made-up cardholders from a script with a fixed seed. No real customer or bank data. The test has a known true effect built in, so the analysis can be checked against it.</span></p>
   </header>
 
@@ -196,7 +196,7 @@ pre{overflow-x:auto; font:400 .8rem/1.5 var(--f-mono); margin:var(--s3) 0 0; whi
     </ul>
 
     <h2>The SQL</h2>
-    <p>Every number on this page comes from SQL run on SQLite, with Python adding the statistics. The test query:</p>
+    <p>Every number on this page comes from SQL run on SQLite. I specified the statistics and directed Claude and Julius AI to write and run them. The test query:</p>
     <details><summary>A/B test query</summary><pre id="sql-ab"></pre></details>
     <details><summary>Cohort retention query</summary><pre id="sql-cohort"></pre></details>
 
