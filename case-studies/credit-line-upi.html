@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Credit Line on UPI Case Study and PRDs</title>
-<meta name="description" content="Why Credit Line on UPI stalled, what a bank should build instead, and two PRDs for activation and EMI repayment.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Credit Line on UPI: why it stalled, and what a bank should build instead">
-<meta property="og:description" content="Case study and two PRDs by Abhinav Tarkar: why credit lines carry only 1-2% of credit on UPI, and an EMI-first product a bank should build.">
+<meta property="og:title" content="Credit Line on UPI Case Study and PRDs">
+<meta property="og:description" content="Why Credit Line on UPI stalled, what a bank should build instead, and two PRDs for activation and EMI repayment.">
 <meta property="og:url" content="https://abhinav-tarkar.github.io/case-studies/credit-line-upi.html">
-<meta property="og:image" content="https://abhinav-tarkar.github.io/assets/shots/credit-line-upi.jpg">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="800">
+<meta property="og:image" content="https://abhinav-tarkar.github.io/docs/og/credit-line-upi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://abhinav-tarkar.github.io/assets/shots/credit-line-upi.jpg">
+<meta name="twitter:image" content="https://abhinav-tarkar.github.io/docs/og/credit-line-upi.jpg">
+<meta name="description" content="Why Credit Line on UPI stalled, what a bank should build instead, and two PRDs for activation and EMI repayment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -181,6 +181,23 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   <h1>Credit Line on UPI: why it stalled, and what a bank should build instead</h1>
   <p class="lede">RBI lets banks attach a pre-approved loan to a customer's UPI ID. Three years on, it carries a sliver of credit on UPI. What should a bank PM do with it?</p>
 </header>
+<style>
+.sum{display:grid;gap:var(--s3);margin-top:var(--s5);padding:var(--s5);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);scroll-margin-top:16px}
+.sum h2{margin:0;font-size:1.35rem}
+.sum dl{margin:0;display:grid;grid-template-columns:minmax(9rem,auto) minmax(0,1fr);gap:var(--s2) var(--s5)}
+.sum dt{font-weight:600}.sum dd{margin:0;max-width:68ch}
+@media (max-width:640px){.sum dl{grid-template-columns:minmax(0,1fr);gap:0}.sum dd{margin-bottom:var(--s3)}}
+</style>
+<section class="sum" id="summary" aria-label="One-minute summary">
+<h2>In one minute</h2>
+<dl>
+<dt>Problem</dt><dd>Banks can lend through a customer's UPI ID, but these credit lines are only 1–2% of credit on UPI. Customers don't know what they are or what they cost.</dd>
+<dt>Constraint</dt><dd>Interchange isn't settled, bureau reporting is unclear, and the product sits between card rules and loan rules.</dd>
+<dt>Insight</dt><dd>RuPay cards already win when a credit line copies a card. The opening is customers who don't have one. On my assumptions, the pilot roughly breaks even in year 1, and credit losses and the EMI share decide it.</dd>
+<dt>Trade-off</dt><dd>I give up fast reach through UPI apps to lend only to customers the bank already knows, at a risk it can price.</dd>
+<dt>What I'd change</dt><dd>I wrote two PRDs before talking to a customer. Next time I'd run the 10 interviews first.</dd>
+</dl>
+</section>
 <div class="prose">
   <p class="answer"><b>My answer:</b> stop selling it as a card without plastic. Launch an EMI-first credit line for the bank's own salaried customers who have no credit card, and make repayment automatic.</p>
 
@@ -425,6 +442,20 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
       </tbody>
     </table></div>
   </div>
+
+  <h2 id="next">Trade-offs and next iteration</h2>
+  <ul>
+    <li><b>EMI-first, not pay-later.</b> Revenue is clearer, but collections must work from day one.</li>
+    <li><b>Own salaried customers only.</b> Lending is safer, but it leaves out people the bank doesn't know yet, including many who need credit most.</li>
+    <li><b>Bank account stays the default.</b> Fewer people pay from credit by mistake, but usage grows more slowly.</li>
+  </ul>
+  <h3>What I'd do next</h3>
+  <ol>
+    <li>Interview 10 salaried customers without a card about mid-month shortfalls.</li>
+    <li>Test the key fact statement with 5 people: can they state the monthly EMI and the total cost?</li>
+    <li>Agree a loss limit and bureau reporting with risk and compliance, then run the 6-month pilot.</li>
+  </ol>
+  <p><b>I'd stop if</b> expected losses pass about 4.6% of drawn balances, where the pilot stops breaking even on my assumptions, or if interviews show that a RuPay card on UPI already does this job.</p>
 
   <h2>Risks and discovery plan</h2>
   <div class="tablewrap"><table>

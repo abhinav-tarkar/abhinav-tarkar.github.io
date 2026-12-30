@@ -1,9 +1,9 @@
 # Abhinav Tarkar · Product Portfolio
 
-Portfolio website of **Abhinav Kumar Tarkar**, aspiring Product Manager in payments and cards (Noida, India).
+Portfolio website of **Abhinav Kumar Tarkar**: Associate Product Manager and Product Analyst roles in payments and cards. Noida / Delhi NCR, open to hybrid, remote or relocating.
 Banking operations at Axis Bank (credit-card Loan-on-Product processing) and customer experience at iEnergizer, turned into data-led product work.
 
-**Live site:** https://abhinav-tarkar.github.io/
+**Live site:** https://abhinav-tarkar.github.io/ · **2-minute tour:** [Credit Line on UPI](https://abhinav-tarkar.github.io/case-studies/credit-line-upi.html#summary), then [Card Pulse](https://abhinav-tarkar.github.io/card-pulse/#summary)
 
 ![Portfolio home page](docs/screenshot.webp)
 
@@ -33,14 +33,14 @@ Card Pulse and Complaint Radar live in their own repositories, with redirects fr
 ### Open source
 
 - [OpenFlow](projects/openflow/): free, open-source voice typing for any app. Hold a key, speak, and clean text appears at the cursor; select text to edit it by voice. Self-hosted open-source models (Whisper, Qwen2.5 on vLLM), no paid APIs, designed for 200 people dictating at once, with a load-test script to measure it on your own hardware. [Interactive demo](projects/openflow/demo.html); code at [abhinav-tarkar/openflow](https://github.com/abhinav-tarkar/openflow).
-- [OpenPage Studio](projects/openpage-studio/): a free, open-source website builder. Click-to-edit sections, one theme for the whole site, free AI writing help (Ollama, in-browser models, Gemini or OpenRouter free tiers) and a contrast and SEO check, then export clean HTML/CSS to host for free on GitHub Pages, Cloudflare or Netlify. No account, no paywall. [Open the builder](projects/openpage-studio/app/); code at [abhinav-tarkar/openpage-studio](https://github.com/abhinav-tarkar/openpage-studio).
+- [OpenPage Studio](projects/openpage-studio/): a free, open-source website builder. Click-to-edit sections, one theme for the whole site, free AI writing help (Ollama, in-browser models, Gemini or OpenRouter free tiers) and a contrast and SEO check, then export clean HTML/CSS to host for free on GitHub Pages, Cloudflare or Netlify. No account, no paywall. [Open the builder](https://abhinav-tarkar.github.io/openpage-studio/); code at [abhinav-tarkar/openpage-studio](https://github.com/abhinav-tarkar/openpage-studio).
 - [Munshi CRM](products/munshi-crm/): a free, open-source sales CRM I designed and built. It captures every website signup as a lead, follows up automatically and tracks deals to the end. Demo video on the page; code at [abhinav-tarkar/munshi-crm](https://github.com/abhinav-tarkar/munshi-crm).
 
-### In development
+### Prototype and side builds
 
-Built and tested, not deployed yet:
+Built and tested, not deployed. OpenPay is a prototype on simulated banks; Buy Me a Tofu is a side build. OpenFlow, listed above, is an experiment.
 
-- **OpenPay** (early stage): a free, open-source (MIT) payment gateway, in its initial build phase. Drop-in `checkout.js` for UPI, cards with 3-D Secure and NetBanking against a built-in bank simulator, a double-entry append-only ledger, idempotent APIs, signed webhooks with retries, T+1 settlements and a Next.js merchant dashboard; 16 end-to-end tests, no paid services. All payments are simulated; the project page explains where the RBI license line sits and the license-free orchestration path. [Project page](projects/openpay/); code at [abhinav-tarkar/openpay](https://github.com/abhinav-tarkar/openpay). Features, hardening and a public demo come next.
+- **OpenPay** (prototype, in development): a free, open-source (MIT) payment gateway, in its initial build phase. Drop-in `checkout.js` for UPI, cards with 3-D Secure and NetBanking against a built-in bank simulator, a double-entry append-only ledger, idempotent APIs, signed webhooks with retries, T+1 settlements and a Next.js merchant dashboard; 16 end-to-end tests, no paid services. All payments are simulated; the project page explains where the RBI license line sits and the license-free orchestration path. [Project page](projects/openpay/); code at [abhinav-tarkar/openpay](https://github.com/abhinav-tarkar/openpay). Features, hardening and a public demo come next.
 - **Buy Me a Tofu**: a free, open-source (MIT), India-first way for creators to receive support by UPI, cards or netbanking with no platform fee; money goes straight to the creator's own Razorpay account or UPI ID. 18 languages. Code at [abhinav-tarkar/buy-me-a-tofu](https://github.com/abhinav-tarkar/buy-me-a-tofu); launch pending a production database and payment setup.
 
 ## Product sites
@@ -75,13 +75,13 @@ These projects also live in their own repositories: [openpay](https://github.com
 
 ## Website features
 
-The home page is one HTML file with no framework and no build step. Each section is an object from the world of cards and payments:
+The home page is one HTML file with no framework and no build step. It has three parts, so a recruiter can scan it quickly:
 
-- **Card machine:** prints a receipt about me. Press a key or tap the card for another.
-- **Card piles:** the Card Pulse chart, where one card is about ₹1,000 of monthly spend per credit card.
-- **Snakes and ladders:** a playable card dispute, to explain Complaint Radar.
-- **QR stand:** a working code that opens the Credit Line on UPI case study. 2% of its dark squares are orange, to show the 1–2% share.
-- **Wallet, instalment plan and cheque:** other projects, career and contact.
+1. **Who and what:** target roles, location, availability, CV, contact and a 2-minute tour.
+2. **Featured payments work:** three case studies with problem, insight and decision, then a note on which data is public, synthetic, simulated or assumed.
+3. **Everything else:** products, prototypes and side builds, each with its status.
+
+The card machine prints a receipt about me, one card in the Card Pulse chart is about ₹1,000 of monthly spend, and the QR code really opens the case study. The snakes and ladders game about disputes is at [play/disputes/](play/disputes/).
 
 Animations play once as each section scrolls into view, and switch off for visitors who prefer reduced motion. The page still reads in full without JavaScript. Fonts: Archivo and Homemade Apple, from Google Fonts. Hosted free on GitHub Pages.
 
@@ -118,7 +118,7 @@ projects/upi-credit/           dashboard, data and analysis
 projects/<moved project>/      small redirect pages that keep old links working
 sql/                           query results (code is in the sql-workbench repository)
 case-studies/                  credit-line-upi.html, cred.html, amex-india.html
-products/                      one full site per major product
+products/                      one full site per major product, with its status
 datapath/                      DataPath, the data analyst course
 play/                          UPI Rush game
 cv/                            CV (PDF) and its LaTeX source
