@@ -2,7 +2,37 @@
 const SQLJS_URL = new URL('vendor/', location.href).href;   // sql.js 1.10.3 (MIT), shipped with the course
 const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 function loadScript(src){ return new Promise((res,rej)=>{ if([...document.scripts].some(s=>s.src===src)) return res(); const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=()=>rej(new Error('Could not load '+src)); document.head.appendChild(s); }); }
-async function needShop(){ if(typeof SHOP==='undefined') await loadScript(new URL('js/shop.js', location.href).href); }
+/* ShopSmart tables come from data/shop/*.csv, and only when a learner opens a lab. */
+const SHOP_TABLES=['customers','products','orders','order_items','sessions'];
+let SHOP=null, shopLoading=null;
+function parseCsv(text){
+  const rows=[]; let row=[], cell='', quoted=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){ if(c!=='"') cell+=c; else if(text[i+1]==='"'){ cell+='"'; i++; } else quoted=false; }
+    else if(c==='"') quoted=true;
+    else if(c===','){ row.push(cell); cell=''; }
+    else if(c==='\n'){ row.push(cell); rows.push(row); row=[]; cell=''; }
+    else if(c!=='\r') cell+=c;
+  }
+  if(cell!==''||row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+function csvTable(text){
+  const [cols,...raw]=parseCsv(text);
+  const numeric=cols.map((_,i)=>raw.some(r=>r[i]!=='')&&raw.every(r=>r[i]===''||/^-?\d+(\.\d+)?$/.test(r[i])));
+  return {cols, rows:raw.map(r=>r.map((v,i)=>v===''?null:numeric[i]?Number(v):v))};
+}
+async function needShop(){
+  if(SHOP) return;
+  shopLoading = shopLoading || Promise.all(SHOP_TABLES.map(async name=>{
+    const res=await fetch(new URL('data/shop/'+name+'.csv', location.href));
+    if(!res.ok) throw new Error('Could not load '+name+'.csv');
+    return [name, csvTable(await res.text())];
+  }));
+  try{ SHOP=Object.fromEntries(await shopLoading); }
+  catch(e){ shopLoading=null; throw new Error('The practice data could not be loaded. Check your connection and try again.'); }
+}
 
 const REV = 'i.quantity * i.unit_price';
 const SQL_CH = [

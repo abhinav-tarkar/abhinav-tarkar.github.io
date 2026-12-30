@@ -1,6 +1,6 @@
 # Activation Lab: did the first-spend nudge work?
 
-A product analyst project on **synthetic data** (no real customers or bank figures). It measures the top-ranked fix from [Card Pulse](../card-pulse/): a first-spend nudge for new credit cardholders.
+A product analyst project on **synthetic data** (no real customers or bank figures). It measures the top-ranked fix from [Card Pulse](https://abhinav-tarkar.github.io/card-pulse/): a first-spend nudge for new credit cardholders.
 
 - **Funnel:** issued → first spend in 30 days → 3+ spends in month 1 → active in month 3, plus activation by sales channel.
 - **Cohorts:** share of each month's new cards active 1–6 months later.
