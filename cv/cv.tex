@@ -5,71 +5,73 @@
 \input{glyphtounicode}\pdfgentounicode=1
 \usepackage{lmodern,textcomp,microtype,xcolor,enumitem}
 \usepackage[a4paper,left=11mm,right=11mm,top=7mm,bottom=6mm]{geometry}
-\usepackage[hidelinks,pdftitle={Abhinav Kumar Tarkar - CV},pdfauthor={Abhinav Kumar Tarkar}]{hyperref}
-\definecolor{head}{HTML}{2E5077}
+\usepackage[colorlinks=true,allcolors=link,pdftitle={Abhinav Kumar Tarkar - CV},pdfauthor={Abhinav Kumar Tarkar}]{hyperref}
+\definecolor{head}{HTML}{2E5077}\definecolor{link}{HTML}{0B57D0}
 \pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
-\newcommand{\size}{\fontsize{9.2}{10.7}\selectfont}
-\newcommand{\head}[1]{\vspace{4.2pt}{\fontsize{10.4}{12}\selectfont\bfseries\color{head}#1}\par\vspace{-9.5pt}{\color{head}\rule{\linewidth}{0.8pt}}\par\vspace{0.6pt}}
-\newcommand{\entry}[4]{\vspace{1.8pt}\textbf{#1}\hfill\textbf{#2}\par\textit{#3}\hfill\textit{#4}\par}
+\newcommand{\size}{\fontsize{9.2}{11.2}\selectfont}
+\newcommand{\head}[1]{\vspace{5.5pt}{\fontsize{10.4}{12}\selectfont\bfseries\color{head}#1}\par\vspace{-7.6pt}{\color{head}\rule{\linewidth}{0.8pt}}\par\vspace{0.6pt}}
+\newcommand{\entry}[4]{\vspace{3pt}\textbf{#1}\hfill\textbf{#2}\par\textit{#3}\hfill\textit{#4}\par}
+\newcommand{\project}[2]{\vspace{3pt}\textbf{#1}\sep\textit{#2}\par}
 \setlist[itemize]{leftmargin=11pt,labelsep=5pt,topsep=1pt,itemsep=0.2pt,parsep=0pt,partopsep=0pt,label={\raisebox{0.9pt}{\fontsize{7}{7}\selectfont\textbullet}}}
 \newcommand{\sep}{~~|~~}
 \begin{document}\size
 \begin{center}
 {\fontsize{17}{19}\selectfont\bfseries Abhinav Kumar Tarkar}\\[1.5pt]
 {\fontsize{9.8}{11}\selectfont Associate Product Manager \textperiodcentered{} Product Analyst \sep Cards, Lending \& Payments}\\[2.5pt]
-\href{mailto:abhinavspambox@gmail.com}{abhinavspambox@gmail.com}\sep\href{https://www.linkedin.com/in/abhinavtarkar/}{linkedin.com/in/abhinavtarkar}\sep\href{https://github.com/abhinav-tarkar}{github.com/abhinav-tarkar}\\
+\href{mailto:abhinavspambox@gmail.com}{abhinavspambox@gmail.com}\sep\href{tel:+919997763028}{+91 9997763028}\sep\href{https://www.linkedin.com/in/abhinavtarkar/}{linkedin.com/in/abhinavtarkar}\sep\href{https://github.com/abhinav-tarkar}{github.com/abhinav-tarkar}\\
 Noida (Delhi NCR), India\sep\href{https://abhinav-tarkar.github.io/?from=cv}{abhinav-tarkar.github.io}
 \end{center}\vspace{-5pt}
 
 \head{Summary}
-Credit card operations specialist moving into product management and analytics. Ran card EMI processing and the exception queue at Axis Bank, after cutting average customer response time 30\% at iEnergizer. Five published case studies turn that domain knowledge into product decisions: four on public RBI and NPCI data, and an A/B test on synthetic data. Based in Noida (Delhi NCR), open to hybrid, remote or relocating, available immediately.
+Credit card operations specialist moving into product management and analytics. Ran card EMI processing and the exception queue at Axis Bank, after cutting average customer response time 30\% at iEnergizer. Five published case studies turn that domain knowledge into product decisions: four on RBI and NPCI data, with PRDs and P\&L modelling, plus a randomised A/B test on synthetic data with a pre-set sample size and guardrail. Noida-based, open to hybrid, remote or relocating, available immediately.
 
 \head{Skills}
-\textbf{Analytics:} SQL \textperiodcentered{} Advanced Excel \textperiodcentered{} funnel and cohort analysis \textperiodcentered{} dashboards and MIS\par
-\textbf{Experimentation:} A/B test design \textperiodcentered{} sample sizing \textperiodcentered{} primary metrics and guardrails \textperiodcentered{} z-test, Welch's test, confidence intervals\par
-\textbf{Product:} PRDs and user stories \textperiodcentered{} RICE prioritisation \textperiodcentered{} prototyping \textperiodcentered{} usability testing \textperiodcentered{} success metrics\par
-\textbf{Business Analysis:} Requirements gathering \textperiodcentered{} BRD / FRD \textperiodcentered{} process mapping \textperiodcentered{} gap analysis \textperiodcentered{} UAT \textperiodcentered{} stakeholder management\par
-\textbf{Domain:} Credit cards and EMI lending \textperiodcentered{} repayments and collections \textperiodcentered{} UPI and payments \textperiodcentered{} disputes and chargebacks \textperiodcentered{} RBI compliance\par
-\textbf{Tools:} SQLite \textperiodcentered{} Excel \textperiodcentered{} Zendesk \textperiodcentered{} Notion \textperiodcentered{} GitHub \textperiodcentered{} Claude and Julius AI, used daily to write and run the queries and statistics I specify
+\textbf{Analytics:} SQL\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Advanced Excel\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Funnel \& cohort analysis\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Dashboards \& MIS\par
+\textbf{Experimentation:} A/B test design\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Sample sizing\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Primary metrics \& guardrails\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Z-test, Welch's test, confidence intervals\par
+\textbf{Product:} PRDs \& user stories\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}RICE prioritisation\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Prototyping\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Usability test planning\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Success metrics\par
+\textbf{Business Analysis:} Requirements gathering\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}BRD/FRD\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Process mapping\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Gap analysis\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}UAT\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Stakeholder management\par
+\textbf{Domain:} Credit cards \& EMI lending\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Repayments \& collections\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}UPI \& payments\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Disputes \& chargebacks\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}RBI compliance\par
+\textbf{Tools:} SQLite\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Excel\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Zendesk\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Notion\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}GitHub\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Claude\hspace{2.6pt}\textperiodcentered{}\hspace{2.6pt}\allowbreak{}Julius AI
 
-\head{Product \& Analytics Case Studies \hfill \normalfont\itshape Self-directed \textperiodcentered{} 2026}
-\entry{Credit Line on UPI: Case Study and Two PRDs}{}{\href{https://abhinav-tarkar.github.io/case-studies/credit-line-upi.html}{live case study}}{}
+\head{Product \& Analytics Case Studies \hfill \normalfont\itshape 2026}
+\project{Activation Lab: First-Spend Nudge A/B Test}{\href{https://abhinav-tarkar.github.io/projects/activation-lab/}{Live case study}}
 \begin{itemize}
-\item Traced why credit lines are only 1--2\% of credit on UPI and recommended an EMI-first line for salaried customers without a card, with two PRDs (activation, EMI repayment) and six wireframes.
+\item Designed and ran a randomised A/B test on \textasciitilde{}19,900 synthetic cardholders (50/50 split) to test whether a first-spend nudge within 7 days of card delivery lifts activation.
+\item Built the issued-to-habit funnel and monthly cohort retention in SQL (SQLite); sample size fixed up front, with first spend within 30 days as the primary metric and first-bill late payments as a 0.5-point guardrail.
+\item Specified the z-test, Welch's test and guardrail interval and directed Claude and Julius AI to run them, with sample-ratio and known-answer checks recovering the built-in +4-point effect. Transfers directly to live activation work.
+\end{itemize}
+\project{Credit Line on UPI: Case Study and Two PRDs}{\href{https://abhinav-tarkar.github.io/case-studies/credit-line-upi.html}{Live case study}}
+\begin{itemize}
+\item Traced why credit lines are only 1--2\% of credit on UPI and recommended an EMI-first line for salaried customers without a card, complete with two PRDs (activation, EMI repayment) and six wireframes.
 \item Modelled the pilot P\&L on stated assumptions: year 1 breaks even if credit losses stay below 4.6\% of drawn balances.
 \end{itemize}
-\entry{Card Pulse: Credit Card Activation Plan}{}{\href{https://abhinav-tarkar.github.io/card-pulse/}{live dashboard}}{}
+\project{Card Pulse: Credit Card Activation Plan}{\href{https://abhinav-tarkar.github.io/card-pulse/}{Live dashboard}}
 \begin{itemize}
 \item Wrote a 90-day activation plan for new cardholders and ranked four candidate features with RICE, setting spend per card in the first 90 days as the success metric and delinquency and complaints as guardrails.
 \item Built the case from RBI data: from January to September 2026, cards rose 7.4\% (116.7 mn to 125.3 mn) while monthly spend per card fell from Rs~17,145 to Rs~16,281. October's festive rebound to Rs~19,334 was only about 3\% above October 2025.
 \end{itemize}
-\entry{Activation Lab: First-Spend Nudge A/B Test}{}{\href{https://abhinav-tarkar.github.io/projects/activation-lab/}{live case study}}{}
-\begin{itemize}
-\item Designed and ran a randomised 50/50 A/B test of a first-spend nudge on \textasciitilde{}19,900 synthetic cardholders.
-\item Built the issued-to-habit funnel and monthly cohort retention in SQL (SQLite); sample size fixed up front, with first spend within 30 days as the primary metric and first-bill late payments as a 0.5-point guardrail.
-\item Specified the statistics and directed Claude and Julius AI to run them; the test recovered the built-in +4-point effect.
-\end{itemize}
-\entry{Complaint Radar: Card Dispute Tracker}{}{\href{https://abhinav-tarkar.github.io/complaint-radar/}{clickable prototype}}{}
+\project{Complaint Radar: Card Dispute Tracker}{\href{https://abhinav-tarkar.github.io/complaint-radar/}{Clickable prototype}}
 \begin{itemize}
 \item Mapped the card dispute journey stage by stage and built a working prototype: live case status, SLA countdowns and automatic refund of leftover credit balances, with a 5-task usability test plan.
 \item Started from an escalation pattern I saw at iEnergizer and again at Axis Bank, and sized it against RBI Ombudsman data: 50,811 credit card complaints in FY2024--25, up 20\%.
 \end{itemize}
-\entry{UPI $\times$ Credit: Credit Cards on UPI QR}{}{\href{https://abhinav-tarkar.github.io/projects/upi-credit/}{live case study}}{}
+\project{UPI $\times$ Credit: Credit Cards on UPI QR}{\href{https://abhinav-tarkar.github.io/projects/upi-credit/}{Live case study}}
 \begin{itemize}
 \item Proposed a virtual RuPay companion card sharing the main card's limit, so a premium cardholder can pay at any QR code; worked the MDR economics through to why the return has to come from engagement and retention, not interchange.
 \end{itemize}
 
 \head{Experience}
-\entry{Assistant Manager, Retail Operations}{Feb 2026 -- Jun 2026}{Axis Bank --- Credit cards: EMI (Loan-on-Product) processing, exception handling and MIS}{}
+\entry{Assistant Manager, Retail Operations}{Feb 2026 -- Jun 2026}{Axis Bank, Noida}{}
 \begin{itemize}
-\item Processed and validated Loan-on-Product (EMI) requests on credit cards within SLA, alongside about 50 client calls a day (around 1,000 a month) on EMI requests and queries, within quality benchmarks.
+\item Handled about 50 client calls a day (around 1,000 a month) on EMIs and new credit cards, within quality benchmarks.
+\item Processed and validated Loan-on-Product (EMI) requests on credit cards within SLA.
 \item Owned the exception queue: cases that fell outside the standard flow, resolved with the credit and operations teams.
-\item Analysed operations data in Advanced Excel to locate the stages where cases stalled, and proposed the resulting workflow changes to the team leads.
+\item Analysed operations data in Advanced Excel to locate the stages where cases stalled.
 \item Built the recurring financial and performance reporting that leadership used to track team output and turnaround time (TAT).
 \item Applied RBI and internal compliance rules case by case and kept CRM records audit-ready.
 \end{itemize}
-\entry{Career break}{Jul 2024 -- Jan 2026}{Family and health reasons; retrained for product work and began the case studies above}{}
-\entry{Customer Care Executive}{Apr 2022 -- Jun 2024}{iEnergizer --- Outsourced customer support for an American multinational}{}
+\entry{Career Break}{Jul 2024 -- Jan 2026}{Family and health reasons; retrained for product work and began the case studies above}{}
+\entry{Customer Care Executive}{Apr 2022 -- Jun 2024}{iEnergizer, Noida}{}
 \begin{itemize}
 \item Cut average customer response time by 30\% by reworking query priorities and channel allocation.
 \item Resolved 500+ customer queries a month across inbound and outbound calls, email and chat, with a 98\% quality score.
@@ -81,5 +83,5 @@ Credit card operations specialist moving into product management and analytics. 
 \head{Education}
 \entry{B.Tech, Mechanical Engineering}{2020}{GLA University, Mathura}{}
 \vspace{2pt}
-\textbf{Languages:} English, Hindi\sep\textbf{Notice period:} immediate joiner (0 days)
+\textbf{Languages:} English, Hindi\sep\textbf{Notice period:} Immediate joiner (0 days)
 \end{document}
