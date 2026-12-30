@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The source of this page is github.com/abhinav-tarkar/upi-credit. The website holds an identical copy. -->
 <title>UPI × Credit</title>
 <meta property="og:type" content="article">
 <meta property="og:title" content="UPI × Credit">
@@ -14,151 +15,78 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abhinav-tarkar.github.io/docs/og/upi-credit.jpg">
 <meta name="description" content="NPCI UPI data, Jan–Nov 2026: everyday spending lives on UPI. A 'credit on QR' proposition for a premium card issuer.">
+<link rel="canonical" href="https://abhinav-tarkar.github.io/projects/upi-credit/">
+<meta name="theme-color" content="#f4f1fb" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1f1230" media="(prefers-color-scheme: dark)">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Everyday spending lives on the QR code. Where does that leave the credit card?", "author": {"@type": "Person", "name": "Abhinav Kumar Tarkar", "url": "https://abhinav-tarkar.github.io/"}, "mainEntityOfPage": "https://abhinav-tarkar.github.io/projects/upi-credit/", "isBasedOn": "https://github.com/abhinav-tarkar/india-payments-data"}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%232a1442'/%3E%3Cpath d='M12 12h16v16H12zM36 12h16v16H36zM12 36h16v16H12z' fill='none' stroke='%235bd69a' stroke-width='6'/%3E%3Cpath d='M36 36h18v12H36z' fill='%23b9a4ff'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-old(root),::view-transition-new(root){animation:none}}
-
-:root{color-scheme:light}
-/* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
-:root{
-  --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
-  --accent:#2747d0; --accent-soft:#e3e8fb; --signal:#c77700; --signal-soft:#fbefd9; --good:#13795b;
-  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
-  --radius:10px;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark }
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0;
-  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.wrap{max-width:1040px; margin:0 auto}
-h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.015em}
-h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700}
-h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem); font-weight:650}
-h3{font-size:1.25rem; font-weight:650}
-p{margin:0; max-width:65ch}
-a{color:var(--accent); text-underline-offset:3px}
-a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
-.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)}
-section{padding-block:var(--s8) 0}
-.sec-head{display:grid; gap:var(--s3); margin-bottom:var(--s6)}
-.chip{display:inline-flex; align-items:center; gap:.35em; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em;
-  padding:.2rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface); white-space:nowrap}
-.chip.work{border-color:transparent; background:var(--accent-soft); color:var(--accent)}
-.chip.learn{border-color:transparent; background:var(--signal-soft); color:var(--signal)}
-.btn{display:inline-flex; align-items:center; gap:.4rem; font:600 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
-  border:1px solid var(--accent); background:var(--accent); color:var(--bg); text-decoration:none; cursor:pointer}
-.btn.ghost{background:transparent; color:var(--accent)}
-.btn:hover{filter:brightness(1.08)}
-.chart{width:100%; height:auto; display:block}
-.chart text{fill:var(--muted); font-family:var(--f-mono); font-size:11px}
-.chart .grid{stroke:var(--line); stroke-width:1}
-.src{font-size:.8rem; color:var(--muted)}
-footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
-@media (prefers-reduced-motion: no-preference){ .rise{animation:rise .6s ease-out both} @keyframes rise{from{transform:translateY(8px)}to{transform:none}} }
-
-:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
-.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
-.back:hover{color:var(--ink)}
-.phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6); border-bottom:1px solid var(--line)}
-.phead .lede{font-size:1.12rem; color:var(--muted)}
-.kpis{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:var(--s5); padding-block:var(--s6)}
-.kpi{display:grid; gap:var(--s1); align-content:start}
-.kpi b{font-family:var(--f-mono); font-size:1.7rem; font-weight:600; color:var(--accent); line-height:1.1; font-variant-numeric:tabular-nums}
-.kpi.warn b{color:var(--signal)}
-.kpi span{font-size:.86rem; color:var(--muted)}
-.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:var(--s5); display:grid; gap:var(--s3); min-width:0}
-.grid2{display:grid; grid-template-columns:1fr 1fr; gap:var(--s5)}
-.prose{display:grid; gap:var(--s4)}
-.prose h2{margin-top:var(--s7)}
-.prose ul, .prose ol{margin:0; padding-left:1.2rem; display:grid; gap:var(--s2); max-width:68ch}
-.tablewrap{overflow-x:auto}
-table{border-collapse:collapse; width:100%; font-size:.92rem; min-width:520px}
-th, td{text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top}
-th{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
-td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
-.callout{border-left:3px solid var(--signal); background:var(--signal-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
-.story{font-family:var(--f-mono); font-size:.88rem; background:var(--accent-soft); padding:var(--s3) var(--s4); border-radius:8px}
-@media (max-width:760px){ .grid2{grid-template-columns:1fr} }
+@font-face {font-family:'Young Serif';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/young-serif-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+19D, U+1E6-1E7, U+1EA-1EB, U+1FA-1FF, U+218-21B, U+232-233, U+237, U+259, U+272, U+2BE-2BF, U+2C7-2C8, U+2CA-2CC, U+2DD, U+300-304, U+306-308, U+30B-30C, U+323, U+326, U+328, U+32E, U+331, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+2113;}
+@font-face {font-family:'Young Serif';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2");unicode-range:U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+1FA-1FB, U+2BB, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+30A, U+323, U+327, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;}
+@font-face {font-family:'Figtree';font-style:normal;font-display:swap;font-weight:300 900;src:url(fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-113, U+116-127, U+12A-12B, U+12E-130, U+132-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-161, U+164-165, U+16A-17E, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-304, U+306-308, U+30A-30C, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20B9;}
+@font-face {font-family:'Figtree';font-style:normal;font-display:swap;font-weight:300 900;src:url(fonts/figtree-latin-wght-normal.woff2) format("woff2");unicode-range:U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;}
+:root{color-scheme:light;--bg:#f4f1fb;--ink:#2a1442;--soft:#665479;--line:#d5cbe6;--card:#4a2bb0;--upi:#0b7d49;--tint:#e4f2ea;--hot:#b84a00;--sheet:#fff;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1f1230;--ink:#f4eefc;--soft:#bcaad3;--line:#46325f;--card:#b9a4ff;--upi:#5bd69a;--tint:#1d3b39;--hot:#ffa561;--sheet:#2a1a3f;--on:#1f1230}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1f1230;--ink:#f4eefc;--soft:#bcaad3;--line:#46325f;--card:#b9a4ff;--upi:#5bd69a;--tint:#1d3b39;--hot:#ffa561;--sheet:#2a1a3f;--on:#1f1230}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 Figtree,system-ui,sans-serif}h1,h2,h3,p,ul,ol,dl{margin:0}
+.w{max-width:1080px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
+h1,h2,.say,.q{font-family:"Young Serif",Georgia,serif;font-weight:400;letter-spacing:-.015em;text-wrap:balance}h1{font-size:clamp(2.15rem,5.4vw,4.1rem);line-height:1.08;max-width:19ch}h2{font-size:clamp(1.8rem,3.8vw,2.9rem);line-height:1.12;max-width:20ch}h3{font-size:1.15rem;font-weight:700}
+a{color:var(--card);text-underline-offset:4px}:focus-visible{outline:3px solid var(--card);outline-offset:3px;border-radius:4px}
+nav.t{display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px}nav.t>*{min-height:56px;display:inline-flex;align-items:center;color:inherit;text-decoration:none}nav.t a:hover{text-decoration:underline}.theme{margin-left:auto;border:0;background:none;font:inherit;cursor:pointer;text-decoration:underline!important;text-underline-offset:4px;padding:0}
+header{padding:38px 0 46px;display:grid;gap:22px}header p{font-size:1.2rem;color:var(--soft);max-width:60ch}
+/* one rupee on a card, and what moved on UPI */
+.ratio{overflow-x:clip;background:var(--sheet);border-block:1px solid var(--line)}.ratio .w{padding-block:40px 34px;display:grid;gap:26px}
+.say{font-size:clamp(1.55rem,3.6vw,2.7rem);line-height:1.2;max-width:26ch;min-height:2.4em}.say b{font-weight:400;color:var(--upi)}.say i{font-style:normal;color:var(--card)}
+.units{display:grid;grid-template-columns:minmax(92px,1.15fr) minmax(0,8fr);gap:0 clamp(16px,3vw,34px);align-items:end}
+.one{aspect-ratio:1.6;border-radius:9px;background:var(--card);position:relative}.one::before{content:"";position:absolute;left:0;right:0;top:20%;height:18%;background:var(--bg);opacity:.9}.one::after{content:"";position:absolute;left:10%;bottom:16%;width:34%;height:10%;background:var(--on)}
+.many{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(4px,.8vw,9px)}
+.many span{aspect-ratio:1;position:relative;overflow:hidden;background:var(--line);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 13 13'%3E%3Cpath d='M0 0h1.02v1.02h-1.02zM1 0h1.02v1.02h-1.02zM2 0h1.02v1.02h-1.02zM4 0h1.02v1.02h-1.02zM6 0h1.02v1.02h-1.02zM7 0h1.02v1.02h-1.02zM8 0h1.02v1.02h-1.02zM10 0h1.02v1.02h-1.02zM0 1h1.02v1.02h-1.02zM2 1h1.02v1.02h-1.02zM6 1h1.02v1.02h-1.02zM8 1h1.02v1.02h-1.02zM10 1h1.02v1.02h-1.02zM0 2h1.02v1.02h-1.02zM1 2h1.02v1.02h-1.02zM2 2h1.02v1.02h-1.02zM4 2h1.02v1.02h-1.02zM6 2h1.02v1.02h-1.02zM7 2h1.02v1.02h-1.02zM8 2h1.02v1.02h-1.02zM10 2h1.02v1.02h-1.02zM5 3h1.02v1.02h-1.02zM0 4h1.02v1.02h-1.02zM2 4h1.02v1.02h-1.02zM3 4h1.02v1.02h-1.02zM5 4h1.02v1.02h-1.02zM6 4h1.02v1.02h-1.02zM9 4h1.02v1.02h-1.02zM10 4h1.02v1.02h-1.02zM1 5h1.02v1.02h-1.02zM4 5h1.02v1.02h-1.02zM5 5h1.02v1.02h-1.02zM7 5h1.02v1.02h-1.02zM9 5h1.02v1.02h-1.02zM0 6h1.02v1.02h-1.02zM1 6h1.02v1.02h-1.02zM3 6h1.02v1.02h-1.02zM4 6h1.02v1.02h-1.02zM6 6h1.02v1.02h-1.02zM8 6h1.02v1.02h-1.02zM9 6h1.02v1.02h-1.02zM5 7h1.02v1.02h-1.02zM7 7h1.02v1.02h-1.02zM10 7h1.02v1.02h-1.02zM0 8h1.02v1.02h-1.02zM1 8h1.02v1.02h-1.02zM2 8h1.02v1.02h-1.02zM4 8h1.02v1.02h-1.02zM5 8h1.02v1.02h-1.02zM6 8h1.02v1.02h-1.02zM8 8h1.02v1.02h-1.02zM10 8h1.02v1.02h-1.02zM0 9h1.02v1.02h-1.02zM2 9h1.02v1.02h-1.02zM6 9h1.02v1.02h-1.02zM7 9h1.02v1.02h-1.02zM9 9h1.02v1.02h-1.02zM0 10h1.02v1.02h-1.02zM1 10h1.02v1.02h-1.02zM2 10h1.02v1.02h-1.02zM4 10h1.02v1.02h-1.02zM5 10h1.02v1.02h-1.02zM8 10h1.02v1.02h-1.02zM9 10h1.02v1.02h-1.02zM10 10h1.02v1.02h-1.02z'/%3E%3C/svg%3E") center/100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 13 13'%3E%3Cpath d='M0 0h1.02v1.02h-1.02zM1 0h1.02v1.02h-1.02zM2 0h1.02v1.02h-1.02zM4 0h1.02v1.02h-1.02zM6 0h1.02v1.02h-1.02zM7 0h1.02v1.02h-1.02zM8 0h1.02v1.02h-1.02zM10 0h1.02v1.02h-1.02zM0 1h1.02v1.02h-1.02zM2 1h1.02v1.02h-1.02zM6 1h1.02v1.02h-1.02zM8 1h1.02v1.02h-1.02zM10 1h1.02v1.02h-1.02zM0 2h1.02v1.02h-1.02zM1 2h1.02v1.02h-1.02zM2 2h1.02v1.02h-1.02zM4 2h1.02v1.02h-1.02zM6 2h1.02v1.02h-1.02zM7 2h1.02v1.02h-1.02zM8 2h1.02v1.02h-1.02zM10 2h1.02v1.02h-1.02zM5 3h1.02v1.02h-1.02zM0 4h1.02v1.02h-1.02zM2 4h1.02v1.02h-1.02zM3 4h1.02v1.02h-1.02zM5 4h1.02v1.02h-1.02zM6 4h1.02v1.02h-1.02zM9 4h1.02v1.02h-1.02zM10 4h1.02v1.02h-1.02zM1 5h1.02v1.02h-1.02zM4 5h1.02v1.02h-1.02zM5 5h1.02v1.02h-1.02zM7 5h1.02v1.02h-1.02zM9 5h1.02v1.02h-1.02zM0 6h1.02v1.02h-1.02zM1 6h1.02v1.02h-1.02zM3 6h1.02v1.02h-1.02zM4 6h1.02v1.02h-1.02zM6 6h1.02v1.02h-1.02zM8 6h1.02v1.02h-1.02zM9 6h1.02v1.02h-1.02zM5 7h1.02v1.02h-1.02zM7 7h1.02v1.02h-1.02zM10 7h1.02v1.02h-1.02zM0 8h1.02v1.02h-1.02zM1 8h1.02v1.02h-1.02zM2 8h1.02v1.02h-1.02zM4 8h1.02v1.02h-1.02zM5 8h1.02v1.02h-1.02zM6 8h1.02v1.02h-1.02zM8 8h1.02v1.02h-1.02zM10 8h1.02v1.02h-1.02zM0 9h1.02v1.02h-1.02zM2 9h1.02v1.02h-1.02zM6 9h1.02v1.02h-1.02zM7 9h1.02v1.02h-1.02zM9 9h1.02v1.02h-1.02zM0 10h1.02v1.02h-1.02zM1 10h1.02v1.02h-1.02zM2 10h1.02v1.02h-1.02zM4 10h1.02v1.02h-1.02zM5 10h1.02v1.02h-1.02zM8 10h1.02v1.02h-1.02zM9 10h1.02v1.02h-1.02zM10 10h1.02v1.02h-1.02z'/%3E%3C/svg%3E") center/100% no-repeat}.many i{position:absolute;inset:0;background:var(--upi);transform-origin:0 50%;transform:scaleX(var(--f));transition:transform .5s var(--spring)}
+.cap{font-size:16px;color:var(--soft);padding-top:10px}.cap b{color:var(--ink)}
+:root{--spring:cubic-bezier(.3,1.5,.5,1)}@supports(transition-timing-function:linear(0,1)){:root{--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017,1.077 20.4%,1.121 24.4%,1.127 26.2%,1.12 28.4%,1.026 37.4%,.997 41.5%,.984 47.5%,1.002 65.3%,1)}}
+.ruler{position:relative;height:88px;margin-top:6px;touch-action:pan-y}.ruler input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;z-index:2}.ruler input:active{cursor:grabbing}
+.ticks{position:absolute;inset:0 calc(50%/10);height:88px}.ticks::before{content:"";position:absolute;inset:26px calc(-1*(50%/9)) auto;height:2px;background:var(--ink)}.ticks span{position:absolute;left:calc(var(--i)/9*100%);top:26px;height:16px;width:2px;margin-left:-1px;background:var(--ink)}.ticks em{position:absolute;top:23px;left:0;transform:translateX(-50%);font-style:normal;font-size:16px;color:var(--soft)}.ticks .on em{color:var(--ink);font-weight:700}
+.knob{position:absolute;left:0;top:0;width:100%;height:0;transform:translateX(calc(var(--x)*100%));transition:transform .55s var(--spring)}.knob::before{content:"";position:absolute;left:-15px;top:0;width:30px;height:38px;background:var(--hot);clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}.ruler input:focus-visible~.ticks .knob::before{outline:3px solid var(--card)}
+.ruler input:focus-visible~.ticks{outline:3px solid var(--card);outline-offset:4px;border-radius:4px}
+/* slides */
+.slide{padding:64px 0;border-bottom:1px solid var(--line);display:grid;gap:26px}.slide p,.slide li,details p,details li{max-width:66ch}.slide ul,.slide ol,details ul,details ol{padding-left:1.15em;display:grid;gap:12px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px}.vs>div{display:grid;gap:8px;align-content:start}.vs .q{font-size:clamp(2.3rem,5.6vw,4rem);line-height:1}.vs svg{width:100%;height:auto;display:block;margin-top:8px}.vs text{font:500 15px Figtree,sans-serif;fill:var(--soft)}.vs text.k{fill:var(--ink);font-weight:700}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:540px;font-size:17px}th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--line)}th{font-weight:700;border-bottom:2px solid var(--ink)}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.story{font-family:"Young Serif",Georgia,serif;font-size:1.35rem;line-height:1.4;color:var(--card)}.src{font-size:16px;color:var(--soft)}
+.slide details{border:0;margin-bottom:-30px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;padding:24px 0}summary::-webkit-details-marker{display:none}summary h2{font-size:1.6rem}summary small{font-size:17px;color:var(--soft)}summary::before{content:"";width:12px;height:12px;border:solid var(--hot);border-width:0 3px 3px 0;transform:rotate(-45deg);transition:transform .25s;align-self:center}details[open]>summary::before{transform:rotate(45deg)}details>div{display:grid;gap:16px;padding-bottom:34px}
+.next{display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;padding:26px 0 10px}.next a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}footer{color:var(--soft);font-size:16px;padding:0 0 52px}footer p{max-width:78ch}
+@media(max-width:720px){body{font-size:17.5px}.units{grid-template-columns:1fr;gap:14px}.one{width:92px}.vs{grid-template-columns:1fr}.slide{padding:46px 0}header{padding:20px 0 34px}.say{min-height:3.6em}.ticks em{font-size:13.5px}nav.t{gap:0 16px;font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
+@media print{body{background:#fff;font-size:11pt}.theme,.ruler,.next,summary::before{display:none}details::details-content{content-visibility:visible!important;display:block!important}.ratio,.one,.many span,.many i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.slide{padding:18px 0}tr,.vs>div{break-inside:avoid}}
 </style>
-<style id="minimal-theme">
-/* Minimal paper & ink theme shared with the home page: overrides the tokens above.
-   Same fonts, quiet lowercase labels, no entrance animation. */
-:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
-  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --radius:8px; --subtle:#f4f3ef;
-  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c} }
-:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c}
-body{-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-weight:600; letter-spacing:-.02em}
-.eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
-table th{text-transform:lowercase; letter-spacing:0}
-/* ink instead of bright blue for text, numbers and buttons (blue stays in the charts) */
-body a{color:inherit; text-decoration-color:var(--line)}
-body a:hover{text-decoration-color:currentColor}
-body .kpi b{color:var(--ink); font-weight:500}
-body .btn{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:500}
-body .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
-body .btn:hover{filter:none}
-body .btn.ghost:hover{border-color:var(--ink)}
-body .chip.work{background:var(--subtle); color:var(--ink)}
-body .answer{border-left-color:var(--ink); background:transparent}
-.rise{animation:none}
-a{text-underline-offset:3px}
-</style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
-<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
-<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/study.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="top"><a class="me" href="../../">Abhinav Tarkar</a><a href="../../#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
-  <header class="phead">
-    <div class="eyebrow">Payments strategy · NPCI UPI statistics, Jan–Nov 2026</div>
-    <h1>Everyday spending lives on the QR code. Where does that leave the credit card?</h1>
-    <p class="lede">UPI keeps setting records while its average payment gets smaller. Credit cards win the large purchases; UPI wins the daily habit. This project measures the split and designs a product that lets a premium issuer take part in small-ticket spending.</p>
-  </header>
-  <div class="kpis"><div class="kpi"><b>24.72 bn</b><span>UPI transactions, Nov 2026</span></div><div class="kpi"><b>₹31.13 L cr</b><span>UPI value, Nov 2026</span></div><div class="kpi warn"><b>₹1,259</b><span>average UPI payment, Nov 2026</span></div><div class="kpi warn"><b>~14×</b><span>UPI value vs all card spend, monthly</span></div></div>
-  
-  <div class="grid2">
-    <div class="panel"><h3>UPI transactions per month</h3><p class="src">Billions</p><div id="a"></div></div>
-    <div class="panel"><h3>Average UPI payment</h3><p class="src">₹ per transaction = monthly value ÷ monthly volume</p><div id="b"></div></div>
-  </div>
-  <div class="prose">
-    <h2>What the data shows</h2>
-    <ul>
+<nav class="t w" aria-label="Site"><a href="https://abhinav-tarkar.github.io/"><b>Abhinav Tarkar</b></a><a href="https://abhinav-tarkar.github.io/#work">All projects</a><a href="https://github.com/abhinav-tarkar/upi-credit">Code</a><button type="button" class="theme">Dark</button></nav>
+<main>
+<header class="w"><h1>Everyday spending lives on the QR code. Where does that leave the credit card?</h1><p>UPI keeps setting records while its average payment gets smaller. Credit cards win the large purchases; UPI wins the daily habit. This project measures the split and designs a product that lets a premium issuer take part in small-ticket spending.</p></header>
+<section class="ratio" aria-label="UPI value compared with card spend"><div class="w">
+<p class="say" aria-live="polite">In <span id="m">October</span>, for every <i>₹1</i> spent on a credit card, <b id="r">₹12.9</b> moved on UPI.</p>
+<div class="units"><div><div class="one"></div><p class="cap">Cards<br><b id="c">₹2.45 lakh crore</b></p></div><div><div class="many" aria-hidden="true"><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span><span><i style="--f:0"></i></span></div><p class="cap">UPI<br><b id="u">₹31.53 lakh crore</b></p></div></div>
+<label class="ruler"><input type="range" min="0" max="9" value="9" aria-label="Month of 2026"><span class="ticks" aria-hidden="true"><span style="--i:0"><em>Jan</em></span><span style="--i:1"><em>Feb</em></span><span style="--i:2"><em>Mar</em></span><span style="--i:3"><em>Apr</em></span><span style="--i:4"><em>May</em></span><span style="--i:5"><em>Jun</em></span><span style="--i:6"><em>Jul</em></span><span style="--i:7"><em>Aug</em></span><span style="--i:8"><em>Sep</em></span><span style="--i:9"><em>Oct</em></span><span class="knob" style="background:none;width:100%;margin:0;top:-14px;left:0"></span></span></label>
+<p class="src">Drag the marker to another month. UPI value includes money sent between people, so not all of it is shopping.</p>
+</div></section>
+<div class="w">
+<section class="slide"><h2>UPI is winning on habit, not on size</h2>
+<div class="vs"><div><p class="q">24.72 billion</p><p>UPI payments in November 2026, up 13.9% since January.</p><svg viewBox="0 0 550 225" role="img" aria-label="UPI payments per month in billions, rising from 21.70 in January to 24.72 in November 2026, with a peak of 25.47 in October"><rect x="15.0" y="56.5" width="30" height="133.5" fill="var(--line)"/><rect x="61.0" y="64.5" width="30" height="125.5" fill="var(--line)"/><rect x="107.0" y="50.7" width="30" height="139.3" fill="var(--line)"/><rect x="153.0" y="52.5" width="30" height="137.5" fill="var(--line)"/><rect x="199.0" y="47.2" width="30" height="142.8" fill="var(--line)"/><rect x="245.0" y="50.2" width="30" height="139.8" fill="var(--line)"/><rect x="291.0" y="44.4" width="30" height="145.6" fill="var(--line)"/><rect x="337.0" y="39.2" width="30" height="150.8" fill="var(--line)"/><rect x="383.0" y="41.9" width="30" height="148.1" fill="var(--line)"/><rect x="429.0" y="33.3" width="30" height="156.7" fill="var(--line)"/><rect x="475.0" y="37.9" width="30" height="152.1" fill="var(--upi)"/><text class="k" x="490" y="29" text-anchor="middle">24.72</text><text x="30" y="215" text-anchor="middle">J</text><text x="76" y="215" text-anchor="middle">F</text><text x="122" y="215" text-anchor="middle">M</text><text x="168" y="215" text-anchor="middle">A</text><text x="214" y="215" text-anchor="middle">M</text><text x="260" y="215" text-anchor="middle">J</text><text x="306" y="215" text-anchor="middle">J</text><text x="352" y="215" text-anchor="middle">A</text><text x="398" y="215" text-anchor="middle">S</text><text x="444" y="215" text-anchor="middle">O</text><text x="490" y="215" text-anchor="middle">N</text></svg></div>
+<div><p class="q">₹1,259 each</p><p>The average payment, down from ₹1,306. More payments, each one smaller.</p><svg viewBox="0 0 550 225" role="img" aria-label="Average UPI payment by month, falling from ₹1,306 in January to a low of ₹1,217 in August, then ₹1,259 in November"><path d="M30.0 59.0L76.0 49.0L122.0 61.0L168.0 66.0L214.0 76.0L260.0 92.0L306.0 102.0L352.0 148.0L398.0 145.0L444.0 127.0L490.0 106.0" fill="none" stroke="var(--hot)" stroke-width="4" stroke-linejoin="round"/><circle cx="30.0" cy="59.0" r="6" fill="var(--hot)"/><text class="k" x="30" y="46" text-anchor="start">₹1,306</text><circle cx="352.0" cy="148.0" r="6" fill="var(--hot)"/><text class="k" x="352" y="172" text-anchor="middle">₹1,217</text><circle cx="490.0" cy="106.0" r="6" fill="var(--hot)"/><text class="k" x="490" y="93" text-anchor="end">₹1,259</text><text x="30" y="215" text-anchor="middle">J</text><text x="76" y="215" text-anchor="middle">F</text><text x="122" y="215" text-anchor="middle">M</text><text x="168" y="215" text-anchor="middle">A</text><text x="214" y="215" text-anchor="middle">M</text><text x="260" y="215" text-anchor="middle">J</text><text x="306" y="215" text-anchor="middle">J</text><text x="352" y="215" text-anchor="middle">A</text><text x="398" y="215" text-anchor="middle">S</text><text x="444" y="215" text-anchor="middle">O</text><text x="490" y="215" text-anchor="middle">N</text></svg></div></div><ul>
       <li><b>Frequency belongs to UPI.</b> Monthly volume rose 13.9% from January to November 2026, from 21.70 to 24.72 billion transactions, with a record 25.47 billion in October. Value grew more slowly, 9.9%.</li>
       <li><b>Payments are getting smaller.</b> The average UPI payment fell from ₹1,306 in January to ₹1,259 in November, as everyday purchases move to QR. It has risen each month since its low of ₹1,217 in August.</li>
       <li><b>The value gap is large.</b> In every month from January to October 2026, UPI moved 12.9 to 15.2 times the value of all credit card spending.</li>
       <li><b>Credit is already arriving on UPI.</b> RuPay credit cards on UPI carried about 38% of credit card transactions by volume but only around 8% by value (Bernstein, October 2025). Only RuPay credit cards can be linked to UPI today.</li>
       <li><b>Share is shifting.</b> UPI's share of digital merchant payment value rose to 77.3% in July 2026 from 74.9% a year earlier, while credit cards slipped to 17.7% from 19.8% (Equirus).</li>
     </ul>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Month 2026</th><th style="text-align:right">UPI value (₹ L cr)</th><th style="text-align:right">Card spend (₹ L cr)</th><th style="text-align:right">UPI ÷ cards</th></tr></thead>
-      <tbody id="ratio"></tbody>
-    </table></div>
-
-    <h2>The user problem</h2>
-    <p><b>Persona: Rohan, 34, consultant, Gurugram.</b> He holds a premium travel card on a global network for flights and hotels. Every day he also makes ten or more small payments by scanning QR codes from his savings account. Those payments earn no rewards, don't use his credit limit and never show up for his card issuer.</p>
-    <p>For a premium issuer, Rohan's daily habit is invisible. The issuer sees a few large transactions a month and loses the frequency that builds loyalty.</p>
-
-    <h2>The product: a "credit on QR" companion</h2>
-    <div class="tablewrap"><table>
+<details id="table"><summary><h2>Every month as a table</h2><small>UPI value, card spend and the ratio, in ₹ lakh crore</small></summary><div><div class="tablewrap"><table><thead><tr><th>Month 2026</th><th class="num">UPI value</th><th class="num">Card spend</th><th class="num">UPI ÷ cards</th></tr></thead><tbody><tr><td>Jan</td><td class="num">28.33</td><td class="num">2.00</td><td class="num">14.2×</td></tr><tr><td>Feb</td><td class="num">26.84</td><td class="num">1.77</td><td class="num">15.2×</td></tr><tr><td>Mar</td><td class="num">29.53</td><td class="num">2.19</td><td class="num">13.5×</td></tr><tr><td>Apr</td><td class="num">29.03</td><td class="num">1.97</td><td class="num">14.7×</td></tr><tr><td>May</td><td class="num">29.90</td><td class="num">2.02</td><td class="num">14.8×</td></tr><tr><td>Jun</td><td class="num">28.92</td><td class="num">2.01</td><td class="num">14.4×</td></tr><tr><td>Jul</td><td class="num">29.88</td><td class="num">2.08</td><td class="num">14.4×</td></tr><tr><td>Aug</td><td class="num">29.82</td><td class="num">2.02</td><td class="num">14.8×</td></tr><tr><td>Sep</td><td class="num">29.37</td><td class="num">2.04</td><td class="num">14.4×</td></tr><tr><td>Oct</td><td class="num">31.53</td><td class="num">2.45</td><td class="num">12.9×</td></tr></tbody></table></div></div></details></section>
+<section class="slide"><h2>The user problem</h2>
+<p><b>Persona: Rohan, 34, consultant, Gurugram.</b> He holds a premium travel card on a global network for flights and hotels. Every day he also makes ten or more small payments by scanning QR codes from his savings account. Those payments earn no rewards, don't use his credit limit and never show up for his card issuer.</p>
+    <p>For a premium issuer, Rohan's daily habit is invisible. The issuer sees a few large transactions a month and loses the frequency that builds loyalty.</p></section>
+<section class="slide"><h2>The product: a "credit on QR" companion</h2>
+<div class="tablewrap"><table>
       <thead><tr><th>Element</th><th>Design choice</th><th>Why</th></tr></thead>
       <tbody>
         <tr><td>Companion RuPay credit</td><td>A virtual RuPay credit card issued on the same credit limit as the primary card, linked to UPI in two taps.</td><td>RuPay is the only credit network allowed on UPI.</td></tr>
@@ -167,31 +95,27 @@ a{text-underline-offset:3px}
         <tr><td>Spend controls</td><td>Per-transaction and monthly caps for QR payments, set by the customer.</td><td>Reduces fraud exposure and over-spending.</td></tr>
       </tbody>
     </table></div>
-    <p class="story">As a premium cardholder, I want my daily QR payments to earn the same rewards as my card, so that I don't have to choose between convenience and value.</p>
-
-    <h2>The economics to test</h2>
-    <ul>
+    <p class="story">As a premium cardholder, I want my daily QR payments to earn the same rewards as my card, so that I don't have to choose between convenience and value.</p></section>
+<section class="slide"><h2>The economics to test</h2>
+<ul>
       <li>RuPay credit card payments on UPI under ₹2,000 at smaller merchants carry no merchant discount rate, so the issuer earns little from each small payment.</li>
       <li>The case rests on second-order value: higher engagement, more revolving balances from customers who choose to revolve, and lower churn of high-value customers.</li>
       <li>NPCI deferred a planned merchant charge on select UPI transactions until after Diwali 2026. Any change in UPI merchant pricing changes this model, so I would build it to update with fee assumptions.</li>
-    </ul>
-
-    <h2>Success metrics</h2>
-    <ul>
+    </ul></section>
+<section class="slide"><h2>Success metrics</h2>
+<ul>
       <li><b>North star:</b> monthly active days per customer across both cards.</li>
       <li><b>Input metrics:</b> companion activation rate, QR transactions per active companion, share of customer's monthly spend on the issuer.</li>
       <li><b>Guardrails:</b> reward cost per transaction, fraud loss rate, delinquency on companion spend.</li>
-    </ul>
-
-<details class="fold"><summary><h2>Risks and trade-offs</h2><small>What could go wrong</small></summary><div>
+    </ul></section>
+<details><summary><h2>Risks and trade-offs</h2><small>What could go wrong</small></summary><div>
     <ul>
       <li>A second card can confuse customers. The companion must stay invisible except in the UPI app.</li>
       <li>Network partnerships take time. An issuer without RuPay issuance needs a partner bank or a co-brand.</li>
       <li>Rewards on tiny payments can cost more than they earn. Caps and a points floor protect the unit economics.</li>
     </ul>
 </div></details>
-
-<details class="fold"><summary><h2 id="discovery">Discovery plan</h2><small>Hypotheses and tests</small></summary><div>
+<details><summary><h2 id="discovery">Discovery plan</h2><small>Hypotheses and tests</small></summary><div>
     <p>The proposal assumes premium cardholders want rewards on small QR payments. That is the riskiest belief, so I would test it first, with 8 people who hold a premium card and use UPI daily.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>I believe</th><th>How I'll test it</th><th>What would change my mind</th></tr></thead>
@@ -203,92 +127,34 @@ a{text-underline-offset:3px}
     </table></div>
     <p class="src">Research status: not yet run.</p>
 </div></details>
-
-<details class="fold"><summary><h2>Method</h2><small>Sources</small></summary><div>
-    <p>Monthly UPI volume and value for January–November 2026 come from NPCI releases as reported in the press. I derived average ticket size and the ratio of UPI value to RBI-reported card spend. The data (each row with its source link) and the script are in the <a href="https://github.com/abhinav-tarkar/upi-credit">upi-credit repository</a>; the SQL version is in the <a href="../../sql/index.html">data workbench</a>.</p>
+<details><summary><h2>Method</h2><small>Sources</small></summary><div>
+    <p>Monthly UPI volume and value for January–November 2026 come from NPCI releases as reported in the press. I derived average ticket size and the ratio of UPI value to RBI-reported card spend. The data (each row with its source link) and the script are in the <a href="https://github.com/abhinav-tarkar/upi-credit">upi-credit repository</a>; the SQL version is in the <a href="https://abhinav-tarkar.github.io/sql/">data workbench</a>.</p>
 </div></details>
-
-  </div>
-
-  <nav class="nextup" aria-label="More projects"><div><span>Next project</span><a href="../../case-studies/cred.html">CRED teardown</a></div><a href="../../#work">All projects</a></nav>
-  <footer>
-    <p>Built by Abhinav Kumar Tarkar as a portfolio project. Data: NPCI monthly UPI statistics as reported by Angel One, Outlook Money, Entrepreneur, Inc42 and Lokmat; RBI card data; Bernstein via Mint; Equirus Securities via Kotak Neo. Files: <a href="https://github.com/abhinav-tarkar/upi-credit">upi-credit repository</a>.</p>
-  </footer>
 </div>
+</main>
+<div class="w"><nav class="next" aria-label="More projects"><a href="https://abhinav-tarkar.github.io/case-studies/cred.html">Next: the CRED teardown</a><a href="https://abhinav-tarkar.github.io/#work">All projects</a></nav>
+<footer>
+    <p>Built by Abhinav Kumar Tarkar as a portfolio project. Data: NPCI monthly UPI statistics as reported by Angel One, Outlook Money, Entrepreneur, Inc42 and Lokmat; RBI card data; Bernstein via Mint; Equirus Securities via Kotak Neo. Files: <a href="https://github.com/abhinav-tarkar/upi-credit">upi-credit repository</a>.</p>
+  </footer></div>
 <script>
-/* Tiny dependency-free SVG charts. Colors come from CSS tokens so both themes work. */
-(function(){
-  var NS = "http://www.w3.org/2000/svg";
-  function el(tag, attrs, parent){ var n=document.createElementNS(NS, tag); for(var k in attrs){ n.setAttribute(k, attrs[k]); } if(parent) parent.appendChild(n); return n; }
-  function txt(parent, x, y, s, anchor){ var t=el("text",{x:x,y:y,"text-anchor":anchor||"start"},parent); t.textContent=s; return t; }
-  function niceTicks(min, max, n){
-    var span=max-min||1, step=Math.pow(10, Math.floor(Math.log10(span/n))), err=span/n/step;
-    if(err>=7.5) step*=10; else if(err>=3.5) step*=5; else if(err>=1.5) step*=2;
-    var lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step, out=[];
-    for(var v=lo; v<=hi+step/2; v+=step) out.push(+v.toFixed(6));
-    return out;
-  }
-  function fitW(host, o){ return o.width || Math.min(640, Math.max(300, host.clientWidth || 640)); }
-  function svgFor(host, w, h, label){ host.innerHTML=""; return el("svg",{viewBox:"0 0 "+w+" "+h, class:"chart", role:"img", "aria-label":label||""}, host); }
-
-  window.lineChart = function(host, o){
-    var W=fitW(host,o), H=o.height||260, m={t:16,r:o.right||60,b:28,l:o.left||44};
-    var all=[]; o.series.forEach(function(s){ all=all.concat(s.values); });
-    var ticks=niceTicks(o.min!=null?o.min:Math.min.apply(null,all), o.max!=null?o.max:Math.max.apply(null,all), o.ticks||4);
-    var y0=ticks[0], y1=ticks[ticks.length-1], n=o.labels.length;
-    var X=function(i){ return m.l + i*(W-m.l-m.r)/(n-1); }, Y=function(v){ return H-m.b - (v-y0)/(y1-y0)*(H-m.t-m.b); };
-    var svg=svgFor(host,W,H,o.label);
-    ticks.forEach(function(t){ el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:"grid"},svg); txt(svg,m.l-8,Y(t)+4,(o.fmt||String)(t),"end"); });
-    o.labels.forEach(function(l,i){ if(n<=12 || i%2===0) txt(svg,X(i),H-8,l,"middle"); });
-    o.series.forEach(function(s){
-      var d=s.values.map(function(v,i){ return (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1); }).join(" ");
-      if(s.area){ el("path",{d:d+" L"+X(n-1)+" "+(H-m.b)+" L"+X(0)+" "+(H-m.b)+" Z", style:"fill:var("+s.color+");opacity:.10"},svg); }
-      el("path",{d:d, style:"fill:none;stroke:var("+s.color+");stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"+(s.dash?";stroke-dasharray:5 5":"")},svg);
-      var lv=s.values[n-1];
-      el("circle",{cx:X(n-1),cy:Y(lv),r:4.5,style:"fill:var("+s.color+");stroke:var(--surface);stroke-width:2"},svg);
-      var t=txt(svg,X(n-1)+8,Y(lv)+4,(s.endFmt||o.endFmt||o.fmt||String)(lv)); t.setAttribute("style","fill:var("+s.color+");font-weight:600");
-    });
-  };
-
-  window.barChart = function(host, o){
-    var W=fitW(host,o), H=o.height||240, m={t:22,r:12,b:28,l:o.left||40};
-    var ticks=niceTicks(0, Math.max.apply(null,o.values), o.ticks||4), y1=ticks[ticks.length-1], n=o.values.length;
-    var bw=(W-m.l-m.r)/n, Y=function(v){ return H-m.b - v/y1*(H-m.t-m.b); };
-    var svg=svgFor(host,W,H,o.label);
-    ticks.forEach(function(t){ el("line",{x1:m.l,x2:W-m.r,y1:Y(t),y2:Y(t),class:"grid"},svg); txt(svg,m.l-8,Y(t)+4,(o.fmt||String)(t),"end"); });
-    o.values.forEach(function(v,i){
-      var hot = o.highlight!=null ? o.highlight===i : i===n-1;
-      el("rect",{x:m.l+i*bw+bw*.18, y:Y(v), width:bw*.64, height:H-m.b-Y(v), rx:3, style:"fill:var("+(hot?"--accent":"--line")+")"},svg);
-      if(hot || o.labelAll){ var t=txt(svg,m.l+i*bw+bw/2,Y(v)-6,(o.valFmt||o.fmt||String)(v),"middle"); if(hot) t.setAttribute("style","fill:var(--accent);font-weight:600"); }
-      txt(svg,m.l+i*bw+bw/2,H-8,o.labels[i],"middle");
-    });
-  };
-
-  window.hbarChart = function(host, o){
-    var W=fitW(host,o), rowH=o.rowH||40, lw=o.labelW||210, H=o.values.length*rowH+8, max=o.max||Math.max.apply(null,o.values);
-    var svg=svgFor(host,W,H,o.label);
-    o.values.forEach(function(v,i){
-      var y=i*rowH+6, hot=o.highlight===i, bw=(W-lw-70)*v/max;
-      var lt=txt(svg,0,y+rowH/2+1,o.labels[i]); lt.setAttribute("style","fill:var("+(hot?"--ink":"--muted")+");font-family:var(--f-body);font-size:13px"+(hot?";font-weight:600":""));
-      el("rect",{x:lw,y:y+6,width:W-lw-70,height:rowH-18,rx:3,style:"fill:var(--line);opacity:.45"},svg);
-      el("rect",{x:lw,y:y+6,width:Math.max(bw,2),height:rowH-18,rx:3,style:"fill:var("+(hot?"--signal":"--accent")+")"},svg);
-      var t=txt(svg,lw+bw+8,y+rowH/2+1,(o.fmt||String)(v)); t.setAttribute("style","fill:var("+(hot?"--signal":"--ink")+");font-weight:600");
-    });
-  };
+// validate.py compares these two lists with the data files.
+const val=[28.33, 26.84, 29.53, 29.03, 29.9, 28.92, 29.88, 29.82, 29.37, 31.53],card=[2.0, 1.77, 2.19, 1.97, 2.02, 2.01, 2.08, 2.02, 2.04, 2.45];
+(()=>{
+const $=s=>document.querySelector(s),M=["January","February","March","April","May","June","July","August","September","October"],units=[...document.querySelectorAll(".many i")],ticks=[...document.querySelectorAll(".ticks>span")],R=$(".ruler input");
+function show(save){
+  const i=+R.value,r=val[i]/card[i];
+  units.forEach((u,k)=>u.style.setProperty("--f",Math.max(0,Math.min(1,r-k)).toFixed(3)));
+  $("#m").textContent=M[i];$("#r").textContent="₹"+r.toFixed(1);$("#c").textContent="₹"+card[i].toFixed(2)+" lakh crore";$("#u").textContent="₹"+val[i].toFixed(2)+" lakh crore";
+  $(".knob").style.setProperty("--x",i/9);ticks.forEach((t,k)=>t.classList.toggle("on",k===i));R.setAttribute("aria-valuetext",`${M[i]}: ${r.toFixed(1)} rupees on UPI for each rupee on cards`);
+  if(save)history.replaceState(null,"","#month=2026-"+String(i+1).padStart(2,"0"));
+}
+const read=()=>{const m=location.hash.match(/^#month=2026-(\d\d)$/);if(m&&m[1]>=1&&m[1]<=10)R.value=m[1]-1};
+R.addEventListener("input",()=>show());R.addEventListener("change",()=>show(1));addEventListener("hashchange",()=>{read();show()});read();show();
+const open=()=>{const t=/^#[\w-]+$/.test(location.hash)&&$(location.hash),d=t&&t.closest("details");if(d){d.open=true;t.scrollIntoView()}};open();addEventListener("hashchange",open);
+let folded=[];addEventListener("beforeprint",()=>{folded=[...document.querySelectorAll("details:not([open])")];folded.forEach(d=>d.open=true)});addEventListener("afterprint",()=>folded.forEach(d=>d.open=false));
+const T=$(".theme"),D=document.documentElement,dark=()=>D.dataset.theme?D.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,name=()=>{T.textContent=dark()?"Light":"Dark";T.setAttribute("aria-label",`Switch to ${dark()?"light":"dark"} mode`)};
+T.addEventListener("click",()=>{D.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",D.dataset.theme)}catch{}name()});name();
 })();
-
-
-var m=["J","F","M","A","M","J","J","A","S","O","N"];
-var vol=[21.70,20.39,22.64,22.35,23.20,22.72,23.66,24.51,24.07,25.47,24.72];
-var val=[28.33,26.84,29.53,29.03,29.90,28.92,29.88,29.82,29.37,31.53,31.13];
-var card=[2.00,1.77,2.19,1.97,2.02,2.01,2.08,2.02,2.04,2.45];
-var tkt=val.map(function(v,i){return Math.round(v*1e12/(vol[i]*1e9));});
-barChart(document.getElementById("a"),{labels:m,values:vol,fmt:function(v){return v;},valFmt:function(v){return v.toFixed(2);},label:"UPI transactions in billions"});
-lineChart(document.getElementById("b"),{labels:m,series:[{values:tkt,color:"--signal",area:true}],min:1150,max:1350,left:52,fmt:function(v){return "₹"+v.toLocaleString("en-IN");},label:"Average UPI payment in rupees"});
-var names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct"], tb=document.getElementById("ratio");
-card.forEach(function(c,i){ tb.insertAdjacentHTML("beforeend","<tr><td>"+names[i]+"</td><td class='num'>"+val[i].toFixed(2)+"</td><td class='num'>"+c.toFixed(2)+"</td><td class='num'>"+(val[i]/c).toFixed(1)+"×</td></tr>"); });
-
 </script>
-<script src="../../assets/study.js" defer></script>
 </body>
 </html>

@@ -3,153 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SQL Data Workbench</title>
-<meta name="description" content="The portfolio's RBI and NPCI datasets in SQLite, with six queries and their results.">
+<!-- The source of this page is github.com/abhinav-tarkar/sql-workbench, folder page/. The website holds an identical copy. -->
+<title>SQL Workbench: query India's payments data in your browser</title>
+<meta name="description" content="Run and edit SQL on RBI and NPCI payments data, live in the browser. Six worked queries with window functions and CTEs, and eight exercises that check your answer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL Workbench">
+<meta property="og:description" content="Run and edit SQL on RBI and NPCI payments data, live in the browser. Eight exercises check your answer.">
+<meta property="og:url" content="https://abhinav-tarkar.github.io/sql/">
+<link rel="canonical" href="https://abhinav-tarkar.github.io/sql/">
+<meta name="theme-color" content="#e3edf9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1d38" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d1d38'/%3E%3Cpath d='M12 18l14 14-14 14M32 48h22' fill='none' stroke='%23ff9ed2' stroke-width='7'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="fonts/commit-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light}
-/* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
-:root{
-  --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
-  --accent:#2747d0; --accent-soft:#e3e8fb; --signal:#c77700; --signal-soft:#fbefd9; --good:#13795b;
-  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
-  --radius:10px;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark }
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0;
-  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.wrap{max-width:1040px; margin:0 auto}
-h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.015em}
-h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700}
-h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem); font-weight:650}
-h3{font-size:1.25rem; font-weight:650}
-p{margin:0; max-width:65ch}
-a{color:var(--accent); text-underline-offset:3px}
-a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
-.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)}
-section{padding-block:var(--s8) 0}
-.sec-head{display:grid; gap:var(--s3); margin-bottom:var(--s6)}
-.chip{display:inline-flex; align-items:center; gap:.35em; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em;
-  padding:.2rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface); white-space:nowrap}
-.chip.work{border-color:transparent; background:var(--accent-soft); color:var(--accent)}
-.chip.learn{border-color:transparent; background:var(--signal-soft); color:var(--signal)}
-.btn{display:inline-flex; align-items:center; gap:.4rem; font:600 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
-  border:1px solid var(--accent); background:var(--accent); color:var(--bg); text-decoration:none; cursor:pointer}
-.btn.ghost{background:transparent; color:var(--accent)}
-.btn:hover{filter:brightness(1.08)}
-.chart{width:100%; height:auto; display:block}
-.chart text{fill:var(--muted); font-family:var(--f-mono); font-size:11px}
-.chart .grid{stroke:var(--line); stroke-width:1}
-.src{font-size:.8rem; color:var(--muted)}
-footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
-@media (prefers-reduced-motion: no-preference){ .rise{animation:rise .6s ease-out both} @keyframes rise{from{transform:translateY(8px)}to{transform:none}} }
-
-:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
-.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
-.back:hover{color:var(--ink)}
+@font-face {font-family:'Commit Mono';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/commit-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family:'Commit Mono';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/commit-mono-latin-700-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+:root{color-scheme:light;--bg:#e3edf9;--pane:#fbfdff;--ink:#0d2140;--soft:#48607f;--line:#b3c7df;--sel:#cfe0f4;--kw:#a80f64;--fn:#1f49bd;--st:#18693a;--nu:#924300;--run:#a80f64;--on:#fff;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1d38;--pane:#132747;--ink:#e6effb;--soft:#9fb5d1;--line:#2f4a72;--sel:#21406d;--kw:#ff9ed2;--fn:#9dbdff;--st:#8fe0ae;--nu:#ffbf80;--run:#ff9ed2;--on:#0d1d38;--bad:#ff9c94}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1d38;--pane:#132747;--ink:#e6effb;--soft:#9fb5d1;--line:#2f4a72;--sel:#21406d;--kw:#ff9ed2;--fn:#9dbdff;--st:#8fe0ae;--nu:#ffbf80;--run:#ff9ed2;--on:#0d1d38;--bad:#ff9c94}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 "Commit Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
+h1,h2,p,ol,ul{margin:0}h1{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.2;letter-spacing:-.04em;font-weight:700}h2{font-size:1rem;font-weight:700}
+a{color:var(--fn);text-underline-offset:4px}button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}:focus-visible{outline:3px solid var(--fn);outline-offset:-1px}
+.w{max-width:1280px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left))}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px}nav>*{min-height:52px;display:inline-flex;align-items:center;color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}.theme{margin-left:auto;text-decoration:underline;text-underline-offset:4px;padding:0}
+header{padding:18px 0 24px;display:grid;gap:10px}header p{color:var(--soft);max-width:78ch}
+.lab{display:grid;grid-template-columns:280px minmax(0,1fr);border:1px solid var(--line);background:var(--pane);position:relative;overflow:hidden}
+.files{border-right:1px solid var(--line);padding:14px 0;font-size:14.5px}.files h2{padding:4px 16px 8px}.files h2+ol{margin-bottom:16px}.files ol{list-style:none;padding:0}.files button{display:grid;grid-template-columns:2.4em 1fr;width:100%;text-align:left;padding:8px 16px;line-height:1.4;min-height:44px;align-items:center}.files button:hover{background:color-mix(in srgb,var(--sel) 45%,transparent)}.files [aria-current=true]{background:var(--sel);font-weight:700}.files .k{color:var(--soft);font-weight:400}.files .ok .k{color:var(--st);font-weight:700}
+.pick{display:none}
+.main{min-width:0;display:grid;align-content:start}
+.ask{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;display:flex;gap:16px;justify-content:space-between;align-items:center}.ask button{font-weight:400;min-height:44px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;color:var(--fn);padding:0}
+.ed{position:relative;display:grid;overflow:auto;max-height:440px;min-height:180px}.ed pre,.ed textarea{grid-area:1/1;margin:0;padding:18px;font:inherit;line-height:1.65;white-space:pre;tab-size:2;min-width:100%;width:max-content;border:0;letter-spacing:0}
+.ed textarea{width:100%;height:100%;color:transparent;caret-color:var(--ink);background:none;resize:none;outline:none;overflow:hidden;z-index:1}.ed:focus-within{box-shadow:inset 0 0 0 3px var(--fn)}.ed ::selection{background:color-mix(in srgb,var(--fn) 32%,transparent)}
+.kw{color:var(--kw);font-weight:700}.fn{color:var(--fn)}.st{color:var(--st)}.nu{color:var(--nu)}.cm{color:var(--soft)}
+.wipe{position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(transparent,color-mix(in srgb,var(--run) 34%,transparent));border-bottom:3px solid var(--run);opacity:0;pointer-events:none;z-index:2}
+.go{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 18px;border-block:1px solid var(--line)}.go .run{background:var(--run);color:var(--on);font-weight:700;min-height:46px;padding:0 22px}.go .run:active{transform:translateY(1px)}.go .alt{min-height:46px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}.go output{color:var(--soft);margin-left:auto}.go output.good{color:var(--st);font-weight:700}.go output.bad{color:var(--bad);font-weight:700}
+.out{overflow:auto;max-height:520px;min-height:200px}.out p{padding:18px;color:var(--soft)}.out .err{color:var(--bad)}table{border-collapse:collapse;min-width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:7px 18px;text-align:right;white-space:nowrap}th:first-child,td:first-child,.tx{text-align:left}th{position:sticky;top:0;background:var(--sel);font-weight:700;z-index:1}tbody tr:nth-child(even){background:color-mix(in srgb,var(--sel) 28%,transparent)}.null{color:var(--soft)}
+.schema{position:absolute;inset:0 0 0 auto;width:min(430px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:5;overflow:auto;transform:translateX(101%);visibility:hidden;transition:transform .2s cubic-bezier(.2,.9,.3,1),visibility .2s;padding:0 18px 20px}.schema.open{transform:none;visibility:visible}.schema>div{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);min-height:58px}.schema .x{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--fn)}
+.schema section{padding:12px 0;border-top:1px solid var(--line)}.schema dl{margin:6px 0 0;display:grid;gap:7px}.schema dt button{color:var(--fn);padding:2px 0;text-align:left}.schema dd{margin:0;color:var(--soft);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:4px 30px;padding:22px 0 40px;color:var(--soft)}.foot a{min-height:44px;display:inline-flex;align-items:center}.foot p{width:100%;max-width:80ch;font-size:14.5px}
+@media(max-width:860px){.files{display:none}.pick{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.pick select{width:100%;min-height:48px;background:var(--pane);border:1px solid var(--line);padding:0 10px}.lab{grid-template-columns:minmax(0,1fr)}.ed{max-height:340px}.go output{margin:0;width:100%}.ed pre,.ed textarea{font-size:16px;padding:16px 14px}th,td{padding:7px 14px}nav{gap:0 12px;font-size:14px}body{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav,.go,.files,.pick,.schema,.ask button{display:none}.lab{display:block}.ed,.out{max-height:none;overflow:visible}body{background:#fff}}
 </style>
-<style id="minimal-theme">
-/* Minimal paper & ink theme shared with the home page: overrides the tokens above.
-   Same fonts, quiet lowercase labels, no entrance animation. */
-:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
-  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --radius:8px; --subtle:#f4f3ef;
-  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c} }
-:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c}
-body{-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-weight:600; letter-spacing:-.02em}
-.eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
-table th{text-transform:lowercase; letter-spacing:0}
-/* ink instead of bright blue for text, numbers and buttons (blue stays in the charts) */
-body a{color:inherit; text-decoration-color:var(--line)}
-body a:hover{text-decoration-color:currentColor}
-body .kpi b{color:var(--ink); font-weight:500}
-body .btn{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:500}
-body .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
-body .btn:hover{filter:none}
-body .btn.ghost:hover{border-color:var(--ink)}
-body .chip.work{background:var(--subtle); color:var(--ink)}
-body .answer{border-left-color:var(--ink); background:transparent}
-.rise{animation:none}
-a{text-underline-offset:3px}
-</style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
-<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/study.css">
 </head>
 <body>
-<div class="wrap">
-  <div class="top"><a class="me" href="../">Abhinav Tarkar</a><a href="../#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
-  
-<style>
-.q{display:grid; gap:var(--s3); padding-block:var(--s5); border-top:1px solid var(--line)}
-pre{margin:0; overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:var(--s4); font:13px/1.55 var(--f-mono); color:var(--ink)}
-.tablewrap{overflow-x:auto} table{border-collapse:collapse; width:100%; font-size:.9rem; min-width:420px}
-th,td{text-align:left; padding:.5rem .7rem; border-bottom:1px solid var(--line); white-space:nowrap} th{font:600 .72rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
-td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:right}
-.phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6)}
-</style>
-<header class="phead">
-  <div class="eyebrow">Data workbench · SQLite</div>
-  <h1>The project numbers, queried in SQL</h1>
-  <p class="muted" style="font-size:1.1rem">All three datasets loaded into one SQLite database, then queried with joins, CTEs and window functions. Every result below was produced by the query above it. To run it yourself, get the <a href="https://github.com/abhinav-tarkar/sql-workbench">SQL Workbench repository</a> and use <span class="mono">python run.py</span>.</p>
-  <p class="src">The tables, these six queries, the script and eight exercises are in <a href="https://github.com/abhinav-tarkar/sql-workbench">sql-workbench</a>.</p>
-</header>
-<article class="q"><h3>Q1. Spend per card each month, and its month-on-month change</h3><pre><code>SELECT month,
-       ROUND(spend_inr_lakh_cr * 1e12 / (cards_outstanding_mn * 1e6)) AS spend_per_card_inr,
-       ROUND(100.0 * (spend_inr_lakh_cr / cards_outstanding_mn)
-             / LAG(spend_inr_lakh_cr / cards_outstanding_mn) OVER (ORDER BY month) - 100, 1) AS mom_change_pct
-FROM card_monthly
-ORDER BY month;</code></pre><div class="tablewrap"><table><thead><tr><th>month</th><th>spend_per_card_inr</th><th>mom_change_pct</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">17,145</td><td class="num muted">—</td></tr><tr><td>2026-02</td><td class="num">15,038</td><td class="num">-12.3</td></tr><tr><td>2026-03</td><td class="num">18,461</td><td class="num">22.8</td></tr><tr><td>2026-04</td><td class="num">16,494</td><td class="num">-10.7</td></tr><tr><td>2026-05</td><td class="num">16,763</td><td class="num">1.6</td></tr><tr><td>2026-06</td><td class="num">16,530</td><td class="num">-1.4</td></tr><tr><td>2026-07</td><td class="num">16,930</td><td class="num">2.4</td></tr><tr><td>2026-08</td><td class="num">16,284</td><td class="num">-3.8</td></tr><tr><td>2026-09</td><td class="num">16,281</td><td class="num">-0</td></tr><tr><td>2026-10</td><td class="num">19,334</td><td class="num">18.8</td></tr></tbody></table></div></article><article class="q"><h3>Q2. Net cards added each month (millions)</h3><pre><code>SELECT month,
-       cards_outstanding_mn,
-       ROUND(cards_outstanding_mn - LAG(cards_outstanding_mn) OVER (ORDER BY month), 2) AS net_added_mn
-FROM card_monthly
-ORDER BY month;</code></pre><div class="tablewrap"><table><thead><tr><th>month</th><th>cards_outstanding_mn</th><th>net_added_mn</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">116.65</td><td class="num muted">—</td></tr><tr><td>2026-02</td><td class="num">117.7</td><td class="num">1.05</td></tr><tr><td>2026-03</td><td class="num">118.63</td><td class="num">0.93</td></tr><tr><td>2026-04</td><td class="num">119.44</td><td class="num">0.81</td></tr><tr><td>2026-05</td><td class="num">120.5</td><td class="num">1.06</td></tr><tr><td>2026-06</td><td class="num">121.6</td><td class="num">1.1</td></tr><tr><td>2026-07</td><td class="num">122.86</td><td class="num">1.26</td></tr><tr><td>2026-08</td><td class="num">124.05</td><td class="num">1.19</td></tr><tr><td>2026-09</td><td class="num">125.3</td><td class="num">1.25</td></tr><tr><td>2026-10</td><td class="num">126.72</td><td class="num">1.42</td></tr></tbody></table></div></article><article class="q"><h3>Q3. Months where the card base grew but spend per card fell</h3><pre><code>WITH m AS (
-  SELECT month, cards_outstanding_mn,
-         spend_inr_lakh_cr / cards_outstanding_mn AS ppc,
-         LAG(cards_outstanding_mn) OVER (ORDER BY month) AS prev_cards,
-         LAG(spend_inr_lakh_cr / cards_outstanding_mn) OVER (ORDER BY month) AS prev_ppc
-  FROM card_monthly
-)
-SELECT month,
-       ROUND(cards_outstanding_mn - prev_cards, 2) AS cards_added_mn,
-       ROUND(100.0 * ppc / prev_ppc - 100, 1)      AS spend_per_card_change_pct
-FROM m
-WHERE cards_outstanding_mn &gt; prev_cards AND ppc &lt; prev_ppc
-ORDER BY month;</code></pre><div class="tablewrap"><table><thead><tr><th>month</th><th>cards_added_mn</th><th>spend_per_card_change_pct</th></tr></thead><tbody><tr><td>2026-02</td><td class="num">1.05</td><td class="num">-12.3</td></tr><tr><td>2026-04</td><td class="num">0.81</td><td class="num">-10.7</td></tr><tr><td>2026-06</td><td class="num">1.1</td><td class="num">-1.4</td></tr><tr><td>2026-08</td><td class="num">1.19</td><td class="num">-3.8</td></tr><tr><td>2026-09</td><td class="num">1.25</td><td class="num">-0</td></tr></tbody></table></div></article><article class="q"><h3>Q4. Issuer ranking by spend per card, April 2026</h3><pre><code>SELECT issuer,
-       ROUND(spend_inr_cr * 1e7 / (cards_outstanding_mn * 1e6)) AS spend_per_card_inr,
-       spend_yoy_pct,
-       RANK() OVER (ORDER BY spend_inr_cr / cards_outstanding_mn DESC) AS rank_by_spend_per_card
-FROM issuer_apr2026
-ORDER BY rank_by_spend_per_card;</code></pre><div class="tablewrap"><table><thead><tr><th>issuer</th><th>spend_per_card_inr</th><th>spend_yoy_pct</th><th>rank_by_spend_per_card</th></tr></thead><tbody><tr><td>HDFC Bank</td><td class="num">21,977</td><td class="num">12.34</td><td>1</td></tr><tr><td>SBI Card</td><td class="num">17,060</td><td class="num">28.98</td><td>2</td></tr><tr><td>ICICI Bank</td><td class="num">16,927</td><td class="num">-7.35</td><td>3</td></tr></tbody></table></div></article><article class="q"><h3>Q5. UPI average ticket and UPI value versus all card spend</h3><pre><code>SELECT u.month,
-       ROUND(u.upi_value_inr_lakh_cr * 1e12 / (u.upi_volume_bn * 1e9)) AS upi_avg_ticket_inr,
-       ROUND(u.upi_value_inr_lakh_cr / c.spend_inr_lakh_cr, 1)          AS upi_to_card_value_x
-FROM upi_monthly u
-LEFT JOIN card_monthly c ON c.month = u.month
-ORDER BY u.month;</code></pre><div class="tablewrap"><table><thead><tr><th>month</th><th>upi_avg_ticket_inr</th><th>upi_to_card_value_x</th></tr></thead><tbody><tr><td>2026-01</td><td class="num">1,306</td><td class="num">14.2</td></tr><tr><td>2026-02</td><td class="num">1,316</td><td class="num">15.2</td></tr><tr><td>2026-03</td><td class="num">1,304</td><td class="num">13.5</td></tr><tr><td>2026-04</td><td class="num">1,299</td><td class="num">14.7</td></tr><tr><td>2026-05</td><td class="num">1,289</td><td class="num">14.8</td></tr><tr><td>2026-06</td><td class="num">1,273</td><td class="num">14.4</td></tr><tr><td>2026-07</td><td class="num">1,263</td><td class="num">14.4</td></tr><tr><td>2026-08</td><td class="num">1,217</td><td class="num">14.8</td></tr><tr><td>2026-09</td><td class="num">1,220</td><td class="num">14.4</td></tr><tr><td>2026-10</td><td class="num">1,238</td><td class="num">12.9</td></tr><tr><td>2026-11</td><td class="num">1,259</td><td class="num muted">—</td></tr></tbody></table></div></article><article class="q"><h3>Q6. Named complaint categories ranked, with running share (the residual &#x27;All other grounds&#x27; is excluded)</h3><pre><code>SELECT category,
-       share_pct,
-       RANK() OVER (ORDER BY share_pct DESC) AS rnk,
-       ROUND(SUM(share_pct) OVER (ORDER BY share_pct DESC ROWS UNBOUNDED PRECEDING), 2) AS running_share_pct
-FROM ombudsman_fy25
-WHERE category &lt;&gt; &#x27;All other grounds&#x27;
-ORDER BY rnk;</code></pre><div class="tablewrap"><table><thead><tr><th>category</th><th>share_pct</th><th>rnk</th><th>running_share_pct</th></tr></thead><tbody><tr><td>Loans and advances</td><td class="num">29.25</td><td>1</td><td class="num">29.25</td></tr><tr><td>Credit cards</td><td class="num">17.15</td><td>2</td><td class="num">46.4</td></tr><tr><td>Mobile / electronic banking</td><td class="num">16.86</td><td>3</td><td class="num">63.26</td></tr><tr><td>Deposit accounts</td><td class="num">16.84</td><td>4</td><td class="num">80.1</td></tr></tbody></table></div></article>
-  <nav class="nextup" aria-label="More projects"><div><span>That’s all of them</span><a href="../">Back to the start</a></div><a href="../#work">All projects</a></nav>
-  <footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample and public data only.</p></footer>
+<div class="w">
+<nav aria-label="Site"><a href="https://abhinav-tarkar.github.io/"><b>Abhinav Tarkar</b></a><a href="https://abhinav-tarkar.github.io/#work">All projects</a><a href="https://github.com/abhinav-tarkar/sql-workbench">Code</a><button type="button" class="theme">Dark</button></nav>
+<main>
+<header><h1>Query India's payments data</h1><p>Four small tables of RBI and NPCI figures, in a real SQLite database that runs inside this page. Change any query and run it. The exercises check your answer.</p></header>
+<div class="lab">
+<div class="files"><h2>Worked queries</h2><ol id="qs"></ol><h2>Exercises</h2><ol id="es"></ol></div>
+<div class="main">
+<label class="pick"><select id="pick" aria-label="Choose a query or an exercise"></select></label>
+<div class="ask"><span id="title">Loading the queries</span><button type="button" id="tables" aria-expanded="false" aria-controls="schema">Tables</button></div>
+<div class="ed"><pre aria-hidden="true"><code id="hl"></code></pre><textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="SQL query. Press Control and Enter to run."></textarea><div class="wipe"></div></div>
+<div class="go"><button type="button" class="run" id="run">Run</button><button type="button" class="alt" id="answer" hidden>Show an answer</button><button type="button" class="alt" id="reset" hidden>Undo my changes</button><output id="msg" aria-live="polite"></output></div>
+<div class="out" id="out" tabindex="0" role="region" aria-label="Result"><p>The database is starting. It is about 1 MB, downloaded once.</p></div>
 </div>
-<script src="../assets/study.js" defer></script>
+<aside class="schema" id="schema" aria-label="Tables"><div><h2>Tables</h2><button type="button" class="x">Close</button></div></aside>
+</div>
+</main>
+<div class="foot"><a href="https://github.com/abhinav-tarkar/sql-workbench">Run it on your own computer</a><a href="https://github.com/abhinav-tarkar/india-payments-data">Where the numbers come from</a><a href="https://abhinav-tarkar.github.io/#work">All projects</a><p>Built by Abhinav Kumar Tarkar as a portfolio project. Public data only. Nothing you type leaves this page.</p></div>
+</div>
+<noscript><p class="w">This lab needs JavaScript. The same queries and answers are on <a href="https://github.com/abhinav-tarkar/sql-workbench">GitHub</a>.</p></noscript>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),ENGINE=new URL("../datapath/vendor/",location.href).href,still=matchMedia("(prefers-reduced-motion:reduce)");
+const T=$(".theme"),D=document.documentElement,dark=()=>D.dataset.theme?D.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,name=()=>{T.textContent=dark()?"Light":"Dark";T.setAttribute("aria-label",`Switch to ${dark()?"light":"dark"} mode`)};
+T.onclick=()=>{D.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",D.dataset.theme)}catch{}name()};name();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const KW=/^(select|from|where|order|by|as|with|on|join|left|inner|group|having|limit|and|or|not|case|when|then|else|end|over|partition|rows|unbounded|preceding|desc|asc|distinct|union|all|is|null|in|between|like)$/i;
+const paint=s=>s.replace(/(--[^\n]*)|('(?:[^']|'')*')|\b(\d+(?:\.\d+)?(?:e\d+)?)\b|\b([a-z_]\w*)\b(\s*\()?|[<>&]/gi,(m,c,q,n,w,p="")=>c?`<i class="cm">${esc(c)}</i>`:q?`<span class="st">${esc(q)}</span>`:n?`<span class="nu">${n}</span>`:w?(KW.test(w)?`<span class="kw">${w}</span>`:p?`<span class="fn">${w}</span>`:w)+p:esc(m));
+const ed=$("#sql"),hl=$("#hl"),out=$("#out"),msg=$("#msg");let lab,db,now,mine={},done=new Set;
+try{done=new Set(JSON.parse(localStorage.getItem("sql-done")||"[]"))}catch{}
+const show=()=>{hl.innerHTML=paint(ed.value)+"\n"};
+const say=(t,c="")=>{msg.textContent=t;msg.className=c};
+const all=()=>[...lab.queries.map(q=>({...q,key:"q"+q.id})),...lab.exercises.map(e=>({...e,key:"e"+e.id,task:true}))];
+const start=x=>x.task?"-- "+x.title+"\n":x.sql;
+function list(){
+  for(const[el,pre]of[["#qs","q"],["#es","e"]])$(el).innerHTML=all().filter(x=>x.key[0]===pre).map(x=>`<li><button type="button" data-k="${x.key}" class="${done.has(x.key)?"ok":""}" aria-current="${x===now||x.key===now?.key}"><span class="k">${done.has(x.key)?"✓":x.id}</span><span>${esc(x.title)}${done.has(x.key)?'<span hidden> (solved)</span>':""}</span></button></li>`).join("");
+  $("#pick").innerHTML=[["Worked queries","q"],["Exercises","e"]].map(([t,p])=>`<optgroup label="${t}">${all().filter(x=>x.key[0]===p).map(x=>`<option value="${x.key}"${x.key===now?.key?" selected":""}>${x.id}. ${esc(x.title)}${done.has(x.key)?" (solved)":""}</option>`).join("")}</optgroup>`).join("");
+}
+function open(key,run){
+  const x=all().find(a=>a.key===key)||all()[0];if(now)mine[now.key]=ed.value;now=x;ed.value=mine[x.key]??start(x);show();list();say("");
+  $("#title").textContent=x.title;$("#answer").hidden=!x.task;$("#run").textContent=x.task?"Run and check":"Run";edited();
+  if(location.hash.slice(1)!==x.key)history.replaceState(null,"","#"+x.key);
+  if(x.task&&ed.value===start(x))out.innerHTML="<p>Write a query above, then run it. Open Tables to see the columns.</p>";else if(run)go();
+}
+const edited=()=>{$("#reset").hidden=ed.value===start(now)};
+const same=(a,b,ordered)=>{const f=r=>r.map(v=>v===null?"":typeof v==="number"?Number(v.toFixed(1)):String(v)).join("\u0001"),k=x=>{const v=x.values.map(f);return ordered?v:v.sort()};return a.columns.length===b.columns.length&&JSON.stringify(k(a))===JSON.stringify(k(b))};
+function table(r){
+  const num=r.columns.map((_,i)=>r.values.some(v=>v[i]!==null)&&r.values.every(v=>v[i]===null||typeof v[i]==="number")),f=v=>v===null?'<span class="null">null</span>':typeof v==="number"?v.toLocaleString("en-IN",{maximumFractionDigits:2}):esc(v);
+  out.innerHTML=`<table><thead><tr>${r.columns.map((c,i)=>`<th class="${num[i]?"":"tx"}">${esc(c)}</th>`).join("")}</tr></thead><tbody>${r.values.slice(0,300).map(v=>`<tr>${v.map((c,i)=>`<td class="${num[i]?"":"tx"}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;out.scrollTop=0;
+  if(!still.matches)[...out.querySelectorAll("tbody tr")].slice(0,14).forEach((tr,i)=>tr.animate([{opacity:0,transform:"translateX(-10px)"},{opacity:1,transform:"none"}],{duration:200,delay:90+i*28,fill:"backwards",easing:"ease-out"}));
+}
+function go(){
+  if(!db)return;const box=$(".ed");
+  if(!still.matches)$(".wipe").animate([{transform:"translateY(-46px)",opacity:1},{transform:`translateY(${Math.min(box.scrollHeight,box.clientHeight)-46}px)`,opacity:1,offset:.9},{transform:`translateY(${Math.min(box.scrollHeight,box.clientHeight)-46}px)`,opacity:0}],{duration:360,easing:"cubic-bezier(.4,0,.3,1)"});
+  let r;const t=performance.now();
+  try{r=db.exec(ed.value).at(-1)}catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;say("SQLite could not run this","bad");return}
+  const ms=performance.now()-t;
+  if(!r){out.innerHTML="<p>The query ran and returned no rows.</p>";say(now.task?"No rows to check yet":"0 rows");return}
+  table(r);const n=`${r.values.length} row${r.values.length===1?"":"s"} in ${ms<1?"under 1":Math.round(ms)} ms`;
+  if(!now.task)return say(n);
+  if(same(r,db.exec(now.sql)[0],/order by[^)]*$/i.test(now.sql))){done.add(now.key);try{localStorage.setItem("sql-done",JSON.stringify([...done]))}catch{}list();say("Correct","good")}else say("Not the expected result yet. Check the columns, rows and order","bad");
+}
+ed.addEventListener("input",()=>{show();edited()});
+ed.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();go()}});
+$("#run").onclick=go;$("#reset").onclick=()=>{ed.value=start(now);show();edited();say("")};
+$("#answer").onclick=()=>{ed.value=now.sql;show();edited();say("One possible answer. Run it to see the result")};
+for(const l of["#qs","#es"])$(l).addEventListener("click",e=>{const b=e.target.closest("button");if(b){open(b.dataset.k,true);$(`[data-k="${b.dataset.k}"]`).focus()}});
+$("#pick").onchange=e=>open(e.target.value,true);
+const S=$("#schema"),B=$("#tables"),drawer=o=>{S.classList.toggle("open",o);B.setAttribute("aria-expanded",o);(o?S.querySelector(".x"):B).focus()};
+B.onclick=()=>drawer(!S.classList.contains("open"));S.querySelector(".x").onclick=()=>drawer(false);S.addEventListener("keydown",e=>{if(e.key==="Escape")drawer(false)});
+try{
+  lab=await(await fetch("lab.json")).json();
+  S.insertAdjacentHTML("beforeend",lab.tables.map(t=>`<section><h2>${t.name}</h2><p class="cm">${t.rows.length} rows</p><dl>${t.columns.map(c=>`<dt><button type="button" data-c="${c.name}" title="Put this name in the query">${c.name}</button></dt><dd>${esc(c.note||(c.type==="TEXT"?"text":"number"))}</dd>`).join("")}</dl></section>`).join(""));
+  S.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){ed.setRangeText(b.dataset.c,ed.selectionStart,ed.selectionEnd,"end");show();edited();drawer(false);ed.focus()}});
+  open(location.hash.slice(1)||"q1");addEventListener("hashchange",()=>open(location.hash.slice(1),true));
+  await new Promise((ok,no)=>document.head.append(Object.assign(document.createElement("script"),{src:ENGINE+"sql-wasm.js",onload:ok,onerror:no})));
+  const SQL=await initSqlJs({locateFile:f=>ENGINE+f});const d=new SQL.Database;d.run(lab.schema);
+  for(const t of lab.tables){const st=d.prepare(`INSERT INTO ${t.name} VALUES (${t.columns.map(()=>"?")})`);t.rows.forEach(r=>st.run(r));st.free()}
+  db=d;if(!now.task||ed.value!==start(now))go();else say("Ready");
+}catch(e){out.innerHTML='<p class="err">The database could not start. Reload the page, or run the queries from GitHub.</p>'}
+})();
+</script>
 </body>
 </html>

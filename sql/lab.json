@@ -1,0 +1,196 @@
+{
+ "schema": "-- Portfolio data model: three public datasets, one table each.\nCREATE TABLE card_monthly (\n  month                 TEXT PRIMARY KEY,   -- 'YYYY-MM'\n  cards_outstanding_mn  REAL NOT NULL,      -- millions of credit cards\n  spend_inr_lakh_cr     REAL NOT NULL       -- monthly spend, Rs lakh crore (1 = Rs 10^12)\n);\nCREATE TABLE issuer_apr2026 (\n  issuer                TEXT PRIMARY KEY,\n  spend_inr_cr          REAL NOT NULL,      -- Rs crore (1 = Rs 10^7)\n  cards_outstanding_mn  REAL NOT NULL,\n  spend_yoy_pct         REAL\n);\nCREATE TABLE upi_monthly (\n  month                 TEXT PRIMARY KEY,\n  upi_volume_bn         REAL NOT NULL,      -- billions of transactions\n  upi_value_inr_lakh_cr REAL NOT NULL\n);\nCREATE TABLE ombudsman_fy25 (\n  category              TEXT PRIMARY KEY,\n  share_pct             REAL NOT NULL       -- share of complaints at RBI Ombudsman offices\n);\n",
+ "tables": [
+  {
+   "name": "card_monthly",
+   "columns": [
+    {
+     "name": "month",
+     "type": "TEXT",
+     "note": "'YYYY-MM'"
+    },
+    {
+     "name": "cards_outstanding_mn",
+     "type": "REAL",
+     "note": "millions of credit cards"
+    },
+    {
+     "name": "spend_inr_lakh_cr",
+     "type": "REAL",
+     "note": "monthly spend, Rs lakh crore (1 = Rs 10^12)"
+    }
+   ],
+   "rows": [
+    ["2026-01", 116.65, 2.0],
+    ["2026-02", 117.7, 1.77],
+    ["2026-03", 118.63, 2.19],
+    ["2026-04", 119.44, 1.97],
+    ["2026-05", 120.5, 2.02],
+    ["2026-06", 121.6, 2.01],
+    ["2026-07", 122.86, 2.08],
+    ["2026-08", 124.05, 2.02],
+    ["2026-09", 125.3, 2.04],
+    ["2026-10", 126.72, 2.45]
+   ]
+  },
+  {
+   "name": "issuer_apr2026",
+   "columns": [
+    {
+     "name": "issuer",
+     "type": "TEXT",
+     "note": ""
+    },
+    {
+     "name": "spend_inr_cr",
+     "type": "REAL",
+     "note": "Rs crore (1 = Rs 10^7)"
+    },
+    {
+     "name": "cards_outstanding_mn",
+     "type": "REAL",
+     "note": ""
+    },
+    {
+     "name": "spend_yoy_pct",
+     "type": "REAL",
+     "note": ""
+    }
+   ],
+   "rows": [
+    ["HDFC Bank", 58106.22, 26.44, 12.34],
+    ["SBI Card", 37940.43, 22.24, 28.98],
+    ["ICICI Bank", 32499.1, 19.2, -7.35]
+   ]
+  },
+  {
+   "name": "upi_monthly",
+   "columns": [
+    {
+     "name": "month",
+     "type": "TEXT",
+     "note": ""
+    },
+    {
+     "name": "upi_volume_bn",
+     "type": "REAL",
+     "note": "billions of transactions"
+    },
+    {
+     "name": "upi_value_inr_lakh_cr",
+     "type": "REAL",
+     "note": ""
+    }
+   ],
+   "rows": [
+    ["2026-01", 21.7, 28.33],
+    ["2026-02", 20.39, 26.84],
+    ["2026-03", 22.64, 29.53],
+    ["2026-04", 22.35, 29.03],
+    ["2026-05", 23.2, 29.9],
+    ["2026-06", 22.72, 28.92],
+    ["2026-07", 23.66, 29.88],
+    ["2026-08", 24.51, 29.82],
+    ["2026-09", 24.07, 29.37],
+    ["2026-10", 25.47, 31.53],
+    ["2026-11", 24.72, 31.13]
+   ]
+  },
+  {
+   "name": "ombudsman_fy25",
+   "columns": [
+    {
+     "name": "category",
+     "type": "TEXT",
+     "note": ""
+    },
+    {
+     "name": "share_pct",
+     "type": "REAL",
+     "note": "share of complaints at RBI Ombudsman offices"
+    }
+   ],
+   "rows": [
+    ["Loans and advances", 29.25],
+    ["Credit cards", 17.15],
+    ["Mobile / electronic banking", 16.86],
+    ["Deposit accounts", 16.84],
+    ["All other grounds", 19.9]
+   ]
+  }
+ ],
+ "queries": [
+  {
+   "id": "1",
+   "title": "Spend per card each month, and its month-on-month change",
+   "sql": "SELECT month,\n       ROUND(spend_inr_lakh_cr * 1e12 / (cards_outstanding_mn * 1e6)) AS spend_per_card_inr,\n       ROUND(100.0 * (spend_inr_lakh_cr / cards_outstanding_mn)\n             / LAG(spend_inr_lakh_cr / cards_outstanding_mn) OVER (ORDER BY month) - 100, 1) AS mom_change_pct\nFROM card_monthly\nORDER BY month;"
+  },
+  {
+   "id": "2",
+   "title": "Net cards added each month (millions)",
+   "sql": "SELECT month,\n       cards_outstanding_mn,\n       ROUND(cards_outstanding_mn - LAG(cards_outstanding_mn) OVER (ORDER BY month), 2) AS net_added_mn\nFROM card_monthly\nORDER BY month;"
+  },
+  {
+   "id": "3",
+   "title": "Months where the card base grew but spend per card fell",
+   "sql": "WITH m AS (\n  SELECT month, cards_outstanding_mn,\n         spend_inr_lakh_cr / cards_outstanding_mn AS ppc,\n         LAG(cards_outstanding_mn) OVER (ORDER BY month) AS prev_cards,\n         LAG(spend_inr_lakh_cr / cards_outstanding_mn) OVER (ORDER BY month) AS prev_ppc\n  FROM card_monthly\n)\nSELECT month,\n       ROUND(cards_outstanding_mn - prev_cards, 2) AS cards_added_mn,\n       ROUND(100.0 * ppc / prev_ppc - 100, 1)      AS spend_per_card_change_pct\nFROM m\nWHERE cards_outstanding_mn > prev_cards AND ppc < prev_ppc\nORDER BY month;"
+  },
+  {
+   "id": "4",
+   "title": "Issuer ranking by spend per card, April 2026",
+   "sql": "SELECT issuer,\n       ROUND(spend_inr_cr * 1e7 / (cards_outstanding_mn * 1e6)) AS spend_per_card_inr,\n       spend_yoy_pct,\n       RANK() OVER (ORDER BY spend_inr_cr / cards_outstanding_mn DESC) AS rank_by_spend_per_card\nFROM issuer_apr2026\nORDER BY rank_by_spend_per_card;"
+  },
+  {
+   "id": "5",
+   "title": "UPI average ticket and UPI value versus all card spend",
+   "sql": "SELECT u.month,\n       ROUND(u.upi_value_inr_lakh_cr * 1e12 / (u.upi_volume_bn * 1e9)) AS upi_avg_ticket_inr,\n       ROUND(u.upi_value_inr_lakh_cr / c.spend_inr_lakh_cr, 1)          AS upi_to_card_value_x\nFROM upi_monthly u\nLEFT JOIN card_monthly c ON c.month = u.month\nORDER BY u.month;"
+  },
+  {
+   "id": "6",
+   "title": "Named complaint categories ranked, with running share (the residual 'All other grounds' is excluded)",
+   "sql": "SELECT category,\n       share_pct,\n       RANK() OVER (ORDER BY share_pct DESC) AS rnk,\n       ROUND(SUM(share_pct) OVER (ORDER BY share_pct DESC ROWS UNBOUNDED PRECEDING), 2) AS running_share_pct\nFROM ombudsman_fy25\nWHERE category <> 'All other grounds'\nORDER BY rnk;"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "1",
+   "title": "Months where UPI processed more than 23 billion transactions",
+   "sql": "SELECT month, upi_volume_bn\nFROM upi_monthly\nWHERE upi_volume_bn > 23\nORDER BY month;"
+  },
+  {
+   "id": "2",
+   "title": "Average monthly credit card spend, Jan-Oct 2026 (Rs lakh crore)",
+   "sql": "SELECT ROUND(AVG(spend_inr_lakh_cr), 2) AS avg_monthly_spend_lakh_cr\nFROM card_monthly;"
+  },
+  {
+   "id": "3",
+   "title": "The month with the highest spend per card",
+   "sql": "SELECT month,\n       ROUND(spend_inr_lakh_cr * 1e12 / (cards_outstanding_mn * 1e6)) AS spend_per_card_inr\nFROM card_monthly\nORDER BY spend_per_card_inr DESC\nLIMIT 1;"
+  },
+  {
+   "id": "4",
+   "title": "Month-on-month growth in UPI volume (%)",
+   "sql": "SELECT month,\n       upi_volume_bn,\n       ROUND(100.0 * upi_volume_bn / LAG(upi_volume_bn) OVER (ORDER BY month) - 100, 1) AS mom_growth_pct\nFROM upi_monthly\nORDER BY month;"
+  },
+  {
+   "id": "5",
+   "title": "Months where UPI moved more than 14.5x the value of card spend",
+   "sql": "SELECT u.month,\n       ROUND(u.upi_value_inr_lakh_cr / c.spend_inr_lakh_cr, 1) AS upi_to_card_x\nFROM upi_monthly u\nJOIN card_monthly c ON c.month = u.month\nWHERE u.upi_value_inr_lakh_cr / c.spend_inr_lakh_cr > 14.5\nORDER BY u.month;"
+  },
+  {
+   "id": "6",
+   "title": "Running total of cards added since January (millions)",
+   "sql": "SELECT month,\n       ROUND(cards_outstanding_mn - FIRST_VALUE(cards_outstanding_mn) OVER (ORDER BY month), 2) AS added_since_jan_mn\nFROM card_monthly\nORDER BY month;"
+  },
+  {
+   "id": "7",
+   "title": "Each issuer's share of the three issuers' combined spend, April 2026",
+   "sql": "SELECT issuer,\n       ROUND(100.0 * spend_inr_cr / SUM(spend_inr_cr) OVER (), 1) AS share_of_top3_pct\nFROM issuer_apr2026\nORDER BY share_of_top3_pct DESC;"
+  },
+  {
+   "id": "8",
+   "title": "The three months with the smallest average UPI payment",
+   "sql": "SELECT month,\n       ROUND(upi_value_inr_lakh_cr * 1e12 / (upi_volume_bn * 1e9)) AS avg_ticket_inr\nFROM upi_monthly\nORDER BY avg_ticket_inr\nLIMIT 3;"
+  }
+ ]
+}
