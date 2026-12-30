@@ -13,12 +13,13 @@ assets/fonts/               fonts, served from here
 assets/cards/               pictures on the project cards
 case-studies/               Credit Line on UPI, CRED, Amex India
 projects/activation-lab/    A/B test on synthetic data, with its scripts
-projects/upi-credit/        UPI × Credit study (data and script: upi-credit repo)
+projects/upi-credit/        UPI × Credit study (copy: its source is the upi-credit repo)
 projects/gst-credit-desk/   GST input tax credit tool
 projects/openflow/demo.html OpenFlow browser demo
 products/<name>/            one page per product
 datapath/                   DataPath, the data analyst course
-sql/                        query results (code: sql-workbench repo)
+sql/                        live SQL lab (copy: its source is the sql-workbench repo)
+data/                       every number with its source (copy: india-payments-data repo)
 play/                       UPI Rush
 cv/                         CV and its LaTeX source (pdflatex cv.tex)
 visits/                     visit counts and tagged links such as ?from=linkedin

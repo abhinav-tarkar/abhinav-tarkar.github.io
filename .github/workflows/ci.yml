@@ -26,6 +26,8 @@ jobs:
         with: { python-version: "3.13" }
       - name: Large files and relative links
         run: python scripts/check_site.py
+      - name: Pages copied from other repositories are identical to their source
+        run: python scripts/check_copies.py
       - name: Activation Lab results can be reproduced
         working-directory: projects/activation-lab
         run: |
