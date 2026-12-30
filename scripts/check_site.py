@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "abhinav-tarkar.github.io"
 # These paths on the same domain are published by their own repositories.
-OTHER_REPOS = {"card-pulse", "complaint-radar", "expert-copilot-app"}
+OTHER_REPOS = {"card-pulse", "complaint-radar", "expert-copilot-app", "openpage-studio"}
 MAX_BYTES = 5 * 1024 * 1024
 SKIP_SCHEMES = {"http", "https", "mailto", "tel", "data", "javascript", "blob"}
 
