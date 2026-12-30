@@ -36,11 +36,7 @@
   // Footer: links to the other product sites
   const P = [
     ['expert-copilot', 'Expert Copilot', 'Guided GST, rental and insurance checks'],
-    ['openpay', 'OpenPay', 'Open-source payment gateway on simulated rails'],
-    ['openflow', 'OpenFlow', 'Self-hosted voice typing for any app'],
-    ['openpage-studio', 'OpenPage Studio', 'Free website builder, no account'],
-    ['munshi-crm', 'Munshi CRM', 'Free sales CRM for website leads'],
-    ['buy-me-a-tofu', 'Buy Me a Tofu', 'Creator support by UPI, no platform fee']
+    ['munshi-crm', 'Munshi CRM', 'Free sales CRM for website leads']
   ];
   const here = document.body.dataset.product;
   const box = document.getElementById('others');

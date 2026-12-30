@@ -26,7 +26,7 @@
 <main id="main">
 <section class="band phero" id="top"><div class="wrap">
   <div>
-    <div class="row" style="margin:0 0 18px"><span class="badge acc">Open source · MIT</span><span class="badge dash">Early stage · simulated money</span></div>
+    <div class="row" style="margin:0 0 18px"><span class="badge acc">Open source · MIT</span><span class="badge dash">Archived, no longer developed</span><span class="badge dash">Simulated money</span></div>
     <h1>Open<span>Pay</span></h1>
     <p class="tagline">See exactly how online payments work, from checkout to payout, in a gateway you can run for free.</p>
     <p class="lede">Checkout, UPI, cards, NetBanking, a double-entry ledger, webhooks and settlements, on simulated banks. Real software, no real money.</p>
@@ -83,7 +83,7 @@ docker compose up --build</pre></div></div><div role="tabpanel" id="p1" aria-lab
 <section class="band" id="help"><div class="wrap">
   <div class="sh"><h2>Help</h2><p>Quick fixes for the questions people hit first.</p></div>
   <div class="help"><div class="hc"><h3>Docker Compose refuses to start?</h3><p>Run ./scripts/setup.sh first. It creates .env with the secrets Compose needs.</p></div><div class="hc"><h3>Saved keys became unreadable?</h3><p>Never change MASTER_KEY after setup: it encrypts API-key and webhook secrets. The setup script never overwrites .env.</p></div><div class="hc"><h3>Sign-in not sticking over HTTPS?</h3><p>Set COOKIE_SECURE=true when you serve the dashboard over HTTPS.</p></div><div class="hc"><h3>Webhook not reaching a local URL?</h3><p>Private and loopback addresses are blocked outside development. See WEBHOOK_ALLOW_PRIVATE_IPS.</p></div></div>
-  <div class="stuck"><b>Still stuck?</b><button class="btn" type="button" data-tour>Replay the tour</button><a class="btn acc" href="https://github.com/abhinav-tarkar/openpay/issues" target="_blank" rel="noopener">Open an issue on GitHub ↗</a></div>
+  <div class="stuck"><b>Still stuck?</b><button class="btn" type="button" data-tour>Replay the tour</button><a class="btn acc" href="https://github.com/abhinav-tarkar/openpay" target="_blank" rel="noopener">Read the code on GitHub ↗</a></div>
 </div></section>
 <section class="band tint" id="faq"><div class="wrap">
   <div class="sh"><h2>FAQs</h2><p>Short answers about cost, privacy and limits.</p></div>
