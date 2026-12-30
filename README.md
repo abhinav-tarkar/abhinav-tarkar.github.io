@@ -30,7 +30,7 @@ Other folders in `projects/` are small redirects that keep old links working. Ca
 
 ## Data
 
-Figures are public RBI and NPCI statistics as reported in the press; each dataset links its sources. Activation Lab is synthetic. Product ideas are personal and don't reflect any employer's plans. To check the originals: [RBI card statistics](https://rbi.org.in/Scripts/ATMView.aspx), [NPCI monthly metrics](https://www.npci.org.in/statistics/monthly-metrics), [RBI Ombudsman report](https://rbi.org.in/Scripts/PublicationsView.aspx?id=23441).
+Figures are public RBI and NPCI statistics as reported in the press; each dataset links its sources. Activation Lab is synthetic. Product ideas are personal and don't reflect any employer's plans. To check the originals: [RBI card statistics](https://rbi.org.in/Scripts/ATMView.aspx), [NPCI monthly metrics](https://www.npci.org.in/product/upi/product-statistics), [RBI Ombudsman report](https://rbi.org.in/Scripts/PublicationsView.aspx?id=23441).
 
 ## Run it
 
