@@ -199,7 +199,7 @@ h2 i{margin-right:.25em;font:500 .62em/1 "JetBrains Mono",ui-monospace,monospace
 </header>
 <main class="w" id="work">
 <div class="drift" aria-hidden="true"><i></i><i></i></div>
-<div class="tools"><div class="filters" role="group" aria-label="Show projects"><span class="pill" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="pay" aria-pressed="false">Payments &amp; cards</button><button type="button" data-f="soft" aria-pressed="false">Shipped software</button><button type="button" data-f="labs" aria-pressed="false">Labs</button></div>
+<div class="tools"><div class="filters" role="group" aria-label="Show projects"><span class="pill" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="pay" aria-pressed="false">Payments &amp; cards</button><button type="button" data-f="soft" aria-pressed="false">Shipped software</button></div>
 <button type="button" class="find" aria-haspopup="dialog" aria-label="Search projects and actions"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><span>Search</span> <kbd aria-hidden="true">Ctrl K</kbd></button></div>
 <section data-k="pay" id="payments"><div class="h"><h2><i>01</i> Payments and cards</h2><p>Public RBI and NPCI figures. The product ideas and targets are mine, and user interviews are planned, not run.</p></div>
 <ul class="bento">
@@ -248,13 +248,8 @@ h2 i{margin-right:.25em;font:500 .62em/1 "JetBrains Mono",ui-monospace,monospace
 <div class="v pic"><button type="button" class="zoom" data-shot="5" aria-label="Enlarge: Expert Copilot checking a sample GST invoice"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/></svg></button><img src="assets/cards/expert-copilot.webp" alt="Expert Copilot checking a sample GST invoice" width="960" height="540" loading="lazy"></div>
 <div class="txt"><h3><a href="https://abhinav-tarkar.github.io/expert-copilot-app/">Expert <span class="nb">Copilot<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span></a></h3><p>Guided checks for GST, rent and insurance.</p></div>
 <p class="fig"><b>3</b> <span>kinds of paperwork</span></p></li>
-</ul></section>
-<section data-k="labs" id="labs"><div class="h"><h2><i>03</i> Labs and side builds</h2><p>Where I try things. OpenPay runs on pretend banks.</p></div>
-<ul class="bento">
-<li class="card mini"><span class="spot" aria-hidden="true"></span><span class="edge" aria-hidden="true"></span><h3><a href="https://github.com/abhinav-tarkar/openpay"><span class="nb">OpenPay<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span></a></h3><p>A payment gateway with its own ledger.</p><span class="tag">Prototype, simulated banks</span></li>
-<li class="card mini"><span class="spot" aria-hidden="true"></span><span class="edge" aria-hidden="true"></span><h3><a href="https://abhinav-tarkar.github.io/openpage-studio/">OpenPage <span class="nb">Studio<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span></a></h3><p>A website builder in the browser.</p><span class="tag">Live</span></li>
-<li class="card mini"><span class="spot" aria-hidden="true"></span><span class="edge" aria-hidden="true"></span><h3><a href="https://github.com/abhinav-tarkar/openflow"><span class="nb">OpenFlow<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></span></a></h3><p>Self-hosted voice typing for any app.</p><span class="tag">Experiment</span></li>
-</ul></section>
+</ul>
+<p class="also old" id="labs">Older side builds, no longer developed <a href="https://github.com/abhinav-tarkar/openpay">OpenPay</a><a href="https://abhinav-tarkar.github.io/openpage-studio/">OpenPage Studio</a><a href="https://github.com/abhinav-tarkar/openflow">OpenFlow</a></p></section>
 </main>
 <footer id="about"><div class="w">
 <div class="h"><h2>Statement of account</h2></div>
@@ -441,7 +436,7 @@ Email: abhinavspambox@gmail.com`;
   const entry = (a, name, note, more = '') => { const li = document.createElement('li'), l = document.createElement('a'), n = document.createElement('small'); l.href = a.getAttribute('href'); l.target = a.target; l.textContent = name; n.textContent = note; l.append(n); li.append(l); li.dataset.n = name.toLowerCase(); li.dataset.t = `${name} ${note} ${more}`.toLowerCase(); return li; };
   list.append(act('Download CV', 'PDF, one page', 'resume', () => $('.btn.main').click()), act('Copy email', 'Action', 'contact', copyMail), act('Copy recruiter summary', 'Action', 'brief share', copyBrief), act('Switch dark or light', 'Action', 'theme mode', flipTheme), act('Show all projects', 'Resets filters', 'clear', () => { tabs[0].click(); $('.tools').scrollIntoView(); }));
   all('.card h3 a').forEach((a) => { const c = a.closest('.card'); list.append(entry(a, a.textContent.trim(), c.querySelector('.tag').textContent, `${c.textContent} ${c.closest('section').querySelector('h2').textContent}`)); });
-  all('.also a').forEach((a) => list.append(entry(a, a.textContent, 'Case study')));
+  all('.also a').forEach((a) => list.append(entry(a, a.textContent, a.closest('.old') ? 'Older side build' : 'Case study')));
   list.append(entry({ getAttribute: () => '#about', target: '' }, 'Experience', 'Axis Bank, iEnergizer', 'work history background'));
   /* Each word must appear, or its letters must appear in order in the name ("cpls" finds Card Pulse). Best matches come first. */
   const rows = [...list.children], loose = (w, t) => { let k = 0; for (const c of t) if (c === w[k]) k++; return k === w.length; };
