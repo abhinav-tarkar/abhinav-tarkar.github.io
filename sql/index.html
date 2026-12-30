@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SQL Data Workbench</title>
 <meta name="description" content="The portfolio's RBI and NPCI datasets in SQLite, with six queries and their results.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light}
 /* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
@@ -89,11 +86,14 @@ body .answer{border-left-color:var(--ink); background:transparent}
 .rise{animation:none}
 a{text-underline-offset:3px}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%23ff8a4c'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23000'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/study.css">
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="../index.html">← Back to portfolio</a>
+  <div class="top"><a class="me" href="../">Abhinav Tarkar</a><a href="../#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
   
 <style>
 .q{display:grid; gap:var(--s3); padding-block:var(--s5); border-top:1px solid var(--line)}
@@ -147,7 +147,9 @@ ORDER BY u.month;</code></pre><div class="tablewrap"><table><thead><tr><th>month
 FROM ombudsman_fy25
 WHERE category &lt;&gt; &#x27;All other grounds&#x27;
 ORDER BY rnk;</code></pre><div class="tablewrap"><table><thead><tr><th>category</th><th>share_pct</th><th>rnk</th><th>running_share_pct</th></tr></thead><tbody><tr><td>Loans and advances</td><td class="num">29.25</td><td>1</td><td class="num">29.25</td></tr><tr><td>Credit cards</td><td class="num">17.15</td><td>2</td><td class="num">46.4</td></tr><tr><td>Mobile / electronic banking</td><td class="num">16.86</td><td>3</td><td class="num">63.26</td></tr><tr><td>Deposit accounts</td><td class="num">16.84</td><td>4</td><td class="num">80.1</td></tr></tbody></table></div></article>
+  <nav class="nextup" aria-label="More projects"><div><span>That’s all of them</span><a href="../">Back to the start</a></div><a href="../#work">All projects</a></nav>
   <footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample and public data only.</p></footer>
 </div>
+<script src="../assets/study.js" defer></script>
 </body>
 </html>

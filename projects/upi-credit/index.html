@@ -14,9 +14,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abhinav-tarkar.github.io/docs/og/upi-credit.jpg">
 <meta name="description" content="NPCI UPI data, Jan–Nov 2026: everyday spending lives on UPI. A 'credit on QR' proposition for a premium card issuer.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -123,13 +120,16 @@ body .answer{border-left-color:var(--ink); background:transparent}
 .rise{animation:none}
 a{text-underline-offset:3px}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%23ff8a4c'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23000'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
+<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/study.css">
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="../../index.html">← Back to portfolio</a>
+  <div class="top"><a class="me" href="../../">Abhinav Tarkar</a><a href="../../#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
   <header class="phead">
-    <div class="eyebrow">Project 02 · Payments strategy · NPCI UPI statistics, Jan–Nov 2026</div>
+    <div class="eyebrow">Payments strategy · NPCI UPI statistics, Jan–Nov 2026</div>
     <h1>Everyday spending lives on the QR code. Where does that leave the credit card?</h1>
     <p class="lede">UPI keeps setting records while its average payment gets smaller. Credit cards win the large purchases; UPI wins the daily habit. This project measures the split and designs a product that lets a premium issuer take part in small-ticket spending.</p>
   </header>
@@ -183,14 +183,15 @@ a{text-underline-offset:3px}
       <li><b>Guardrails:</b> reward cost per transaction, fraud loss rate, delinquency on companion spend.</li>
     </ul>
 
-    <h2>Risks and trade-offs</h2>
+<details class="fold"><summary><h2>Risks and trade-offs</h2><small>What could go wrong</small></summary><div>
     <ul>
       <li>A second card can confuse customers. The companion must stay invisible except in the UPI app.</li>
       <li>Network partnerships take time. An issuer without RuPay issuance needs a partner bank or a co-brand.</li>
       <li>Rewards on tiny payments can cost more than they earn. Caps and a points floor protect the unit economics.</li>
     </ul>
+</div></details>
 
-    <h2 id="discovery">Discovery plan</h2>
+<details class="fold"><summary><h2 id="discovery">Discovery plan</h2><small>Hypotheses and tests</small></summary><div>
     <p>The proposal assumes premium cardholders want rewards on small QR payments. That is the riskiest belief, so I would test it first, with 8 people who hold a premium card and use UPI daily.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>I believe</th><th>How I'll test it</th><th>What would change my mind</th></tr></thead>
@@ -201,13 +202,17 @@ a{text-underline-offset:3px}
       </tbody>
     </table></div>
     <p class="src">Research status: not yet run.</p>
+</div></details>
 
-    <h2>Method</h2>
-    <p>Monthly UPI volume and value for January–November 2026 come from NPCI releases as reported in the press. I derived average ticket size and the ratio of UPI value to RBI-reported card spend. The data (each row with its source link) and the script are in this folder; the SQL version is in the <a href="../../sql/index.html">data workbench</a>.</p>
+<details class="fold"><summary><h2>Method</h2><small>Sources</small></summary><div>
+    <p>Monthly UPI volume and value for January–November 2026 come from NPCI releases as reported in the press. I derived average ticket size and the ratio of UPI value to RBI-reported card spend. The data (each row with its source link) and the script are in the <a href="https://github.com/abhinav-tarkar/upi-credit">upi-credit repository</a>; the SQL version is in the <a href="../../sql/index.html">data workbench</a>.</p>
+</div></details>
+
   </div>
 
+  <nav class="nextup" aria-label="More projects"><div><span>Next project</span><a href="../../case-studies/cred.html">CRED teardown</a></div><a href="../../#work">All projects</a></nav>
   <footer>
-    <p>Built by Abhinav Kumar Tarkar as a portfolio project. Data: NPCI monthly UPI statistics as reported by Angel One, Outlook Money, Entrepreneur, Inc42 and Lokmat; RBI card data; Bernstein via Mint; Equirus Securities via Kotak Neo. Files in this folder: <span class="mono">data.csv</span>, <span class="mono">analysis.py</span>.</p>
+    <p>Built by Abhinav Kumar Tarkar as a portfolio project. Data: NPCI monthly UPI statistics as reported by Angel One, Outlook Money, Entrepreneur, Inc42 and Lokmat; RBI card data; Bernstein via Mint; Equirus Securities via Kotak Neo. Files: <a href="https://github.com/abhinav-tarkar/upi-credit">upi-credit repository</a>.</p>
   </footer>
 </div>
 <script>
@@ -284,5 +289,6 @@ var names=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct"], tb=docu
 card.forEach(function(c,i){ tb.insertAdjacentHTML("beforeend","<tr><td>"+names[i]+"</td><td class='num'>"+val[i].toFixed(2)+"</td><td class='num'>"+c.toFixed(2)+"</td><td class='num'>"+(val[i]/c).toFixed(1)+"×</td></tr>"); });
 
 </script>
+<script src="../../assets/study.js" defer></script>
 </body>
 </html>

@@ -22,7 +22,7 @@ Noida (Delhi NCR), India\sep\href{https://abhinav-tarkar.github.io/?from=cv}{abh
 \end{center}\vspace{-5pt}
 
 \head{Summary}
-Credit card operations specialist moving into product management and analytics. Ran card EMI processing and the exception queue at Axis Bank, after cutting average customer response time 30\% at iEnergizer. Four published case studies turn that domain knowledge into product decisions: three on public RBI and NPCI data, and an A/B test on synthetic data with its sample size and guardrail fixed in advance. Based in Noida (Delhi NCR), open to hybrid, remote or relocating, available immediately.
+Credit card operations specialist moving into product management and analytics. Ran card EMI processing and the exception queue at Axis Bank, after cutting average customer response time 30\% at iEnergizer. Five published case studies turn that domain knowledge into product decisions: four on public RBI and NPCI data, and an A/B test on synthetic data. Based in Noida (Delhi NCR), open to hybrid, remote or relocating, available immediately.
 
 \head{Skills}
 \textbf{Analytics:} SQL \textperiodcentered{} Advanced Excel \textperiodcentered{} funnel and cohort analysis \textperiodcentered{} dashboards and MIS\par
@@ -33,16 +33,21 @@ Credit card operations specialist moving into product management and analytics. 
 \textbf{Tools:} SQLite \textperiodcentered{} Excel \textperiodcentered{} Zendesk \textperiodcentered{} Notion \textperiodcentered{} GitHub \textperiodcentered{} Claude and Julius AI, used daily to write and run the queries and statistics I specify
 
 \head{Product \& Analytics Case Studies \hfill \normalfont\itshape Self-directed \textperiodcentered{} 2026}
-\entry{Activation Lab: First-Spend Nudge A/B Test}{}{\href{https://abhinav-tarkar.github.io/projects/activation-lab/}{live case study}}{}
+\entry{Credit Line on UPI: Case Study and Two PRDs}{}{\href{https://abhinav-tarkar.github.io/case-studies/credit-line-upi.html}{live case study}}{}
 \begin{itemize}
-\item Designed and ran a randomised A/B test on \textasciitilde{}19,900 synthetic cardholders (50/50 split) to test whether a first-spend nudge within 7 days of card delivery lifts activation.
-\item Built the issued-to-habit funnel and monthly cohort retention in SQL (SQLite); sample size fixed up front, with first spend within 30 days as the primary metric and first-bill late payments as a 0.5-point guardrail.
-\item Specified the z-test, Welch's test and guardrail interval and directed Claude and Julius AI to write and run them, with a sample-ratio check and a known-answer check: the estimate's confidence interval recovered the +4-point effect built into the data, validating the pipeline before any result was read. The method transfers directly to live activation work.
+\item Traced why credit lines are only 1--2\% of credit on UPI and recommended an EMI-first line for salaried customers without a card, with two PRDs (activation, EMI repayment) and six wireframes.
+\item Modelled the pilot P\&L on stated assumptions: year 1 breaks even if credit losses stay below 4.6\% of drawn balances.
 \end{itemize}
 \entry{Card Pulse: Credit Card Activation Plan}{}{\href{https://abhinav-tarkar.github.io/card-pulse/}{live dashboard}}{}
 \begin{itemize}
 \item Wrote a 90-day activation plan for new cardholders and ranked four candidate features with RICE, setting spend per card in the first 90 days as the success metric and delinquency and complaints as guardrails.
 \item Built the case from RBI data: from January to September 2026, cards rose 7.4\% (116.7 mn to 125.3 mn) while monthly spend per card fell from Rs~17,145 to Rs~16,281. October's festive rebound to Rs~19,334 was only about 3\% above October 2025.
+\end{itemize}
+\entry{Activation Lab: First-Spend Nudge A/B Test}{}{\href{https://abhinav-tarkar.github.io/projects/activation-lab/}{live case study}}{}
+\begin{itemize}
+\item Designed and ran a randomised 50/50 A/B test of a first-spend nudge on \textasciitilde{}19,900 synthetic cardholders.
+\item Built the issued-to-habit funnel and monthly cohort retention in SQL (SQLite); sample size fixed up front, with first spend within 30 days as the primary metric and first-bill late payments as a 0.5-point guardrail.
+\item Specified the statistics and directed Claude and Julius AI to run them; the test recovered the built-in +4-point effect.
 \end{itemize}
 \entry{Complaint Radar: Card Dispute Tracker}{}{\href{https://abhinav-tarkar.github.io/complaint-radar/}{clickable prototype}}{}
 \begin{itemize}
@@ -52,7 +57,6 @@ Credit card operations specialist moving into product management and analytics. 
 \entry{UPI $\times$ Credit: Credit Cards on UPI QR}{}{\href{https://abhinav-tarkar.github.io/projects/upi-credit/}{live case study}}{}
 \begin{itemize}
 \item Proposed a virtual RuPay companion card sharing the main card's limit, so a premium cardholder can pay at any QR code; worked the MDR economics through to why the return has to come from engagement and retention, not interchange.
-\item Planned a fake-door test and 8 customer interviews to check demand before any build, against a market where UPI handled 25.47 bn transactions in Oct 2026 but only RuPay credit cards reach it.
 \end{itemize}
 
 \head{Experience}

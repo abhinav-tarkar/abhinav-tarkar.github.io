@@ -14,9 +14,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abhinav-tarkar.github.io/docs/og/credit-line-upi.jpg">
 <meta name="description" content="Why Credit Line on UPI stalled, what a bank should build instead, and two PRDs for activation and EMI repayment.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -76,6 +73,12 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
 :root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
 .back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
 .back:hover{color:var(--ink)}
+.drawer{margin-top:var(--s6);border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 24px}.drawer summary{cursor:pointer;padding:18px 0;font-size:1.35rem;font-weight:650}.drawer h3{margin:22px 0 10px}.drawer>p{margin:20px 0 22px}.drawer::details-content{opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,content-visibility .25s allow-discrete}.drawer[open]::details-content{opacity:1;transform:none}@starting-style{.drawer[open]::details-content{opacity:0;transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.drawer::details-content{transition:none}}
+.sum .b2f{margin-top:22px}
+.b2f{--f:var(--acc,#1f3fe0);display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);margin:0;padding:0;list-style:none}.b2f li{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.35}.b2f b{display:block;margin-bottom:3px;font:500 13px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--soft,#5d5c58)}.b2f .front{border-color:var(--f);background:var(--f);color:var(--on,#fff)}.b2f .front b{color:inherit}
+.b2f .to{position:relative;align-self:center;height:12px;padding:0;border:0;border-radius:0}.b2f .to::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--f);transform-origin:0 0}.b2f .to::after{content:"";position:absolute;left:12px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--f)}
+@media(max-width:620px){.b2f{grid-template-columns:minmax(0,1fr)}.b2f .to{height:24px;width:12px;margin-left:22px}.b2f .to::before{left:5px;right:auto;top:0;width:2px;height:24px}.b2f .to::after{left:1px;top:7px}}
+@media(prefers-reduced-motion:no-preference){.b2f.run li:not(.to){animation:fl-in .5s var(--t,0s) cubic-bezier(.2,.8,.2,1) backwards}.b2f.run .to::before{animation:fl-x .4s var(--t) ease-out backwards}.b2f.run .to::after{animation:fl-dot .55s var(--t) cubic-bezier(.3,1.5,.5,1) backwards}.b2f li:nth-child(2){--t:.35s}.b2f li:nth-child(3){--t:.6s}.b2f li:nth-child(4){--t:.95s}.b2f li:nth-child(5){--t:1.2s}@keyframes fl-in{from{opacity:0;transform:translateY(10px)}}@keyframes fl-x{from{transform:scale(0)}}@keyframes fl-dot{from{opacity:0;transform:scale(0)}}}
 </style>
 <style id="minimal-theme">
 /* Minimal paper & ink theme shared with the home page: overrides the tokens above.
@@ -139,11 +142,15 @@ a{text-underline-offset:3px}
 .wire .cap{font-size:.82rem; color:var(--muted)}
 .wire .cap b{color:var(--ink)}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%23ff8a4c'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23000'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/study.css">
+<style>.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--s5);padding-block:var(--s6) var(--s4)}.kpi{display:grid;gap:4px;align-content:start}.kpi b{font-family:var(--f-mono);line-height:1.1}.kpi span{color:var(--muted)}</style>
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="../index.html#work">← Back to portfolio</a>
+  <div class="top"><a class="me" href="../">Abhinav Tarkar</a><a href="../#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
   
 <style>
 .phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6); border-bottom:1px solid var(--line)}
@@ -188,6 +195,8 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
 .sum dt{font-weight:600}.sum dd{margin:0;max-width:68ch}
 @media (max-width:640px){.sum dl{grid-template-columns:minmax(0,1fr);gap:0}.sum dd{margin-bottom:var(--s3)}}
 </style>
+<p class="answer"><b>My answer:</b> stop selling it as a card without plastic. Launch an EMI-first credit line for the bank's own salaried customers who have no credit card, and make repayment automatic.</p>
+<div class="kpis"><div class="kpi"><b>1–2%</b><span>of credit on UPI runs on credit lines</span></div><div class="kpi"><b>4.6%</b><span>loss limit to break even in year 1, on my assumptions</span></div><div class="kpi"><b>₹63</b><span>profit per user in year 1, on my assumptions</span></div><div class="kpi"><b>2 PRDs</b><span>with six wireframes</span></div></div>
 <section class="sum" id="summary" aria-label="One-minute summary">
 <h2>In one minute</h2>
 <dl>
@@ -197,11 +206,12 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
 <dt>Trade-off</dt><dd>I give up fast reach through UPI apps to lend only to customers the bank already knows, at a risk it can price.</dd>
 <dt>What I'd change</dt><dd>I wrote two PRDs before talking to a customer. Next time I'd run the 10 interviews first.</dd>
 </dl>
+<ol class="b2f" aria-label="From back office to front spec"><li><b>Back office</b>A phone call to turn a purchase into EMIs</li><li class="to" aria-hidden="true"></li><li><b>What I found</b>Interest pays for the line, so EMI has to be easy</li><li class="to" aria-hidden="true"></li><li class="front"><b>Front spec</b>One-tap EMI, with the cost shown first</li></ol>
 </section>
 <div class="prose">
-  <p class="answer"><b>My answer:</b> stop selling it as a card without plastic. Launch an EMI-first credit line for the bank's own salaried customers who have no credit card, and make repayment automatic.</p>
+  
 
-  <h2>What happened</h2>
+<details class="fold"><summary><h2>What happened</h2><small>Timeline, 2022 to 2026</small></summary><div>
   <p>UPI handled 24.51 billion transactions worth ₹29.82 lakh crore in August 2026 (<a href="https://inc42.com/?p=572596">Inc42</a>). Credit Line on UPI (CLOU) is a tiny part of that.</p>
   <div class="tablewrap"><table>
     <thead><tr><th>Date</th><th>Event</th></tr></thead>
@@ -216,6 +226,7 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
       <tr><td>2022</td><td>RuPay credit cards allowed on UPI</td></tr>
     </tbody>
   </table></div>
+</div></details>
 
   <h2>The structural problem</h2>
   <ul>
@@ -237,7 +248,7 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   </table></div>
   <p class="src">Segments are hypotheses for discovery. The bank already sees these customers' salary credits, so it can pre-approve them without a new application.</p>
 
-  <h2>Options</h2>
+<details class="fold"><summary><h2>Options</h2><small>Four, compared</small></summary><div>
   <div class="tablewrap"><table>
     <thead><tr><th>Option</th><th>Upside</th><th>Downside</th></tr></thead>
     <tbody>
@@ -247,6 +258,7 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
       <tr><td>Pause CLOU</td><td>No new risk</td><td>Cedes small-ticket credit to fintech lenders</td></tr>
     </tbody>
   </table></div>
+</div></details>
 
   <h2>My recommendation</h2>
   <p>Run a 6-month pilot of the EMI-first line. It reaches customers the card business doesn't, so it adds revenue instead of moving it. Money comes from interest, not merchant fees: the planned UPI MDR wouldn't apply, and any future interchange is upside.</p>
@@ -289,7 +301,7 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   <p class="src">Year 2 drops the one-time cost of pre-approval and messaging. Interest is charged only on the EMI share; the rest is repaid in full each month at no interest. Merchant fees and interchange are left out on purpose, since the planned UPI MDR excludes credit lines and CLOU interchange isn't settled; any future interchange is upside.</p>
   <div class="callout"><b>What the model says.</b> At my assumptions the line roughly breaks even in year 1 and makes a modest profit in year 2. Two inputs swing the answer most: <b>credit losses</b> and the <b>share of balance on EMI</b>. So the pilot's first job is to measure those two, which is why the PRDs start new-to-credit users on small limits and make EMI conversion one tap.</div>
 
-  <h2>PRD 1: Activation and first use</h2>
+<details class="fold"><summary><h2>PRD 1: Activation and first use</h2><small>Flow, 6 wireframes, 8 requirements</small></summary><div>
   <div class="prd">
     <div class="eyebrow">Goal</div>
     <p>A pre-approved customer goes from seeing the offer to a first UPI payment on credit in one session, in under 5 minutes, with the cost understood up front.</p>
@@ -393,8 +405,9 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
       </tbody>
     </table></div>
   </div>
+</div></details>
 
-  <h2>PRD 2: EMI conversion and repayment</h2>
+<details class="fold"><summary><h2>PRD 2: EMI conversion and repayment</h2><small>Flow, 8 requirements, targets</small></summary><div>
   <div class="prd">
     <div class="eyebrow">Goal</div>
     <p>Every spend is repaid on time, in full or as EMIs the customer chose, with auto-debit doing the work.</p>
@@ -442,8 +455,10 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
       </tbody>
     </table></div>
   </div>
+</div></details>
 
-  <h2 id="next">Trade-offs and next iteration</h2>
+  <details class="drawer" id="next">
+    <summary>Trade-offs and next</summary>
   <ul>
     <li><b>EMI-first, not pay-later.</b> Revenue is clearer, but collections must work from day one.</li>
     <li><b>Own salaried customers only.</b> Lending is safer, but it leaves out people the bank doesn't know yet, including many who need credit most.</li>
@@ -451,13 +466,15 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   </ul>
   <h3>What I'd do next</h3>
   <ol>
-    <li>Interview 10 salaried customers without a card about mid-month shortfalls.</li>
+    <li>Interview 10 salaried customers without a card about mid-month shortfalls, and 5 credit-line users about what confused them.</li>
     <li>Test the key fact statement with 5 people: can they state the monthly EMI and the total cost?</li>
+    <li>Check card EMI data for common tenures, ticket sizes and failure reasons.</li>
     <li>Agree a loss limit and bureau reporting with risk and compliance, then run the 6-month pilot.</li>
   </ol>
   <p><b>I'd stop if</b> expected losses pass about 4.6% of drawn balances, where the pilot stops breaking even on my assumptions, or if interviews show that a RuPay card on UPI already does this job.</p>
+  </details>
 
-  <h2>Risks and discovery plan</h2>
+<details class="fold"><summary><h2>Risks</h2><small>Four, with mitigations</small></summary><div>
   <div class="tablewrap"><table>
     <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
     <tbody>
@@ -467,16 +484,12 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
       <tr><td>Customers pay from credit by mistake</td><td>Clear labels on every payment screen; bank account as default</td></tr>
     </tbody>
   </table></div>
-  <ol>
-    <li>Interview 10 salaried customers without a credit card about mid-month shortfalls.</li>
-    <li>Interview 5 current credit-line users about why they activated and what confused them.</li>
-    <li>Test the key fact statement with 5 users: can they state the monthly EMI and total cost?</li>
-    <li>Review card EMI request data for common tenures, ticket sizes and failure reasons.</li>
-    <li>Agree pilot loss limits and bureau reporting with risk and compliance.</li>
-  </ol>
   <p class="src">This case study uses public reporting only and is my own analysis. Pilot targets are proposals to validate, not industry benchmarks. It does not reflect any bank's or NPCI's plans.</p>
-</div>
+</div></details>
 
+  </div>
+
+  <nav class="nextup" aria-label="More projects"><div><span>Next project</span><a href="https://abhinav-tarkar.github.io/card-pulse/">Card Pulse</a></div><a href="../#work">All projects</a></nav>
   <footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample and public data only.</p></footer>
 </div>
 <script>
@@ -503,5 +516,8 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   calc();
 })();
 </script>
+<script>(()=>{const o=()=>{const d=document.getElementById("next");if(location.hash==="#next"&&d)d.open=true};o();addEventListener("hashchange",o)})()</script>
+<script>(()=>{const f=document.querySelector(".b2f");if(!("IntersectionObserver"in window))return;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){f.classList.add("run");o.disconnect()}},{threshold:.4}).observe(f)})()</script>
+<script src="../assets/study.js" defer></script>
 </body>
 </html>
