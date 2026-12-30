@@ -55,14 +55,13 @@ index.html          page shell + all styles
 js/core.js          helpers + the 9 interactive labs
 js/engine.js        animation engine (grid, flow, chart, sort, cards scenes)
 js/data.js          small practice datasets used in the modules
-js/shop.js          ShopSmart 5-table database (loaded only by the labs)
 js/labs.js          SQL Lab, Python Lab, interview trainer, job-readiness page
 vendor/             sql.js 1.10.3 (MIT): the in-browser SQL engine
 js/m1.js … m9.js    module content (topics, animations, exercises, projects, quizzes)
 js/extras.js        portfolio projects, free resources, glossary
 js/app.js           navigation, progress, pages
 data/*.csv          practice datasets as CSV
-data/shop/*.csv     ShopSmart tables as CSV for your own projects
+data/shop/*.csv     ShopSmart 5-table database; the labs load it only when opened
 ```
 
 ## Deploy to GitHub Pages (free, about 5 minutes)

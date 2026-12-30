@@ -106,8 +106,8 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
 <header class="phead">
   <div class="eyebrow">Data workbench · SQLite</div>
   <h1>The project numbers, queried in SQL</h1>
-  <p class="muted" style="font-size:1.1rem">All three datasets loaded into one SQLite database, then queried with joins, CTEs and window functions. Every result below was produced by the query above it. To run it yourself: <span class="mono">python sql/run.py</span>, then open <span class="mono">portfolio.db</span> in any SQLite tool.</p>
-  <p class="src">Files: <span class="mono">schema.sql</span> (tables) · <span class="mono">queries.sql</span> (these six queries) · <span class="mono">run.py</span> (builds the database from the CSVs and runs them).</p>
+  <p class="muted" style="font-size:1.1rem">All three datasets loaded into one SQLite database, then queried with joins, CTEs and window functions. Every result below was produced by the query above it. To run it yourself, get the <a href="https://github.com/abhinav-tarkar/sql-workbench">SQL Workbench repository</a> and use <span class="mono">python run.py</span>.</p>
+  <p class="src">The tables, these six queries, the script and eight exercises are in <a href="https://github.com/abhinav-tarkar/sql-workbench">sql-workbench</a>.</p>
 </header>
 <article class="q"><h3>Q1. Spend per card each month, and its month-on-month change</h3><pre><code>SELECT month,
        ROUND(spend_inr_lakh_cr * 1e12 / (cards_outstanding_mn * 1e6)) AS spend_per_card_inr,
