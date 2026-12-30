@@ -14,9 +14,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abhinav-tarkar.github.io/docs/og/cred.jpg">
 <meta name="description" content="Can a rewards app for people who pay their card bills on time become a profitable lending business?">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -103,11 +100,14 @@ body .answer{border-left-color:var(--ink); background:transparent}
 .rise{animation:none}
 a{text-underline-offset:3px}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%23ff8a4c'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23000'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
+<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/study.css">
 </head>
 <body>
 <div class="wrap">
-  <a class="back" href="../index.html#work">← Back to portfolio</a>
+  <div class="top"><a class="me" href="../">Abhinav Tarkar</a><a href="../#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
   
 <style>
 .phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6); border-bottom:1px solid var(--line)}
@@ -178,7 +178,9 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   <p class="src">This case study uses public reporting only and is my own analysis. It does not reflect CRED's plans.</p>
 </div>
 
+  <nav class="nextup" aria-label="More projects"><div><span>Next project</span><a href="../case-studies/amex-india.html">Amex India teardown</a></div><a href="../#work">All projects</a></nav>
   <footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample and public data only.</p></footer>
 </div>
+<script src="../assets/study.js" defer></script>
 </body>
 </html>

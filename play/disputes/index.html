@@ -3,103 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dispute snakes and ladders · Abhinav Tarkar</title>
-<meta name="description" content="A small game that shows why disputing a card charge feels like snakes and ladders, and what a dispute tracker would fix.">
-<link rel="canonical" href="https://abhinav-tarkar.github.io/play/disputes/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%23ff8a4c'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23000'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap">
-<style>
-body{margin:0;min-height:100vh;background:#0f3a5f;color:#fff;font:18px/1.5 Archivo,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
-a{color:#fff;font-weight:700;text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:3px solid #ff8a4c;outline-offset:3px}
-main{max-width:1100px;margin:0 auto;padding:12px clamp(20px,5vw,48px) 56px}.back{display:inline-flex;align-items:center;min-height:44px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 64px;align-items:center;margin-top:20px}
-h1{margin:0;font-size:clamp(36px,5vw,64px);line-height:.96;font-weight:800;font-stretch:75%;text-wrap:balance}
-@keyframes swing{from{rotate:-22deg}25%{rotate:13deg}50%{rotate:-7deg}75%{rotate:3deg}}@keyframes blink{0%,40%,80%{opacity:1}20%,60%{opacity:0}}@keyframes scan{from{top:2%;opacity:1}to{top:96%;opacity:0}}@keyframes sign{from{clip-path:inset(-30% 100% -30% -5%)}to{clip-path:inset(-30% -5% -30% -5%)}}@keyframes slap{from{translate:60% 40px;rotate:14deg;opacity:0}}
-@keyframes lick{0%,86%,100%{scale:1}90%,96%{scale:1 .1}}@keyframes sway{50%{rotate:3deg}}@keyframes nudge{0%,88%,100%{rotate:0deg}91%,97%{rotate:-7deg}94%{rotate:7deg}}
-@keyframes ha{50%{translate:0 -20px}}@keyframes hb{50%{translate:0 -20px}}@keyframes da{from{rotate:-540deg;scale:.5}}@keyframes db{from{rotate:540deg;scale:.5}}@keyframes burst{from{translate:0 0;opacity:1}to{translate:var(--x) var(--y);rotate:var(--r);opacity:0}}
-.snake{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite}.tongue{transform-box:fill-box;transform-origin:50% 100%;animation:lick 3s infinite}.box{transform-box:fill-box;transform-origin:50% 100%}
-#token{transition:transform .2s ease-in-out}#token.slow{transition:transform .75s cubic-bezier(.5,0,.3,1)}#bits span{position:absolute;width:16px;height:10px;border-radius:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<title>Game removed</title>
+<link rel="canonical" href="https://abhinav-tarkar.github.io/play/">
+<script>location.replace("https://abhinav-tarkar.github.io/play/" + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=https://abhinav-tarkar.github.io/play/">
 </head>
-<body>
-<main>
-<a class="back" href="../../">← Back to portfolio</a>
-<div class="g">
-<div>
-<div style="position: relative; background: #fff; padding: clamp(10px, 1.4vw, 18px); border-radius: 10px">
-<div id="bits" aria-hidden="true" style="position: absolute; left: 12%; top: 14%; z-index: 3"></div>
-<svg viewBox="0 0 500 400" role="img" id="board" aria-label="Snakes and ladders board with 20 squares. Your counter is on square 1" style="display: block; width: 100%; height: auto; font-family: Archivo, Arial, sans-serif">
-<g><rect x="0" y="300" width="100" height="100" fill="#b5dcf5"></rect><text x="9" y="328" font-size="24" font-weight="800" fill="#0f3a5f">1</text><rect x="100" y="300" width="100" height="100" fill="#eaf3f9"></rect><text x="109" y="328" font-size="24" font-weight="800" fill="#0f3a5f">2</text><rect x="200" y="300" width="100" height="100" fill="#b5dcf5"></rect><text x="209" y="328" font-size="24" font-weight="800" fill="#0f3a5f">3</text><rect x="300" y="300" width="100" height="100" fill="#eaf3f9"></rect><text x="309" y="328" font-size="24" font-weight="800" fill="#0f3a5f">4</text><rect x="400" y="300" width="100" height="100" fill="#b5dcf5"></rect><text x="409" y="328" font-size="24" font-weight="800" fill="#0f3a5f">5</text><rect x="400" y="200" width="100" height="100" fill="#eaf3f9"></rect><text x="409" y="228" font-size="24" font-weight="800" fill="#0f3a5f">6</text><rect x="300" y="200" width="100" height="100" fill="#b5dcf5"></rect><text x="309" y="228" font-size="24" font-weight="800" fill="#0f3a5f">7</text><rect x="200" y="200" width="100" height="100" fill="#eaf3f9"></rect><text x="209" y="228" font-size="24" font-weight="800" fill="#0f3a5f">8</text><rect x="100" y="200" width="100" height="100" fill="#b5dcf5"></rect><text x="109" y="228" font-size="24" font-weight="800" fill="#0f3a5f">9</text><rect x="0" y="200" width="100" height="100" fill="#eaf3f9"></rect><text x="9" y="228" font-size="24" font-weight="800" fill="#0f3a5f">10</text><rect x="0" y="100" width="100" height="100" fill="#b5dcf5"></rect><text x="9" y="128" font-size="24" font-weight="800" fill="#0f3a5f">11</text><rect x="100" y="100" width="100" height="100" fill="#eaf3f9"></rect><text x="109" y="128" font-size="24" font-weight="800" fill="#0f3a5f">12</text><rect x="200" y="100" width="100" height="100" fill="#b5dcf5"></rect><text x="209" y="128" font-size="24" font-weight="800" fill="#0f3a5f">13</text><rect x="300" y="100" width="100" height="100" fill="#eaf3f9"></rect><text x="309" y="128" font-size="24" font-weight="800" fill="#0f3a5f">14</text><rect x="400" y="100" width="100" height="100" fill="#b5dcf5"></rect><text x="409" y="128" font-size="24" font-weight="800" fill="#0f3a5f">15</text><rect x="400" y="0" width="100" height="100" fill="#eaf3f9"></rect><text x="409" y="28" font-size="24" font-weight="800" fill="#0f3a5f">16</text><rect x="300" y="0" width="100" height="100" fill="#b5dcf5"></rect><text x="309" y="28" font-size="24" font-weight="800" fill="#0f3a5f">17</text><rect x="200" y="0" width="100" height="100" fill="#eaf3f9"></rect><text x="209" y="28" font-size="24" font-weight="800" fill="#0f3a5f">18</text><rect x="100" y="0" width="100" height="100" fill="#b5dcf5"></rect><text x="109" y="28" font-size="24" font-weight="800" fill="#0f3a5f">19</text><rect x="0" y="0" width="100" height="100" fill="#cdeedd"></rect><text x="9" y="28" font-size="24" font-weight="800" fill="#0f3a5f">20</text></g>
-<g stroke="#0f3a5f" stroke-width="9" stroke-linecap="round" fill="none"><path d="M350 366V142M388 366V142M350 334h38M350 294h38M350 254h38M350 214h38M350 174h38"></path><path d="M250 266V42M288 266V42M250 234h38M250 194h38M250 154h38M250 114h38M250 74h38"></path></g>
-<g class="snake"><path d="M162 156C112 200 218 240 162 290S150 340 166 364" stroke="#ff8a4c" stroke-width="24" stroke-linecap="round" fill="none"></path><path class="tongue" d="M162 136v-14l-6-7M162 122l6-7" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"></path><ellipse cx="162" cy="152" rx="25" ry="20" fill="#ff8a4c"></ellipse><circle cx="154" cy="146" r="4"></circle><circle cx="170" cy="146" r="4"></circle></g>
-<g class="snake" style="animation-delay: -1.6s"><path d="M366 58C440 36 486 78 466 136S520 214 456 266" stroke="#ff8a4c" stroke-width="24" stroke-linecap="round" fill="none"></path><path class="tongue" style="transform-origin: 50% 0; animation-delay: -1.3s" d="M364 74v14l-6 7M364 88l6 7" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"></path><ellipse cx="364" cy="58" rx="25" ry="20" fill="#ff8a4c"></ellipse><circle cx="356" cy="52" r="4"></circle><circle cx="372" cy="52" r="4"></circle></g>
-<g id="token" style="transform: translate(30px, 368px)"><g id="hop" class="box"><circle r="21" fill="#000"></circle><circle r="14" fill="#ff8a4c"></circle></g></g>
-</svg>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 26px">
-<svg viewBox="0 0 60 60" id="die" role="img" aria-label="Dice showing 5" style="width: 58px; height: 58px; flex: none"><rect x="2" y="2" width="56" height="56" rx="13" fill="#fff"></rect><g id="pips" fill="#0f3a5f"><circle cx="15" cy="15" r="5.6"></circle><circle cx="45" cy="15" r="5.6"></circle><circle cx="30" cy="30" r="5.6"></circle><circle cx="15" cy="45" r="5.6"></circle><circle cx="45" cy="45" r="5.6"></circle></g></svg>
-<button type="button" id="roll" style="min-height: 56px; border: 0; border-radius: 12px; background: #ff8a4c; color: #000; font: inherit; font-size: 19px; font-weight: 800; padding: 0 26px; cursor: pointer">Roll the dice</button>
-<p id="gameText" aria-live="polite" style="flex: 1 1 220px; min-height: 52px; margin: 0; font-size: 18px; line-height: 1.4; font-weight: 600">You raise a dispute. Roll to get it resolved.</p>
-</div>
-</div>
-<div>
-<h1>Disputing a card charge is snakes and ladders.</h1>
-<p>No update, so you call and explain it all again. Back to square two.</p>
-<p><a href="https://abhinav-tarkar.github.io/complaint-radar/">Complaint Radar</a> keeps the ladders and takes out the snakes. Every dispute shows who has it, what's done and the date of the next update.</p>
-<p><a href="../">Play UPI Rush instead</a></p>
-</div>
-</div>
-</main>
-<script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const replay = (el, anim) => { el.style.animation = 'none'; void el.getBoundingClientRect(); el.style.animation = anim; };
-  /* ---------- snakes and ladders ---------- */
-  const jumps = { 4: [14, 'Ladder! A temporary credit shows up in the app.'], 8: [18, 'Ladder! The next update has a date.'], 12: [2, 'Snake! No update, so you call and explain it all again.'], 17: [6, 'Snake! Your case moved to a new team. Start explaining.'] };
-  const faces = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
-  const token = $('token'), roll = $('roll'), say = (x) => { $('gameText').textContent = x; };
-  let pos = 1, busy = false, spins = 0;
-  const go = (n, slow) => {
-    pos = n; const r = Math.floor((n - 1) / 5), i = (n - 1) % 5;
-    token.classList.toggle('slow', !!slow);
-    token.style.transform = `translate(${(r % 2 ? 4 - i : i) * 100 + 30}px, ${368 - r * 100}px)`;
-    $('board').setAttribute('aria-label', `Snakes and ladders board with 20 squares. Your counter is on square ${n}`);
-  };
-  const face = (d) => {
-    $('die').setAttribute('aria-label', `Dice showing ${d}`);
-    $('pips').replaceChildren(...faces[d].map((k) => {
-      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      c.setAttribute('cx', 15 + (k % 3) * 15); c.setAttribute('cy', 15 + Math.floor(k / 3) * 15); c.setAttribute('r', 5.6); return c;
-    }));
-    replay($('die'), (++spins % 2 ? 'da' : 'db') + ' .6s cubic-bezier(.2,.8,.3,1)');
-  };
-  const confetti = () => {
-    if (still) return;
-    $('bits').replaceChildren(...Array.from({ length: 34 }, (_, i) => {
-      const s = document.createElement('span');
-      s.style.background = ['#ff8a4c', '#cdeedd', '#b5dcf5', '#fff1b3'][i % 4];
-      s.style.setProperty('--x', (i * 47) % 420 - 120 + 'px'); s.style.setProperty('--y', (i * 71) % 380 - 150 + 'px'); s.style.setProperty('--r', (i * 83) % 720 + 'deg');
-      s.style.animation = `burst 1.5s ${(i % 6) * 40}ms cubic-bezier(.1,.7,.4,1) both`; return s;
-    }));
-  };
-  roll.addEventListener('click', () => {
-    if (busy) return;
-    if (pos === 20) { $('bits').replaceChildren(); go(1, true); roll.textContent = 'Roll the dice'; say('You raise another dispute. Roll again.'); return; }
-    const d = 1 + Math.floor(Math.random() * 6), to = Math.min(20, pos + d), jump = jumps[to];
-    busy = true; face(d); say(`You rolled ${d}.`);
-    const step = () => {
-      if (pos < to) { go(pos + 1); replay($('hop'), 'ha .22s ease-out'); setTimeout(step, 230); return; }
-      if (jump) { go(jump[0], true); say(`You rolled ${d}. ${jump[1]}`); setTimeout(() => { busy = false; }, 800); return; }
-      busy = false;
-      if (to === 20) { roll.textContent = 'Play again'; say('Resolved! Now imagine doing it without the snakes.'); confetti(); } else say(`You rolled ${d}. The bank is looking into it.`);
-    };
-    setTimeout(step, 620);
-  });
-})();
-</script>
-</body>
+<body><p>This game has been removed. Go to <a href="https://abhinav-tarkar.github.io/play/">https://abhinav-tarkar.github.io/play/</a>.</p></body>
 </html>
