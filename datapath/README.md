@@ -60,6 +60,7 @@ vendor/             sql.js 1.10.3 (MIT): the in-browser SQL engine
 js/m1.js … m9.js    module content (topics, animations, exercises, projects, quizzes)
 js/extras.js        portfolio projects, free resources, glossary
 js/app.js           navigation, progress, pages
+tests/course.test.js checks of the course: lessons, quizzes, SQL solutions
 data/*.csv          practice datasets as CSV
 data/shop/*.csv     ShopSmart 5-table database; the labs load it only when opened
 ```

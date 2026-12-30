@@ -32,3 +32,9 @@ jobs:
           python generate.py
           python analysis.py
           git diff --exit-code -- .
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - name: DataPath lessons, quizzes and SQL solutions
+        run: node --test datapath/tests/course.test.js
+      - name: GST credit desk engine
+        run: node --test projects/gst-credit-desk/test/engine.test.js
