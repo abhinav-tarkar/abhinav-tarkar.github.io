@@ -281,5 +281,7 @@ dialog.tour::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(3px)}
 @media(max-width:560px){.lede{display:none}.toast{left:12px;right:12px;bottom:12px;max-width:none;padding:12px 14px}.toast span{font-size:14.5px}}
 .closing.hire p{color:inherit}
 .cb .lbl{color:#b4b9c0}.foot a span,.foot span{opacity:1;color:#b9bfc2}
-/* paper: white background, no controls, every "ways to start" tab open */
-@media print{:root,:root[data-theme]{color-scheme:light}.top,.toast,.totop,.tour,.tour-x,[role=tablist],.others,button{display:none!important}.tabs [role=tabpanel][hidden]{display:block}body,.hero,section,footer{background:#fff!important;color:#000!important}*{animation:none!important;transition:none!important}pre{white-space:pre-wrap}img,.win,pre,li{break-inside:avoid}}
+/* paper: black on white, no controls, every "ways to start" tab and answer open */
+@media print{:root,:root[data-theme]{color-scheme:light}.top,.toast,.totop,.tour,.tour-x,[role=tablist],.others,button{display:none!important}.tabs [role=tabpanel][hidden]{display:block}details::details-content{content-visibility:visible;height:auto}
+body,body *:not(img):not(svg):not(svg *),body *::before,body *::after{background:none!important;color:#000!important;-webkit-text-fill-color:#000!important;border-color:#bbb!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important;animation:none!important;transition:none!important}html,body{background:#fff!important}
+section{padding-block:18px!important}pre{white-space:pre-wrap}h2,h3{break-after:avoid}img,.win,pre,li{break-inside:avoid}}
