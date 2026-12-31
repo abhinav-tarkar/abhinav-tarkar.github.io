@@ -25,7 +25,9 @@
 <script>
 /* Runs before the first paint: the saved theme, and a class that lets animations start hidden. */
 (d => { try { if (localStorage.getItem('theme') === 'dark') d.dataset.theme = 'dark'; } catch (e) {}
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('anim'); })(document.documentElement);
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('anim');
+  /* New Year decoration: 31 Dec to 7 Jan in the visitor's own time, then it switches itself off. */
+  const now = new Date(); if (now >= new Date(2026, 11, 31) && now < new Date(2027, 0, 8)) d.classList.add('ny'); })(document.documentElement);
 </script>
 <style>
 @font-face {font-family:'Schibsted Grotesk';font-style:normal;font-display:swap;font-weight:400 900;src:url(assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17E, U+18F, U+192, U+19D, U+1CD-1CE, U+1E6-1E7, U+1EA-1EB, U+1FA-1FF, U+218-21B, U+232-233, U+237, U+259, U+272, U+2BC, U+2C7, U+2DD, U+300-304, U+306-308, U+30B-30C, U+323, U+326-328, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20A9, U+20B9-20BA, U+20BD, U+20BF, U+2113;}
@@ -149,11 +151,32 @@ kbd{display:inline-block;min-width:26px;padding:1px 7px;border:1.5px solid curre
 /* back office, finding, front spec: a sequence, so it is drawn as one */
 .b2f{display:grid;gap:0;margin:0;padding:0;list-style:none}.b2f li:not(.to){margin:0;padding:14px 18px;background:color-mix(in srgb,var(--ink) 9%,transparent);line-height:1.4}.b2f b{display:block;font-weight:750}.b2f .front{background:var(--acc);color:var(--on)}.b2f .to{height:20px;width:3px;margin-left:26px;background:var(--acc);transform-origin:0 0}
 
+/* New Year: drawn fireworks on the dark panel and the year standing behind the card. Shown only with .ny on <html>. */
+.sky,.year{display:none}.ny .sky.wide{display:block}.sky{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
+.sky svg{position:absolute;width:var(--s);aspect-ratio:1;left:var(--l);top:var(--t);translate:-50% -50%;overflow:visible;color:var(--c);opacity:var(--o,.8)}
+.sky svg:nth-child(1){--s:300px;--l:84%;--t:21%;--c:#cdb27c}.sky svg:nth-child(2){--s:200px;--l:58%;--t:97%;--c:#c4dfcf;--o:.6}.sky svg:nth-child(3){--s:140px;--l:26%;--t:5%;--c:#ecc9b2;--o:.65}.sky svg:nth-child(4){--s:130px;--l:92%;--t:90%;--c:#ecc9b2;--o:.6}.sky svg:nth-child(5){--s:90px;--l:54%;--t:7%;--c:#b4c8ea;--o:.7}
+.ny .year{position:relative;z-index:-1;display:block;margin:0 0 -18px;padding:0;border:0;background:none;color:#cdb27c;text-align:left;cursor:pointer}.year small{display:block;font-size:17px;font-weight:600;color:var(--panel-ink)}.year b{display:block;margin-left:-.04em;font-size:clamp(104px,11.4vw,164px);line-height:.92;font-weight:850;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.ny .plastic :is(small,.hint,.fxbtn){text-shadow:0 0 5px var(--panel),0 0 10px var(--panel)}@media(min-width:941px){.ny .stage{padding-top:8px}}
+.year:focus-visible{outline-color:var(--panel-ink)}
+.anim .sky svg use{animation:burst 1.5s var(--w,.5s) cubic-bezier(.1,.8,.2,1) backwards}.sky svg:nth-child(2){--w:1s}.sky svg:nth-child(3){--w:1.35s}.sky svg:nth-child(4){--w:1.8s}.sky svg:nth-child(5){--w:2.1s}
+@keyframes burst{0%{opacity:0;transform:scale(.05)}25%{opacity:1}}
+
+/* Winter: an icy palette, drifts of snow, and a snow cap on the card. .fx on <html> means the live canvas is running. */
+.ny:not([data-theme=dark]){--bg:#e9f0f5;--card:#f9fcfe;--line:#c2d0da;--tint:#d9e5ec;--dot:#c2d0da;--soft:#44505a;--panel:#13243b}.ny[data-theme=dark]{--bg:#0f1a28;--card:#18263a;--line:#33465c;--tint:#26384e;--panel:#091320}
+.ny .hero{background:linear-gradient(#b7cddd,#dbe6ee 62%,var(--bg))}.ny[data-theme=dark] .hero{background:linear-gradient(#0b1522,#18293f 90%)}
+.snow,.near,.land,.cap,.fxbtn{display:none}.fx :is(.snow,.near){display:block;position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}.fx .near{z-index:4}.fx .sky.sky{display:none}
+.ny .start{position:relative}.ny .land{display:block;position:absolute;z-index:-1;left:0;bottom:calc(100% - 1px);width:100%;height:112px;pointer-events:none}
+.ny .cap{display:block;position:absolute;z-index:3;left:-6px;top:-34px;width:calc(100% + 12px);height:74px;pointer-events:none}
+.fx .year b{background:linear-gradient(100deg,#cdb27c 40%,#fff6dc 50%,#cdb27c 60%) 120% 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gleam 5s 1.5s ease-in-out infinite}@keyframes gleam{0%{background-position:120% 0}55%,100%{background-position:-40% 0}}
+.fx .fxbtn{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font-size:15.5px;font-weight:600;color:var(--panel-ink);text-decoration:underline;text-underline-offset:5px;cursor:pointer}.fxbtn:focus-visible{outline-color:var(--panel-ink)}
+.ny .hints{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;margin-top:34px}.ny .hints .hint{margin:0}.fx.still *{animation-play-state:paused!important}
+
 @media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-6px)}.card:hover .pic img{transform:scale(1.04)}}@media(hover:none){.tip{display:none}.find kbd,.keys,.theme kbd{display:none}.find{padding-right:16px}.card:active{transform:scale(.985)}}
 @media(max-width:940px){.panel{display:none}.stage{grid-template-columns:minmax(0,1fr)}.s7,.s5{grid-column:span 12}.s3,.s4{grid-column:span 6}[data-k=soft] .s4:last-child{grid-column:span 12}.hero{display:flex;flex-direction:column}.stage{display:contents}.say,.plastic{width:100%;padding-inline:clamp(20px,4vw,56px)}.say{order:1;padding-block:14px 34px}.start{order:2}.plastic{order:3;padding-block:38px 26px;background:var(--panel)}.ticker{order:4}.flip{width:100%;max-width:400px;margin:0}.theme{color:var(--ink)}}
 @media(max-width:620px){.else{gap:10px;margin-top:0}.else a{flex:1;justify-content:center;min-height:50px;border:1.5px solid var(--ink);border-radius:4px;text-decoration:none}.sheet{inset:auto 0 0;width:100%;height:auto;max-height:88dvh;border-radius:14px 14px 0 0;transform:translateY(100%)}.sh{padding:14px 20px}.sh h2{font-size:23px}.sb{padding:8px 20px 26px}@starting-style{.sheet[open]{transform:translateY(100%)}}
 .bento{gap:8px}.s3,.s4,[data-k=soft] .s4{grid-column:span 12}.card{min-height:0;gap:20px}.v{min-height:0}.dots{gap:5px}.ratio{grid-template-columns:repeat(15,minmax(0,1fr));gap:5px}.bars{height:170px}.past li{grid-template-columns:minmax(0,1fr)}.start small{display:none}.start .w{gap:0 26px}.start span{flex-basis:100%;padding-top:12px}.start a{min-height:48px}.acts .btn{flex:1 1 40%;padding:0 10px}.acts .btn.main{flex-basis:100%}.tools{flex-wrap:nowrap;gap:8px}.filters{flex:1 1 auto}.find{flex:none;justify-content:center;width:50px;padding:0!important}.find span{display:none}.filters button{padding:0 12px;font-size:16px}.role{margin-top:18px}.acts{margin-top:24px}}
-@media print{.ticker,.zoom,.box,.sheet,.start,.acts,.find,.jump,.progress,.theme,.filters,.hint,.toast,.panel{display:none}body{background:#fff}.card{break-inside:avoid;min-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:940px){.ny .land{height:50px}.fx .plastic{background:none}.ny:not(.fx) .sky.small{display:block}.ny .plastic{position:relative;padding-top:26px}.ny .year{margin-bottom:-18px}.year b{font-size:clamp(104px,33vw,150px)}.sky svg:nth-child(1){--s:210px;--l:97%;--t:31%}.sky svg:nth-child(2){--s:150px;--l:88%;--t:96%}.sky svg:is(:nth-child(3),:nth-child(4)){display:none}.sky svg:nth-child(5){--l:97%;--t:52%}}
+@media print{.snow,.near,.land,.cap,.fxbtn{display:none!important}.ny .sky,.ny .year{display:none!important}.ticker,.zoom,.box,.sheet,.start,.acts,.find,.jump,.progress,.theme,.filters,.hint,.toast,.panel{display:none}body{background:#fff}.card{break-inside:avoid;min-height:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* motion: only transform, opacity and clip-path, and only when the visitor hasn't asked for less */
 .anim .in{animation:rise .8s var(--ease) backwards}.anim h1.in{animation-delay:.06s}.anim .role.in{animation-delay:.14s}.anim .acts.in{animation-delay:.2s}.anim .panel{animation:paint .9s cubic-bezier(.7,0,.2,1) backwards}.anim .plastic.in{animation-delay:.35s}
@@ -171,7 +194,9 @@ kbd{display:inline-block;min-width:26px;padding:1px 7px;border:1.5px solid curre
 <a class="skip" href="#work">Skip to work</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="hero" id="top">
-<div class="panel" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="burst" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1.1" d="M16.8 0.0Q57.1 0.0 84.0 9.0M11.9 3.5Q40.5 11.9 59.5 26.5M14.1 9.1Q48.1 30.9 70.7 54.4M11.5 13.3Q39.2 45.2 57.6 75.5M7.0 15.3Q23.7 52.0 34.9 85.4M2.2 15.0Q7.4 51.2 10.8 84.2M-2.4 16.6Q-8.1 56.5 -12.0 92.1M-5.2 11.3Q-17.5 38.4 -25.8 65.4M-11.0 12.7Q-37.4 43.2 -55.0 72.5M-14.8 9.5Q-50.3 32.4 -74.0 56.6M-16.1 4.7Q-54.8 16.1 -80.6 32.7M-15.2 0.0Q-51.7 0.0 -76.0 9.0M-16.1 -4.7Q-54.8 -16.1 -80.6 -14.7M-10.4 -6.7Q-35.5 -22.8 -52.2 -24.5M-11.0 -12.7Q-37.4 -43.2 -55.0 -54.5M-7.3 -16.0Q-24.9 -54.4 -36.6 -71.0M-2.4 -16.6Q-8.1 -56.5 -12.0 -74.1M2.2 -15.0Q7.4 -51.2 10.8 -66.2M7.0 -15.3Q23.7 -52.0 34.9 -67.4M8.1 -9.4Q27.6 -31.9 40.6 -37.9M14.1 -9.1Q48.1 -30.9 70.7 -36.4M16.9 -5.0Q57.4 -16.9 84.4 -15.8"/><path stroke-width="3.4" d="M92.4 13.0h0M65.4 32.2h0M77.7 63.0h0M63.4 86.2h0M38.4 97.0h0M11.9 95.7h0M-13.1 104.5h0M-28.3 75.0h0M-60.5 82.8h0M-81.4 65.3h0M-88.7 39.0h0M-83.6 13.0h0M-88.7 -13.0h0M-57.4 -23.9h0M-60.5 -56.8h0M-40.2 -75.1h0M-13.1 -78.5h0M11.9 -69.7h0M38.4 -71.0h0M44.7 -38.5h0M77.7 -37.0h0M92.9 -14.3h0"/></g></defs></svg>
+<div class="panel" aria-hidden="true"><span class="sky wide" aria-hidden="true"><svg viewBox="-110 -110 220 220"><use href="#burst"/></svg><svg viewBox="-110 -110 220 220"><use href="#burst"/></svg><svg viewBox="-110 -110 220 220"><use href="#burst"/></svg><svg viewBox="-110 -110 220 220"><use href="#burst"/></svg><svg viewBox="-110 -110 220 220"><use href="#burst"/></svg></span></div>
+<canvas class="snow" aria-hidden="true"></canvas><canvas class="near" aria-hidden="true"></canvas>
 <div class="w bar"><p class="name">Abhinav Tarkar</p><button type="button" class="theme" aria-pressed="false" ><kbd aria-hidden="true">T</kbd>Dark<span aria-hidden="true"><i></i></span></button></div>
 <div class="w stage">
 <div class="say">
@@ -185,12 +210,12 @@ kbd{display:inline-block;min-width:26px;padding:1px 7px;border:1.5px solid curre
 <span class="else"><a href="https://www.linkedin.com/in/abhinavtarkar/">LinkedIn</a><a href="https://github.com/abhinav-tarkar">GitHub</a></span>
 </div>
 </div>
-<div class="plastic in"><button type="button" class="flip" aria-pressed="false" aria-label="Flip the card to see the back office"><span class="tilt"><span class="turn">
+<div class="plastic in"><span class="sky small" aria-hidden="true"><svg viewBox="-110 -110 220 220"><use href="#burst"/></svg><svg viewBox="-110 -110 220 220"><use href="#burst"/></svg><svg viewBox="-110 -110 220 220"><use href="#burst"/></svg><svg viewBox="-110 -110 220 220"><use href="#burst"/></svg><svg viewBox="-110 -110 220 220"><use href="#burst"/></svg></span><button type="button" class="year" aria-label="Happy New Year 2027. Replay the fireworks"><small>Happy New Year</small><b>2027</b></button><button type="button" class="flip" aria-pressed="false" aria-label="Flip the card to see the back office"><span class="tilt"><canvas class="cap" aria-hidden="true"></canvas><span class="turn">
 <span class="side front"><span class="etch"></span><span class="sheen"></span><span class="r"><b>Front-Spec</b><svg class="chip" viewBox="0 0 44 34" aria-hidden="true"><rect x="1" y="1" width="42" height="32" rx="6"/><path d="M1 12h11l3 3v4l-3 3H1M43 12H32l-3 3v4l3 3h11M15 15V1M29 15V1M15 19v14M29 19v14M15 15h14v4H15z"/></svg></span><span class="no">PRDs, SQL,<br>A/B tests, unit P&amp;L</span><span class="r"><span><small>Cardholder</small>Abhinav Tarkar</span><span class="path">Axis Bank ops,<br>now product</span></span></span>
 <span class="side rear"><span class="sheen"></span><span class="stripe"></span><span class="sig"><span>Abhinav Tarkar</span><b>50</b></span><span class="led"><strong>Back-Office: exceptions, SLA, Loan-on-Product</strong><span>Card calls a day</span><b>about 50</b><span>Support tickets a month</span><b>500+</b><span>Response time cut by</span><b>30%</b></span></span>
-</span></span></button><p class="hint" aria-hidden="true">Tap to see the back office</p></div>
+</span></span></button><div class="hints"><p class="hint" aria-hidden="true">Tap to see the back office</p><button type="button" class="fxbtn">Pause snow and fireworks</button></div></div>
 </div>
-<nav class="start" aria-label="Start here"><div class="w"><span>Start here</span><a href="projects/activation-lab/#summary">Activation Lab<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a href="case-studies/credit-line-upi.html#summary">Credit Line on UPI<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a><small>One minute each</small></div></nav>
+<nav class="start" aria-label="Start here"><canvas class="land" aria-hidden="true"></canvas><div class="w"><span>Start here</span><a href="projects/activation-lab/#summary">Activation Lab<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a><a href="case-studies/credit-line-upi.html#summary">Credit Line on UPI<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg></a><small>One minute each</small></div></nav>
 <div class="ticker" tabindex="0" role="region" aria-label="Market figures and releases"><div class="rail"><ul><li><span>UPI, Nov 2026</span> <b>24.72 bn payments</b> <small>NPCI</small></li><li><span>UPI value, Nov 2026</span> <b>₹31.13 lakh crore</b> <small>NPCI</small></li><li><span>Credit cards, Oct 2026</span> <b>126.7 million</b> <small>RBI</small></li><li><span>Spend per card, Oct 2026</span> <b>₹19,334</b> <small>from RBI data</small></li><li><span>Card complaints, FY25</span> <b>50,811, up 20%</b> <small>RBI</small></li><li><span>Credit lines</span> <b>1–2% of UPI credit</b> <small>NPCI, 2024</small></li><li><span>Munshi CRM</span> <b>released</b> <small>open source</small></li><li><span>Expert Copilot</span> <b>live</b> <small>open source</small></li><li><span>DataPath</span> <b>9 modules, live</b> <small>free</small></li></ul><ul aria-hidden="true"><li><span>UPI, Nov 2026</span> <b>24.72 bn payments</b> <small>NPCI</small></li><li><span>UPI value, Nov 2026</span> <b>₹31.13 lakh crore</b> <small>NPCI</small></li><li><span>Credit cards, Oct 2026</span> <b>126.7 million</b> <small>RBI</small></li><li><span>Spend per card, Oct 2026</span> <b>₹19,334</b> <small>from RBI data</small></li><li><span>Card complaints, FY25</span> <b>50,811, up 20%</b> <small>RBI</small></li><li><span>Credit lines</span> <b>1–2% of UPI credit</b> <small>NPCI, 2024</small></li><li><span>Munshi CRM</span> <b>released</b> <small>open source</small></li><li><span>Expert Copilot</span> <b>live</b> <small>open source</small></li><li><span>DataPath</span> <b>9 modules, live</b> <small>free</small></li></ul></div><button type="button" class="hold" aria-pressed="false" aria-label="Pause the moving figures"><i></i><i></i></button></div>
 </header>
 <main class="w" id="work">
@@ -497,6 +522,22 @@ Email: abhinavspambox@gmail.com`;
         b.addEventListener('pointerleave', () => { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
       });
     }
+  }
+
+  /* ---------- New Year: count down to the visitor's own midnight, then celebrate ---------- */
+  const year = $('.year');
+  if (document.documentElement.classList.contains('ny')) {
+    const label = $('small', year), midnight = new Date(2027, 0, 1);
+    const fire = () => dispatchEvent(new Event('newyear')); // heard by assets/new-year.js
+    const tick = () => {
+      const left = midnight - Date.now();
+      if (left <= 0) { if (label.dataset.wait) { delete label.dataset.wait; fire(); } label.textContent = 'Happy New Year'; return; }
+      const m = Math.ceil(left / 6e4), h = Math.floor(m / 60);
+      label.dataset.wait = '1'; label.textContent = `Happy New Year in ${h ? `${h} h ` : ''}${m % 60} min`;
+      setTimeout(tick, Math.min(left, left % 6e4 || 6e4) + 30);
+    };
+    tick(); year.addEventListener('click', fire);
+    const scene = document.createElement('script'); scene.src = 'assets/new-year.js'; document.body.append(scene);
   }
 
   /* ---------- where this visit came from ----------
