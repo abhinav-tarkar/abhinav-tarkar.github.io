@@ -6,8 +6,8 @@
    TYPE   Fredoka (rounded display) + Nunito */
 :root{--fb:Nunito,system-ui,sans-serif;--fd:Fredoka,Nunito,system-ui,sans-serif;--fx:100%;--fw:600;--r:22px;--bw:2px;
   --bg:light-dark(#fffaf4,#1c130e);--ink:light-dark(#2b1a10,#fbeee2);--mute:light-dark(#76594a,#c9ae9c);--hair:light-dark(#f0dcc8,#3a2a20);
-  --panel:light-dark(#fff1e2,#261a13);--line:light-dark(#2b1a10,#fbeee2);--acc:light-dark(#a84a12,#ffa45c);--tint:light-dark(#ffe9d2,#2a1c13);
-  --on-acc:light-dark(#fff,#1c130e);--pink:#ff5d7a;--peach:light-dark(#ffdcb8,#3a2516)}
+  --panel:light-dark(#fff1e2,#261a13);--line:light-dark(#2b1a10,#fbeee2);--acc:light-dark(#835138,#e5b08a);--tint:light-dark(#ffe9d2,#2a1c13);
+  --on-acc:light-dark(#fff,#1c130e);--pink:#cd888f;--peach:light-dark(#ffdcb8,#3a2516)}
 body{font-size:17px}
 h1,h2,h3{letter-spacing:-.01em}
 .top{border-bottom:2px solid var(--hair);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
@@ -21,7 +21,7 @@ h1,h2,h3{letter-spacing:-.01em}
 .stats b{color:var(--acc);font-family:var(--fd)}
 .rule{border-top:2px dashed var(--hair)}
 .cost{background:var(--acc);color:var(--on-acc);border-radius:36px;margin:0 max(2vw,8px)}
-.cost .big{color:light-dark(#ffdcb8,#5a2a08)}
+.cost .big{color:light-dark(#ffdcb8,#572c0f)}
 .note{border-radius:18px;border-left:0;border:2px dashed var(--acc)}
 .foot{background:light-dark(#2b1a10,#0f0a07);color:#fbeee2;border-radius:36px 36px 0 0}
 .flow li::before{background:var(--peach);height:6px;top:14px}

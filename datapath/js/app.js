@@ -81,9 +81,9 @@ function renderHome(){
   const s=stats(), nd=nextDay(), nm=nextModule(), st=streak();
   const eq=Array.from({length:14},(_,i)=>`<i style="height:${30+((i*37)%60)}%;animation-duration:${1.6+(i%5)*.35}s;animation-delay:-${(i*.27).toFixed(2)}s"></i>`).join('');
   const started = s.t+s.e+s.q>0;
-  const cta = !nm ? `<a class="btn big" href="#/certificate">Get your certificate →</a>` : started && P.last ? `<a class="btn big" href="${P.last}">Continue where you left off →</a>` : `<a class="btn big" href="#/start">Start here →</a>`;
+  const cta = !nm ? `<a class="btn big" href="#/certificate">Get your certificate</a>` : started && P.last ? `<a class="btn big" href="${P.last}">Continue where you left off</a>` : `<a class="btn big" href="#/start">Start here</a>`;
   app.innerHTML=`<div class="wrap wide">
-  <section class="hero"><div class="hero-txt"><span class="pill">100% free · Self-paced · No sign-up · Beginner friendly</span>
+  <section class="hero"><div class="hero-txt"><span class="pill">Free, self-paced, no sign-up</span>
     <h1>Become a data analyst by <span class="grad">watching it happen</span>.</h1>
     <p>${MODULES.length} modules, ${TOTAL_TOPICS} animated topics, ${DAYS.length} days of guided exercises, real projects and a list of free certificates to earn along the way. No experience needed.</p>
     <div class="hero-cta">${cta}<a class="btn big ghost" href="#/m/1">Jump to Module 1</a></div></div>
@@ -92,18 +92,18 @@ function renderHome(){
   <div class="today card">
     <div class="td-l"><small>${nd?'Today’s exercise':'All exercises done'}</small>${nd?`<b>Day ${nd.n}: ${nd.e.t}</b><span>${nd.m.title} · ${nd.e.time} · ${nd.e.tool}</span>`:'<b>Amazing work. Now polish your portfolio projects.</b>'}</div>
     <div class="td-s"><b>${st}</b><span>day streak</span></div>
-    ${nd?`<a class="btn" href="#/m/${nd.m.id}" data-goto="ex-${nd.i}">Open Day ${nd.n} →</a>`:`<a class="btn" href="#/projects">See projects →</a>`}
+    ${nd?`<a class="btn" href="#/m/${nd.m.id}" data-goto="ex-${nd.i}">Open Day ${nd.n}</a>`:`<a class="btn" href="#/projects">See projects</a>`}
   </div>
   <div class="stats-row"><div><b>${s.t}/${TOTAL_TOPICS}</b><span>topics understood</span></div><div><b>${s.e}/${DAYS.length}</b><span>daily exercises done</span></div><div><b>${s.q}/${MODULES.length}</b><span>module quizzes passed</span></div><div><b>₹0</b><span>total cost, forever</span></div></div>
-  <div class="sec-h"><h2>How this course works</h2><a href="#/start">Full guide →</a></div>
+  <div class="sec-h"><h2>How this course works</h2><a href="#/start">Full guide</a></div>
   <div class="how">${[['Watch','Every topic has a step-by-step animation with narration. Press play, or step through at your own pace.'],['Read','A short theory section explains the why, with examples and key points to remember.'],['Practise daily','One exercise a day (30–60 min) with hints and solutions, using free tools and our practice data.'],['Prove it','Pass each module quiz, build the projects, earn free outside certificates, then claim your certificate here.']].map((x,i)=>`<div class="card"><i>${i+1}</i><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
   <div class="sec-h" id="mods"><h2>Course modules</h2><span class="muted">${s.q} of ${MODULES.length} complete</span></div>
   <div class="mod-grid">${MODULES.map((m,i)=>{const ms=modStats(m);return`<a class="mod card${ms.q?' done':''}" href="#/m/${m.id}" style="animation-delay:${i*.04}s"><div class="mod-top"><span class="mod-n">${ms.q?'✓':m.id}</span>${ring(ms.pct,40)}</div><h3>${m.title}</h3><p>${m.tag}</p><div class="mod-meta">${m.topics.length} topics · ${m.ex.length} days · 1 project</div></a>`;}).join('')}</div>
-  <div class="sec-h"><h2>Practise for real</h2><a href="#/ready">Am I job-ready? →</a></div>
+  <div class="sec-h"><h2>Practise for real</h2><a href="#/ready">Am I job-ready?</a></div>
   <div class="labs-row">${[['#/sql','SQL Lab','25 business challenges on a realistic 5-table store database, run and checked in your browser.',(Object.keys(P.sql||{}).length)+'/25 solved'],['#/python','Python Lab','10 pandas challenges with real Python in the page, with no installs.',(Object.keys(P.py||{}).length)+'/10 solved'],['#/interview','Interview trainer','39 real interview questions, a timer and model answers.','Practise daily'],['#/ready','Job-readiness check','A 19-point checklist plus free communities for feedback.','Self-check']].map(x=>`<a class="card lab-card" href="${x[0]}"><b>${x[1]}</b><p>${x[2]}</p><span class="tag ok">${x[3]}</span></a>`).join('')}</div>
   <div class="grow card">
     <div><h2>Grow beyond this course, for free</h2><p>We’ve collected genuinely free certificates and practice sites (Kaggle Learn, freeCodeCamp, HackerRank, CS50 and more) so you can add verified credentials to your résumé without spending anything.</p></div>
-    <a class="btn" href="#/free">See free certificates →</a></div>
+    <a class="btn" href="#/free">See free certificates</a></div>
   <div class="foot">DataPath is free and open source (MIT). Fork it on GitHub, translate it, or add your own modules.</div></div>`;
   bindGoto();
 }
@@ -134,7 +134,7 @@ function renderStart(){
     <p>Whatever plan you choose, follow the <a href="#/plan">Daily plan</a>. It lists all ${DAYS.length} exercise days in order and tracks your streak.</p></section>
   <section class="card pad reveal"><h2>Tips that make learning stick</h2><ul class="ticks"><li><b>Type, don’t copy.</b> Typing formulas and queries yourself builds memory far faster than reading them.</li><li><b>Try before you peek.</b> Spend at least 10 minutes on an exercise before opening the hint, and use the solution only to check.</li><li><b>Explain it back.</b> After each topic, explain it in two sentences to a friend (or out loud). If you can’t, replay the animation.</li><li><b>Keep a learning log.</b> Write one line a day about what you learned. It becomes great interview material.</li><li><b>Ship projects.</b> Employers hire from portfolios. Start Project 1 as soon as you finish Module 2.</li></ul></section>
   <section class="card pad reveal"><h2>Your progress</h2><p>Progress (topics understood, exercises done, quizzes passed) is saved <b>in this browser on this device</b>. Clearing your browser data erases it, and it doesn’t sync between phone and laptop. Use the same browser each time.</p>
-  <a class="btn big" href="#/m/1">Start Module 1 →</a></section></div>`;
+  <a class="btn big" href="#/m/1">Start Module 1</a></section></div>`;
   observeReveal();
 }
 
@@ -204,7 +204,7 @@ function renderQuiz(m){
       if(Object.keys(ans).length===m.quiz.length) finish(); }); });
   function finish(){ const sc=Object.values(ans).filter(Boolean).length, res=$('.quiz-res',box);
     if(sc>=need){ P.quiz[m.id]=true; save(); updateNav(); const all=MODULES.every(x=>P.quiz[x.id]);
-      res.innerHTML=`<div class="pass"><b>${sc}/${m.quiz.length}: Module ${m.id} complete!</b>${all?`<a class="btn" href="#/certificate">Claim your certificate →</a>`:m.id<MODULES.length?`<a class="btn" href="#/m/${m.id+1}">Start Module ${m.id+1} →</a>`:`<a class="btn" href="#/certificate">See what’s left →</a>`}</div>`; confetti(all?140:60); }
+      res.innerHTML=`<div class="pass"><b>${sc}/${m.quiz.length}: Module ${m.id} complete!</b>${all?`<a class="btn" href="#/certificate">Claim your certificate</a>`:m.id<MODULES.length?`<a class="btn" href="#/m/${m.id+1}">Start Module ${m.id+1}</a>`:`<a class="btn" href="#/certificate">See what’s left</a>`}</div>`; confetti(all?140:60); }
     else { res.innerHTML=`<div class="fail"><b>${sc}/${m.quiz.length}. So close!</b> Re-watch the topics you missed, then try again.<button class="btn ghost" id="retry">Retry quiz</button></div>`; $('#retry').onclick=()=>renderQuiz(m); } }
 }
 
@@ -239,7 +239,7 @@ function renderData(){
     <details><summary>Column guide</summary><table class="tbl-simple">${d.cols.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td></tr>`).join('')}</table></details>
     <div class="scroll-x ds-prev"><table class="tbl-simple"><tr>${d.cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${d.rows.slice(0,6).map(r=>`<tr>${r.map(v=>`<td>${v===''?'<i class="null">blank</i>':esc(v)}</td>`).join('')}</tr>`).join('')}</table></div><p class="muted small">Showing the first 6 rows.</p></div>`).join('')}
   <div class="ds card"><h2>ShopSmart: a realistic 5-table database</h2><p>An Indian electronics store: <b>customers</b> (400), <b>products</b> (24), <b>orders</b> (3,000, Jan 2024 – Jun 2025, with cancellations, returns and festive-season peaks), <b>order_items</b> (4,801) and website <b>sessions</b> (6,000, with an A/B test). Use it in the <a href="#/sql">SQL Lab</a> and <a href="#/python">Python Lab</a>, or download the CSVs for your own projects.</p>
-  <div class="ds-b">${['customers','products','orders','order_items','sessions'].map(t=>`<a class="btn sm ghost" href="data/shop/${t}.csv" download>${t}.csv</a>`).join('')}<a class="btn sm" href="#/sql">Open SQL Lab →</a></div></div></div>`;
+  <div class="ds-b">${['customers','products','orders','order_items','sessions'].map(t=>`<a class="btn sm ghost" href="data/shop/${t}.csv" download>${t}.csv</a>`).join('')}<a class="btn sm" href="#/sql">Open SQL Lab</a></div></div></div>`;
   $$('[data-c]',app).forEach(b=>b.onclick=()=>{ const d=DATASETS[b.dataset.k]; const t=b.dataset.c==='tsv'?toTSV(d):b.dataset.c==='sql'?toSQL(tn[b.dataset.k],d):`import pandas as pd\n\n${tn[b.dataset.k]} = pd.read_csv("${siteBase()}data/${d.file}")\n${tn[b.dataset.k]}.head()`; copyText(b,t); });
 }
 
@@ -265,7 +265,7 @@ function renderFree(){
 function renderGlossary(){
   app.innerHTML=`<div class="wrap"><div class="crumb">Glossary</div><h1>Data words, explained simply</h1><p class="lead">${GLOSSARY.length} terms you’ll meet in this course and in job descriptions.</p>
   <input class="search" id="gq" placeholder="Search terms, e.g. JOIN, median, KPI" aria-label="Search the glossary">
-  <div class="gl-list">${GLOSSARY.map(g=>`<div class="gl card" data-s="${esc((g[0]+' '+g[1]).toLowerCase())}"><b>${g[0]}</b><p>${g[1]}</p>${g[2]?`<a href="#/m/${g[2]}" class="small">Module ${g[2]} →</a>`:''}</div>`).join('')}</div><p class="muted" id="gnone" hidden>No matching terms.</p></div>`;
+  <div class="gl-list">${GLOSSARY.map(g=>`<div class="gl card" data-s="${esc((g[0]+' '+g[1]).toLowerCase())}"><b>${g[0]}</b><p>${g[1]}</p>${g[2]?`<a href="#/m/${g[2]}" class="small">Module ${g[2]}</a>`:''}</div>`).join('')}</div><p class="muted" id="gnone" hidden>No matching terms.</p></div>`;
   $('#gq').oninput=e=>{ const q=e.target.value.toLowerCase().trim(); let n=0; $$('.gl',app).forEach(x=>{ const ok=!q||x.dataset.s.includes(q); x.hidden=!ok; if(ok)n++; }); $('#gnone').hidden=n>0; };
 }
 
@@ -289,7 +289,7 @@ function renderCert(){
   confetti(120);
 }
 function confetti(n){
-  if(RM) return; const cols=['#5b54e8','#0fa89a','#f2a516','#e5484d','#9f9bff','#5fe3d2'];
+  if(RM) return; const cols=['var(--accent)','var(--teal)','var(--amber)','var(--rose)','var(--edge)','var(--green)'];
   for(let k=0;k<n;k++){ const c=document.createElement('div'); c.className='confetti'; c.style.left=Math.random()*100+'vw'; c.style.background=cols[k%cols.length]; c.style.setProperty('--dx',(Math.random()*160-80)+'px'); c.style.animationDuration=(2+Math.random()*2)+'s'; c.style.animationDelay=(Math.random()*.6)+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),5000); }
 }
 

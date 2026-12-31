@@ -14,163 +14,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abhinav-tarkar.github.io/docs/og/activation-lab.jpg">
 <meta name="description" content="A product analyst project on synthetic card data: activation funnel, monthly cohorts and an A/B test of a first-spend nudge, built in SQL and SQLite.">
-<style>
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-old(root),::view-transition-new(root){animation:none}}
-
-:root{color-scheme:light}
-/* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
-:root{
-  --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
-  --accent:#2747d0; --accent-soft:#e3e8fb; --signal:#c77700; --signal-soft:#fbefd9; --good:#13795b;
-  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
-  --radius:10px;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark }
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0;
-  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.wrap{max-width:1040px; margin:0 auto}
-h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.015em}
-h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700}
-h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem); font-weight:650}
-h3{font-size:1.25rem; font-weight:650}
-p{margin:0; max-width:65ch}
-a{color:var(--accent); text-underline-offset:3px}
-a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
-.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)}
-section{padding-block:var(--s8) 0}
-.sec-head{display:grid; gap:var(--s3); margin-bottom:var(--s6)}
-.chip{display:inline-flex; align-items:center; gap:.35em; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em;
-  padding:.2rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface); white-space:nowrap}
-.chip.work{border-color:transparent; background:var(--accent-soft); color:var(--accent)}
-.chip.learn{border-color:transparent; background:var(--signal-soft); color:var(--signal)}
-.btn{display:inline-flex; align-items:center; gap:.4rem; font:600 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
-  border:1px solid var(--accent); background:var(--accent); color:var(--bg); text-decoration:none; cursor:pointer}
-.btn.ghost{background:transparent; color:var(--accent)}
-.btn:hover{filter:brightness(1.08)}
-.chart{width:100%; height:auto; display:block}
-.chart text{fill:var(--muted); font-family:var(--f-mono); font-size:11px}
-.chart .grid{stroke:var(--line); stroke-width:1}
-.src{font-size:.8rem; color:var(--muted)}
-footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
-@media (prefers-reduced-motion: no-preference){ .rise{animation:rise .6s ease-out both} @keyframes rise{from{transform:translateY(8px)}to{transform:none}} }
-
-:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
-.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
-.back:hover{color:var(--ink)}
-.phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6); border-bottom:1px solid var(--line)}
-.phead .lede{font-size:1.12rem; color:var(--muted)}
-.kpis{display:grid; grid-template-columns:repeat(auto-fit, minmax(180px,1fr)); gap:var(--s5); padding-block:var(--s6)}
-.kpi{display:grid; gap:var(--s1); align-content:start}
-.kpi b{font-family:var(--f-mono); font-size:1.7rem; font-weight:600; color:var(--accent); line-height:1.1; font-variant-numeric:tabular-nums}
-.kpi.warn b{color:var(--signal)}
-.kpi span{font-size:.86rem; color:var(--muted)}
-.panel{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:var(--s5); display:grid; gap:var(--s3); min-width:0}
-.grid2{display:grid; grid-template-columns:1fr 1fr; gap:var(--s5)}
-.prose{display:grid; gap:var(--s4)}
-.prose h2{margin-top:var(--s7)}
-.prose ul, .prose ol{margin:0; padding-left:1.2rem; display:grid; gap:var(--s2); max-width:68ch}
-.tablewrap{overflow-x:auto}
-table{border-collapse:collapse; width:100%; font-size:.92rem; min-width:520px}
-th, td{text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top}
-th{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
-td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
-.callout{border-left:3px solid var(--signal); background:var(--signal-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
-.story{font-family:var(--f-mono); font-size:.88rem; background:var(--accent-soft); padding:var(--s3) var(--s4); border-radius:8px}
-@media (max-width:760px){ .grid2{grid-template-columns:1fr} }
-</style>
-<style id="minimal-theme">
-/* Minimal paper & ink theme shared with the home page: overrides the tokens above.
-   Same fonts, quiet lowercase labels, no entrance animation. */
-:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
-  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --radius:8px; --subtle:#f4f3ef;
-  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c} }
-:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c}
-body{-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-weight:600; letter-spacing:-.02em}
-.eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
-table th{text-transform:lowercase; letter-spacing:0}
-/* ink instead of bright blue for text, numbers and buttons (blue stays in the charts) */
-body a{color:inherit; text-decoration-color:var(--line)}
-body a:hover{text-decoration-color:currentColor}
-body .kpi b{color:var(--ink); font-weight:500}
-body .btn{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:500}
-body .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
-body .btn:hover{filter:none}
-body .btn.ghost:hover{border-color:var(--ink)}
-body .chip.work{background:var(--subtle); color:var(--ink)}
-body .answer{border-left-color:var(--ink); background:transparent}
-.rise{animation:none}
-a{text-underline-offset:3px}
-</style>
-<style>
-.bars{display:grid; gap:var(--s3)}
-.bar{display:grid; grid-template-columns:14rem 1fr 6.5rem; gap:var(--s3); align-items:center; font-size:.9rem}
-.bar .track{height:22px; background:var(--subtle,#f4f3ef); border-radius:4px; overflow:hidden}
-.bar .fill{height:100%; background:var(--accent); border-radius:4px}
-.bar .fill.alt{background:var(--signal)}
-.bar .val{font-family:var(--f-mono); text-align:right; font-variant-numeric:tabular-nums}
-.bar small{display:block; color:var(--muted); font-size:.76rem}
-table.heat td.num{min-width:4.2rem}
-.verdict{border:1px solid var(--line); border-left:4px solid var(--good); border-radius:0 var(--radius) var(--radius) 0; padding:var(--s4) var(--s5); background:var(--surface); display:grid; gap:var(--s2); max-width:72ch}
-.verdict b.big{font-size:1.15rem}
-.synth{display:inline-block; font:600 .78rem var(--f-mono); padding:.2rem .6rem; border-radius:999px; background:var(--signal-soft); color:var(--signal)}
-details{border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); padding:var(--s3) var(--s4)}
-summary{cursor:pointer; font-weight:600}
-pre{overflow-x:auto; font:400 .8rem/1.5 var(--f-mono); margin:var(--s3) 0 0; white-space:pre}
-.ci{position:relative; height:46px; margin:var(--s2) 0}
-.ci .axis{position:absolute; left:0; right:0; top:22px; border-top:1px solid var(--line)}
-.ci .zero{position:absolute; top:6px; bottom:6px; border-left:1.5px dashed var(--muted)}
-.ci .lim{position:absolute; top:6px; bottom:6px; border-left:1.5px solid var(--signal)}
-.ci .rng{position:absolute; top:16px; height:12px; background:var(--accent-soft); border:1.5px solid var(--accent); border-radius:6px}
-.ci .pt{position:absolute; top:12px; width:3px; height:20px; background:var(--accent); transform:translateX(-1px)}
-.ci .lab{position:absolute; top:30px; font:400 .72rem var(--f-mono); color:var(--muted); transform:translateX(-50%); white-space:nowrap}
-@media (max-width:640px){ .bar{grid-template-columns:7.5rem 1fr 5.5rem} }
-</style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
-<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
-<link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/study.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2314171f' d='M0 0h32v32H0z'/%3E%3Cpath d='M5 10h14' stroke='%2398a4b8' stroke-width='6'/%3E%3Cpath d='M5 22h22' stroke='%23c48c70' stroke-width='6'/%3E%3C/svg%3E">
+<script>document.documentElement.dataset.theme=(()=>{let t;try{t=localStorage.getItem("theme")}catch(e){}return t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"})()</script>
+<link rel="preload" href="fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lab.css">
 </head>
 <body>
 <div class="wrap">
   <div class="top"><a class="me" href="../../">Abhinav Tarkar</a><a href="../../#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
   <header class="phead">
-    <div class="eyebrow">Product analytics · A/B test · synthetic data</div>
-    <h1>Did the first-spend nudge work? An activation funnel, cohorts and an A/B test</h1>
+    <h1>Did the first-spend nudge work?</h1>
     <p class="lede">Card Pulse found that new cards go unused. Its top-ranked fix was a first-spend nudge in the first week. This project shows how I'd measure that fix as a product analyst: the funnel, monthly cohorts, and a properly run A/B test with a guardrail.</p>
     <p><span class="synth">Synthetic data</span> <span class="muted">About 19,900 made-up cardholders from a script with a fixed seed. No real customer or bank data. The test has a known true effect built in, so the analysis can be checked against it.</span></p>
   </header>
 
-<style>
-.sum{display:grid;gap:var(--s3);margin-top:var(--s5);padding:var(--s5);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);scroll-margin-top:16px}
-.sum h2{margin:0;font-size:1.35rem}
-.sum dl{margin:0;display:grid;grid-template-columns:minmax(9rem,auto) minmax(0,1fr);gap:var(--s2) var(--s5)}
-.sum dt{font-weight:600}.sum dd{margin:0;max-width:68ch}
-@media (max-width:640px){.sum dl{grid-template-columns:minmax(0,1fr);gap:0}.sum dd{margin-bottom:var(--s3)}}
-.sum .b2f{margin-top:12px}
-.b2f{--f:var(--acc,#1f3fe0);display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);margin:0;padding:0;list-style:none}.b2f li{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.35}.b2f b{display:block;margin-bottom:3px;font:500 13px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--soft,var(--muted,#5d5c58))}.b2f .front{border-color:var(--f);background:var(--f);color:var(--on,#fff)}.b2f .front b{color:inherit}
-.b2f .to{position:relative;align-self:center;height:12px;padding:0;border:0;border-radius:0}.b2f .to::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--f);transform-origin:0 0}.b2f .to::after{content:"";position:absolute;left:12px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--f)}
-@media(max-width:620px){.b2f{grid-template-columns:minmax(0,1fr)}.b2f .to{height:24px;width:12px;margin-left:22px}.b2f .to::before{left:5px;right:auto;top:0;width:2px;height:24px}.b2f .to::after{left:1px;top:7px}}
-@media(prefers-reduced-motion:no-preference){.b2f.run li:not(.to){animation:fl-in .5s var(--t,0s) cubic-bezier(.2,.8,.2,1) backwards}.b2f.run .to::before{animation:fl-x .4s var(--t) ease-out backwards}.b2f.run .to::after{animation:fl-dot .55s var(--t) cubic-bezier(.3,1.5,.5,1) backwards}.b2f li:nth-child(2){--t:.35s}.b2f li:nth-child(3){--t:.6s}.b2f li:nth-child(4){--t:.95s}.b2f li:nth-child(5){--t:1.2s}@keyframes fl-in{from{opacity:0;transform:translateY(10px)}}@keyframes fl-x{from{transform:scale(0)}}@keyframes fl-dot{from{opacity:0;transform:scale(0)}}}
-</style>
 <section class="sum" id="summary" aria-label="One-minute summary">
 <h2>In one minute</h2>
 <dl>
@@ -182,6 +39,15 @@ pre{overflow-x:auto; font:400 .8rem/1.5 var(--f-mono); margin:var(--s3) 0 0; whi
 </dl>
 <ol class="b2f" aria-label="From back office to front spec"><li><b>Back office</b>New cards sit unused after delivery</li><li class="to" aria-hidden="true"></li><li><b>What I found</b>A nudge got 5.8 points more cards used within 30 days</li><li class="to" aria-hidden="true"></li><li class="front"><b>Front spec</b>Ship it, and watch late first bills every week</li></ol>
 </section>
+  <section class="console" id="console" aria-labelledby="con-h">
+    <div class="con-top"><h2 id="con-h">Watch the answer settle</h2><p>Lift in cards used within 30 days, as test cards arrive. The band is the 95% confidence interval.</p></div>
+    <div class="arms"><div><span>Control</span><b id="arm-c"></b><i id="bar-c"></i></div><div class="n"><span>Nudge</span><b id="arm-n"></b><i id="bar-n"></i></div></div>
+    <svg id="peek" viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="The estimate swings widely in the first thousand cards, then settles near 5.8 points"></svg>
+    <div class="con-axis" aria-hidden="true"><span>250 cards</span><span>Dashed line: planned size, 8,706</span><span>10,150</span></div>
+    <label class="scrub"><span>Cards in the test</span><input type="range" id="scrub" min="0" step="1"></label>
+    <p class="read" id="read" aria-live="polite"></p>
+    <button type="button" class="play" id="replay">Replay the test</button>
+  </section>
   <div class="kpis" id="kpis"></div>
 
   <div class="prose">
@@ -213,7 +79,7 @@ pre{overflow-x:auto; font:400 .8rem/1.5 var(--f-mono); margin:var(--s3) 0 0; whi
     <div class="tablewrap"><table id="ab-table"></table></div>
     <div class="grid2">
       <div class="panel"><h3>Activation lift, points</h3><p class="src">Nudge minus control, with 95% confidence interval</p><div class="ci" id="ci-primary"></div></div>
-      <div class="panel"><h3>Late first bill, change in points</h3><p class="src">Orange line: the +0.5 point limit</p><div class="ci" id="ci-guard"></div></div>
+      <div class="panel"><h3>Late first bill, change in points</h3><p class="src">Solid line: the +0.5 point limit</p><div class="ci" id="ci-guard"></div></div>
     </div>
     <div class="panel"><h3>Lift by channel</h3><p class="src">First spend within 30 days, control vs nudge</p><div class="bars" id="ab-channels"></div></div>
 
@@ -249,7 +115,7 @@ pre{overflow-x:auto; font:400 .8rem/1.5 var(--f-mono); margin:var(--s3) 0 0; whi
   <nav class="nextup" aria-label="More projects"><div><span>Next project</span><a href="../../case-studies/credit-line-upi.html">Credit Line on UPI</a></div><a href="../../#work">All projects</a></nav>
   <footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Synthetic data only: no real customers, cards or bank figures. Files in this folder: <span class="mono">generate.py</span>, <span class="mono">cards.csv</span>, <span class="mono">activity.csv</span>, <span class="mono">queries.sql</span>, <span class="mono">run_sql.py</span>, <span class="mono">analysis.py</span>, <span class="mono">results.json</span>.</p></footer>
 </div>
-<script type="application/json" id="results">{"note": "Synthetic data generated by generate.py. Not real customer data.", "funnel": {"issued": 19900, "first_spend_30d": 10174, "three_plus_spends_m1": 7406, "active_m3": 5277, "used_30d_and_active_m3": 7274}, "by_channel": [{"channel": "App", "issued": 8978, "activation_30d_pct": 56.6}, {"channel": "Branch", "issued": 5982, "activation_30d_pct": 51.2}, {"channel": "Partner", "issued": 4940, "activation_30d_pct": 41.0}], "cohorts": [{"cohort": "2026-01", "issued": 3100, "m1": 51.1, "m2": 48.5, "m3": 46.6, "m4": 40.6, "m5": 37.3, "m6": 34.3}, {"cohort": "2026-02", "issued": 3250, "m1": 49.4, "m2": 47.1, "m3": 45.4, "m4": 39.8, "m5": 36.1, "m6": 32.9}, {"cohort": "2026-03", "issued": 3400, "m1": 49.0, "m2": 46.2, "m3": 45.6, "m4": 39.4, "m5": 35.9, "m6": 33.4}, {"cohort": "2026-04", "issued": 3350, "m1": 51.8, "m2": 48.5, "m3": 46.6, "m4": 41.0, "m5": 36.9, "m6": 34.3}, {"cohort": "2026-05", "issued": 3300, "m1": 53.3, "m2": 49.7, "m3": 47.4, "m4": 41.1, "m5": 37.3, "m6": 34.2}, {"cohort": "2026-06", "issued": 3500, "m1": 52.1, "m2": 47.4, "m3": 46.2, "m4": 41.7, "m5": 38.1, "m6": null}], "spend_active": [{"month_n": 1, "active_cards": 10174, "avg_spend_inr": 23949.0, "avg_txns": 4.6}, {"month_n": 2, "active_cards": 9534, "avg_spend_inr": 23666.0, "avg_txns": 4.6}, {"month_n": 3, "active_cards": 9212, "avg_spend_inr": 24020.0, "avg_txns": 4.7}, {"month_n": 4, "active_cards": 8085, "avg_spend_inr": 23631.0, "avg_txns": 4.6}, {"month_n": 5, "active_cards": 7349, "avg_spend_inr": 23721.0, "avg_txns": 4.6}, {"month_n": 6, "active_cards": 5548, "avg_spend_inr": 24192.0, "avg_txns": 4.6}], "ab_by_channel": [{"channel": "App", "control_pct": 53.8, "nudge_pct": 61.1}, {"channel": "Branch", "control_pct": 49.8, "nudge_pct": 55.8}, {"channel": "Partner", "control_pct": 40.9, "nudge_pct": 44.8}], "plan": {"baseline": 0.5, "mde": 0.03, "n_per_arm": 4353}, "srm": {"control": 5037, "nudge": 5113, "p": 0.451}, "primary": {"control": 49.45, "nudge": 55.29, "lift_pts": 5.84, "ci": [3.9, 7.78], "z": 5.89, "p": 3.942377091448179e-09}, "secondary": {"control": 34018, "nudge": 36797, "diff": 2779, "ci": [981, 4577], "p": 0.0024535946808459386}, "guardrail": {"control": 6.36, "nudge": 6.2, "diff_pts": -0.16, "ci": [-1.35, 1.03], "limit_pts": 0.5}}</script>
+<script type="application/json" id="results">{"note": "Synthetic data generated by generate.py. Not real customer data.", "funnel": {"issued": 19900, "first_spend_30d": 10174, "three_plus_spends_m1": 7406, "active_m3": 5277, "used_30d_and_active_m3": 7274}, "by_channel": [{"channel": "App", "issued": 8978, "activation_30d_pct": 56.6}, {"channel": "Branch", "issued": 5982, "activation_30d_pct": 51.2}, {"channel": "Partner", "issued": 4940, "activation_30d_pct": 41.0}], "cohorts": [{"cohort": "2026-01", "issued": 3100, "m1": 51.1, "m2": 48.5, "m3": 46.6, "m4": 40.6, "m5": 37.3, "m6": 34.3}, {"cohort": "2026-02", "issued": 3250, "m1": 49.4, "m2": 47.1, "m3": 45.4, "m4": 39.8, "m5": 36.1, "m6": 32.9}, {"cohort": "2026-03", "issued": 3400, "m1": 49.0, "m2": 46.2, "m3": 45.6, "m4": 39.4, "m5": 35.9, "m6": 33.4}, {"cohort": "2026-04", "issued": 3350, "m1": 51.8, "m2": 48.5, "m3": 46.6, "m4": 41.0, "m5": 36.9, "m6": 34.3}, {"cohort": "2026-05", "issued": 3300, "m1": 53.3, "m2": 49.7, "m3": 47.4, "m4": 41.1, "m5": 37.3, "m6": 34.2}, {"cohort": "2026-06", "issued": 3500, "m1": 52.1, "m2": 47.4, "m3": 46.2, "m4": 41.7, "m5": 38.1, "m6": null}], "spend_active": [{"month_n": 1, "active_cards": 10174, "avg_spend_inr": 23949.0, "avg_txns": 4.6}, {"month_n": 2, "active_cards": 9534, "avg_spend_inr": 23666.0, "avg_txns": 4.6}, {"month_n": 3, "active_cards": 9212, "avg_spend_inr": 24020.0, "avg_txns": 4.7}, {"month_n": 4, "active_cards": 8085, "avg_spend_inr": 23631.0, "avg_txns": 4.6}, {"month_n": 5, "active_cards": 7349, "avg_spend_inr": 23721.0, "avg_txns": 4.6}, {"month_n": 6, "active_cards": 5548, "avg_spend_inr": 24192.0, "avg_txns": 4.6}], "ab_by_channel": [{"channel": "App", "control_pct": 53.8, "nudge_pct": 61.1}, {"channel": "Branch", "control_pct": 49.8, "nudge_pct": 55.8}, {"channel": "Partner", "control_pct": 40.9, "nudge_pct": 44.8}], "plan": {"baseline": 0.5, "mde": 0.03, "n_per_arm": 4353}, "srm": {"control": 5037, "nudge": 5113, "p": 0.451}, "primary": {"control": 49.45, "nudge": 55.29, "lift_pts": 5.84, "ci": [3.9, 7.78], "z": 5.89, "p": 3.942377091448179e-09}, "secondary": {"control": 34018, "nudge": 36797, "diff": 2779, "ci": [981, 4577], "p": 0.0024535946808459386}, "guardrail": {"control": 6.36, "nudge": 6.2, "diff_pts": -0.16, "ci": [-1.35, 1.03], "limit_pts": 0.5}, "running": [[250, 20.23, 8.06, 32.39], [500, 11.01, 2.28, 19.75], [750, 10.7, 3.57, 17.84], [1000, 8.16, 1.98, 14.35], [1250, 8.34, 2.82, 13.87], [1500, 8.37, 3.32, 13.41], [1750, 6.89, 2.21, 11.56], [2000, 6.51, 2.14, 10.88], [2250, 5.75, 1.62, 9.87], [2500, 6.87, 2.96, 10.78], [2750, 7.36, 3.64, 11.09], [3000, 6.86, 3.29, 10.43], [3250, 6.5, 3.07, 9.93], [3500, 5.93, 2.63, 9.24], [3750, 5.86, 2.67, 9.06], [4000, 6.05, 2.95, 9.14], [4250, 6.11, 3.11, 9.11], [4500, 6.21, 3.3, 9.12], [4750, 5.93, 3.09, 8.76], [5000, 5.97, 3.21, 8.73], [5250, 5.85, 3.15, 8.54], [5500, 6.01, 3.38, 8.65], [5750, 5.97, 3.39, 8.54], [6000, 5.93, 3.4, 8.45], [6250, 5.99, 3.51, 8.46], [6500, 5.82, 3.4, 8.24], [6750, 6.17, 3.79, 8.55], [7000, 6.0, 3.66, 8.34], [7250, 5.92, 3.62, 8.21], [7500, 6.27, 4.01, 8.52], [7750, 5.99, 3.77, 8.21], [8000, 5.7, 3.52, 7.89], [8250, 5.51, 3.36, 7.67], [8500, 5.72, 3.6, 7.84], [8750, 5.9, 3.81, 7.99], [9000, 5.81, 3.75, 7.87], [9250, 5.49, 3.46, 7.52], [9500, 5.59, 3.58, 7.59], [9750, 5.46, 3.48, 7.44], [10000, 5.46, 3.5, 7.41], [10150, 5.84, 3.9, 7.78]]}</script>
 <script type="text/plain" id="sql-src">-- Activation Lab: SQL behind the dashboard (SQLite).
 -- Tables: cards(card_id, cohort, channel, arm, first_spend_day, late_first_bill)
 --         activity(card_id, month_n, active, txns, spend_inr)
@@ -355,7 +221,7 @@ ORDER BY channel;
   ].map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>';}).join("");
 
   function bars(el,rows,max){
-    $(el).innerHTML=rows.map(function(r){return '<div class="bar"><span>'+r[0]+(r[3]?'<small>'+r[3]+'</small>':'')+'</span><div class="track"><div class="fill'+(r[4]?' alt':'')+'" style="width:'+(100*r[1]/max).toFixed(1)+'%"></div></div><span class="val">'+r[2]+'</span></div>';}).join("");
+    $(el).innerHTML=rows.map(function(r){return '<div class="bar"><span>'+r[0]+(r[3]?'<small>'+r[3]+'</small>':'')+'</span><div class="track"><div class="fill'+(r[4]?' alt':'')+'" style="transform:scaleX('+(r[1]/max).toFixed(4)+')"></div></div><span class="val">'+r[2]+'</span></div>';}).join("");
   }
   var steps=[["Issued",f.issued],["First spend in 30 days",f.first_spend_30d],["…and 3+ spends in month 1",f.three_plus_spends_m1],["…and still active in month 3",f.active_m3]];
   bars("funnel",steps.map(function(s){return [s[0],s[1],pct(100*s[1]/f.issued),s[1].toLocaleString("en-IN")+" cards"];}),f.issued);
@@ -366,7 +232,7 @@ ORDER BY channel;
   var hd='<thead><tr><th>Issued</th><th style="text-align:right">Cards</th>'+[1,2,3,4,5,6].map(function(m){return '<th style="text-align:right">Month '+m+'</th>';}).join("")+'</tr></thead><tbody>';
   $("cohorts").innerHTML=hd+R.cohorts.map(function(c){
     var mon=new Date(c.cohort+"-01T00:00:00").toLocaleString("en-IN",{month:"short"});
-    return '<tr><td>'+mon+' 2026</td><td class="num">'+c.issued.toLocaleString("en-IN")+'</td>'+["m1","m2","m3","m4","m5","m6"].map(function(k){var v=c[k]; return v==null?'<td class="num muted">–</td>':'<td class="num" style="background:color-mix(in srgb, var(--accent) '+Math.round(v*0.55)+'%, transparent)">'+pct(v)+'</td>';}).join("")+'</tr>';
+    return '<tr><td>'+mon+' 2026</td><td class="num">'+c.issued.toLocaleString("en-IN")+'</td>'+["m1","m2","m3","m4","m5","m6"].map(function(k){var v=c[k]; return v==null?'<td class="num muted">–</td>':'<td class="num" style="background:color-mix(in srgb, var(--heat) '+Math.round((v-28)*2.4)+'%, transparent)">'+pct(v)+'</td>';}).join("")+'</tr>';
   }).join("")+'</tbody>';
   var jan=R.cohorts[0];
   $("cohort-text").innerHTML="Use fades slowly: of cards issued in January, "+pct(jan.m1)+" were used in month 1 and "+pct(jan.m6)+" in month 6. The April–June cohorts start a little higher. That's the test: half of them got the nudge.";
@@ -389,8 +255,26 @@ ORDER BY channel;
   ci("ci-guard",G.ci[0],G.ci[1],G.diff_pts,-2,2,G.limit_pts);
 
   var rows=[];
-  R.ab_by_channel.forEach(function(c){rows.push([c.channel+" · control",c.control_pct,pct(c.control_pct)]); rows.push([c.channel+" · nudge",c.nudge_pct,pct(c.nudge_pct),"",true]);});
+  R.ab_by_channel.forEach(function(c){rows.push([c.channel+", control",c.control_pct,pct(c.control_pct)]); rows.push([c.channel+", nudge",c.nudge_pct,pct(c.nudge_pct),"",true]);});
   bars("ab-channels",rows,100);
+
+  /* The running estimate. Every point is computed by analysis.py from cards.csv. */
+  (function(){
+    var D=R.running, X=function(i){return D[i][0]/D[D.length-1][0]*1000;}, lo=-12, hi=20, Y=function(v){return 300-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*300;};
+    var line=D.map(function(d,i){return X(i).toFixed(1)+","+Y(d[1]).toFixed(1);}).join(" "), band=D.map(function(d,i){return X(i).toFixed(1)+","+Y(d[3]).toFixed(1);}).concat(D.map(function(d,i){return X(i).toFixed(1)+","+Y(d[2]).toFixed(1);}).reverse()).join(" ");
+    var plan=R.plan.n_per_arm*2/D[D.length-1][0]*1000;
+    $("peek").innerHTML='<g vector-effect="non-scaling-stroke"><line class="zero" x1="0" x2="1000" y1="'+Y(0)+'" y2="'+Y(0)+'"/><line class="plan" x1="'+plan+'" x2="'+plan+'" y1="0" y2="300"/></g><g id="run"><polygon class="band" points="'+band+'"/><polyline class="line" points="'+line+'"/></g><line class="now" id="now" x1="0" x2="0" y1="0" y2="300"/>';
+    var sc=$("scrub"), run=$("run"), now=$("now"), still=matchMedia("(prefers-reduced-motion:reduce)").matches, raf=0; sc.max=D.length-1;
+    $("arm-c").textContent=pct(P.control,1); $("arm-n").textContent=pct(P.nudge,1); $("bar-c").style.transform="scaleX("+P.control/100+")"; $("bar-n").style.transform="scaleX("+P.nudge/100+")";
+    function show(i){ var d=D[i], x=X(i); run.style.clipPath="inset(0 "+(100-x/10)+"% 0 0)"; now.style.transform="translateX("+x+"px)"; sc.value=i; sc.setAttribute("aria-valuetext",d[0].toLocaleString("en-IN")+" cards");
+      var say=i===D.length-1?"The full test. This is the result I report.":d[2]<=0&&d[3]>=0?"The interval still includes zero, so nobody could tell yet.":d[0]<R.plan.n_per_arm*2?"It already looks clear, but the planned size hasn't been reached. Stopping here is how false wins happen.":"The planned size is reached.";
+      $("read").innerHTML="After <b>"+d[0].toLocaleString("en-IN")+"</b> cards: <b class=\"lift\">"+sgn(d[1])+" points</b> ("+sgn(d[2])+" to "+sgn(d[3])+"). "+say; }
+    function play(){ cancelAnimationFrame(raf); if(still){show(D.length-1);return;} var t0=performance.now(), last=-1; (function f(t){ var q=Math.min(1,(t-t0)/3200), i=Math.round(q*(D.length-1)); if(i!==last&&i>=0){last=i;show(i);} if(q<1)raf=requestAnimationFrame(f); })(t0); }
+    sc.addEventListener("input",function(){cancelAnimationFrame(raf);show(+sc.value);});
+    $("peek").addEventListener("pointermove",function(e){ cancelAnimationFrame(raf); var b=this.getBoundingClientRect(), g=(e.clientX-b.left)/b.width*D[D.length-1][0]; show(Math.max(0,Math.min(D.length-1,Math.round(g/250)-1))); });
+    $("replay").addEventListener("click",play); show(D.length-1);
+    if("IntersectionObserver" in window&&!still) new IntersectionObserver(function(e,o){ if(e[0].isIntersecting){o.disconnect();play();} },{threshold:.5}).observe($("console"));
+  })();
 
   var guardOk=G.ci[1]<=G.limit_pts;
   $("verdict").innerHTML='<b class="big">Decision: ship the nudge, and keep the guardrail on watch.</b>'+

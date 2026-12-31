@@ -24,7 +24,7 @@ html{scroll-behavior:smooth}
 /* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
 :root{
   --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
-  --accent:#2747d0; --accent-soft:#e3e8fb; --signal:#c77700; --signal-soft:#fbefd9; --good:#13795b;
+  --accent:#45598c; --accent-soft:#e3e8fb; --signal:#af8357; --signal-soft:#fbefd9; --good:#34755e;
   --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
   --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -33,10 +33,10 @@ html{scroll-behavior:smooth}
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark } }
+  --accent:#99a6dc; --accent-soft:#1d2850; --signal:#d9b07f; --signal-soft:#3a2b12; --good:#7cbea3; color-scheme:dark } }
 :root[data-theme="dark"]{
   --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#8ea2ff; --accent-soft:#1d2850; --signal:#f0a742; --signal-soft:#3a2b12; --good:#4fc79c; color-scheme:dark }
+  --accent:#99a6dc; --accent-soft:#1d2850; --signal:#d9b07f; --signal-soft:#3a2b12; --good:#7cbea3; color-scheme:dark }
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -77,12 +77,12 @@ footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(-
 <style id="minimal-theme">
 /* Minimal paper & ink theme shared with the home page: overrides the tokens above.
    Same fonts, quiet lowercase labels, no entrance animation. */
-:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#2b4acb; --accent-soft:#eef0fb;
-  --signal:#a95f00; --signal-soft:#f6eee1; --good:#1f7a45; --radius:8px; --subtle:#f4f3ef;
+:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#465a8c; --accent-soft:#eef0fb;
+  --signal:#966942; --signal-soft:#f6eee1; --good:#417451; --radius:8px; --subtle:#f4f3ef;
   --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c} }
-:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#93a6ff; --accent-soft:#1f2233; --signal:#f0a43a; --signal-soft:#2c2416; --good:#4ade80; --subtle:#1e1e1c}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#9daae0; --accent-soft:#1f2233; --signal:#d7ae7d; --signal-soft:#2c2416; --good:#96cea3; --subtle:#1e1e1c} }
+:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#9daae0; --accent-soft:#1f2233; --signal:#d7ae7d; --signal-soft:#2c2416; --good:#96cea3; --subtle:#1e1e1c}
 body{-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:600; letter-spacing:-.02em}
 .eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
@@ -100,7 +100,7 @@ body .answer{border-left-color:var(--ink); background:transparent}
 .rise{animation:none}
 a{text-underline-offset:3px}
 </style>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%231f3fe0'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%231f3fe0'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%2344598d'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%2344598d'/%3E%3C/svg%3E">
 <script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
 <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/study.css">

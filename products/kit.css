@@ -5,7 +5,7 @@
    COLOUR white / near-black, ink, one product accent per site (set on <html> as --acc and --tint)
    TYPE   Archivo expanded 800 for titles and numerals, Archivo for text
    LAYOUT laptop: title column + product window; sections as full-width bands. phone: title, window, content in one column */
-:root{color-scheme:light dark;--fb:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;--fd:var(--fb);--fx:112%;--fw:800;--r:0px;--bw:2px;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#0c0c0d,#f2f2f0);--mute:light-dark(#585b61,#a8aab0);--hair:light-dark(#dcdde0,#2c2d31);--panel:light-dark(#f4f4f3,#18191b);--line:var(--ink);--acc:light-dark(#e4002b,#ff4a62);--tint:light-dark(#fdecef,#2a1418);--on-acc:light-dark(#fff,#0c0c0d)}
+:root{color-scheme:light dark;--fb:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;--fd:var(--fb);--fx:112%;--fw:800;--r:0px;--bw:2px;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#0c0c0d,#f2f2f0);--mute:light-dark(#585b61,#a8aab0);--hair:light-dark(#dcdde0,#2c2d31);--panel:light-dark(#f4f4f3,#18191b);--line:var(--ink);--acc:light-dark(#a86561,#c68082);--tint:light-dark(#fdecef,#2a1418);--on-acc:light-dark(#fff,#0c0c0d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -125,7 +125,7 @@ code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow
 /* code */
 .cb{position:relative;margin:12px 0 18px}
 .cb pre{margin:0;border-radius:var(--r);background:light-dark(#111214,#000);color:#eceef0;padding:16px 18px;padding-top:40px;overflow-x:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.cb .lbl{position:absolute;left:14px;top:9px;font-size:12.5px;color:#9a9da3;font-weight:600}
+.cb .lbl{position:absolute;left:14px;top:9px;font-size:12.5px;color:var(--mute);font-weight:600}
 .cb button{position:absolute;right:8px;top:6px;min-height:30px;padding:0 10px;border:1px solid #4a4d52;background:#1c1d20;color:#eceef0;font:600 13px var(--fb);cursor:pointer}
 .cb button:hover{border-color:#eceef0}
 pre.ascii{background:var(--panel);color:var(--ink);padding:16px;overflow-x:auto;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:0}
@@ -279,3 +279,4 @@ dialog.tour::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(3px)}
 .progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--acc);z-index:60}
 @media(max-width:560px){.top>.wrap>.btn.sm{display:none}}
 @media(max-width:560px){.lede{display:none}.toast{left:12px;right:12px;bottom:12px;max-width:none;padding:12px 14px}.toast span{font-size:14.5px}}
+.closing.hire p{color:inherit}

@@ -263,7 +263,7 @@ function fmtN(v,f){ if(f==='k') return (v>=1000?(v/1000).toFixed(v>=10000?0:1)+'
 function drawChart(s, enter){
   const axN=v=>s.fmt==='k'?fmtN(v,'k'):(Math.abs(v-Math.round(v))<1e-6?Math.round(v).toLocaleString('en-US'):(+v).toFixed(1));
   const k=s.kind, E=enter?' enter':'';
-  const accent='var(--accent)', soft='#bdb9f7', grayc='#d3d6e2';
+  const accent='var(--accent)', soft='var(--edge)', grayc='var(--line)';
   const hl=s.hl||[];
   let o='';
   const yAxis=(lo,hi,ticks)=>{ let r=''; for(let i=0;i<=ticks;i++){ const v=lo+(hi-lo)*i/ticks, y=CH-CB-(CH-CB-CT)*i/ticks; r+=`<line x1="${CL}" x2="${CW-CR}" y1="${y}" y2="${y}" class="c-grid"/><text x="${CL-7}" y="${y+3.5}" class="c-ax" text-anchor="end">${axN(v)}</text>`; } return r; };
@@ -282,7 +282,7 @@ function drawChart(s, enter){
       if(s.cats) o+=`<text x="${x+bw/2}" y="${CH-CB+14}" class="c-ax" text-anchor="middle">${s.cats[i]}</text>`;
     });
     if(lo>0) o+=`<path d="M${CL-4},${CH-CB-6} l8,-4 m-8,8 l8,-4" class="c-brk"/>`;
-    (s.ref||[]).forEach(r=>{ const y=Y(r.v); o+=`<line x1="${CL}" x2="${CW-CR}" y1="${y}" y2="${y}" class="c-ref" style="stroke:${r.c||'var(--amber)'}"/><text x="${CW-CR}" y="${y-5}" class="c-refl" text-anchor="end" style="fill:${r.c||'#b7791f'}">${r.t}</text>`; });
+    (s.ref||[]).forEach(r=>{ const y=Y(r.v); o+=`<line x1="${CL}" x2="${CW-CR}" y1="${y}" y2="${y}" class="c-ref" style="stroke:${r.c||'var(--amber)'}"/><text x="${CW-CR}" y="${y-5}" class="c-refl" text-anchor="end" style="fill:${r.c||'var(--amber-ink)'}">${r.t}</text>`; });
   }
   if(k==='line'){
     const all=[...s.vals,...(s.vals2||[])], lo=s.yMin||0, hi=s.yMax||niceMax(Math.max(...all)*1.12), n=s.vals.length;
@@ -294,7 +294,7 @@ function drawChart(s, enter){
     o+=`<path d="${path(s.vals)}" class="c-line${E}" pathLength="1" style="stroke:${s.gray?grayc:accent}"/>`;
     s.vals.forEach((v,i)=>{ const on=hl.includes(i); o+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${on?6:3.5}" class="c-pt${E}${on?' on':''}" style="animation-delay:${.8+i*.05}s"/>`; if(on) o+=`<text x="${X(i)}" y="${Y(v)-11}" class="c-val" text-anchor="middle">${fmtN(v,s.fmt)}</text>`; });
     if(s.cats) s.cats.forEach((t,i)=>{ if(n<=12||i%2===0) o+=`<text x="${X(i)}" y="${CH-CB+14}" class="c-ax" text-anchor="middle">${t}</text>`; });
-    (s.ref||[]).forEach(r=>{ const y=Y(r.v); o+=`<line x1="${CL}" x2="${CW-CR}" y1="${y}" y2="${y}" class="c-ref" style="stroke:${r.c||'var(--amber)'}"/><text x="${CW-CR}" y="${y-5}" class="c-refl" text-anchor="end" style="fill:${r.c||'#b7791f'}">${r.t}</text>`; });
+    (s.ref||[]).forEach(r=>{ const y=Y(r.v); o+=`<line x1="${CL}" x2="${CW-CR}" y1="${y}" y2="${y}" class="c-ref" style="stroke:${r.c||'var(--amber)'}"/><text x="${CW-CR}" y="${y-5}" class="c-refl" text-anchor="end" style="fill:${r.c||'var(--amber-ink)'}">${r.t}</text>`; });
     if(s.mark!=null){ const x=X(s.mark); o+=`<line x1="${x}" x2="${x}" y1="${CT}" y2="${CH-CB}" class="c-ref" style="stroke:var(--red)"/>`; }
   }
   if(k==='scatter'){
@@ -328,7 +328,7 @@ function drawChart(s, enter){
     (s.ref||[]).forEach(r=>{ const x=X(r.v); o+=`<line x1="${x}" x2="${x}" y1="${CT}" y2="${base}" class="c-ref" style="stroke:${r.c||'var(--red)'}"/><text x="${x+4}" y="${CT+8}" class="c-refl" style="fill:${r.c||'var(--red)'}">${r.t}</text>`; });
   }
   if(k==='pie'){
-    const cx=110, cy=CH/2+2, R=78, r0=44, tot=s.vals.reduce((a,b)=>a+b,0), cols=s.colors||['var(--accent)','var(--teal)','var(--amber)','#e5484d','#8b93ad','#a64dff'];
+    const cx=110, cy=CH/2+2, R=78, r0=44, tot=s.vals.reduce((a,b)=>a+b,0), cols=s.colors||['var(--accent)','var(--teal)','var(--amber)','var(--red)','var(--muted)','var(--s2)'];
     let a0=-Math.PI/2;
     s.vals.forEach((v,i)=>{ const a1=a0+2*Math.PI*v/tot, big=a1-a0>Math.PI?1:0, off=hl.includes(i)?8:0, mid=(a0+a1)/2, dx=Math.cos(mid)*off, dy=Math.sin(mid)*off;
       const P=(a,r)=>`${(cx+dx+Math.cos(a)*r).toFixed(2)},${(cy+dy+Math.sin(a)*r).toFixed(2)}`;

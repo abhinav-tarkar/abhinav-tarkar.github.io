@@ -6,8 +6,8 @@
    TYPE   Rozha One (Indian display type) + Hind; Kalam for handwritten entries */
 :root{--fb:Hind,system-ui,sans-serif;--fd:"Rozha One",Georgia,serif;--fx:100%;--fw:400;--r:6px;--bw:1.5px;
   --bg:light-dark(#ffffff,#170c0b);--ink:light-dark(#241311,#f6ebe6);--mute:light-dark(#6e5751,#c2aba4);--hair:light-dark(#efd9d3,#3a2421);
-  --panel:light-dark(#fff7f4,#21110f);--line:light-dark(#241311,#f6ebe6);--acc:light-dark(#a3191c,#ff8a7a);--tint:light-dark(#fdf0ec,#1f100e);
-  --on-acc:light-dark(#fff,#170c0b);--gold:#e9a81c;--red:#a3191c;--paper:#fffdf9}
+  --panel:light-dark(#fff7f4,#21110f);--line:light-dark(#241311,#f6ebe6);--acc:light-dark(#80453f,#df9d93);--tint:light-dark(#fdf0ec,#1f100e);
+  --on-acc:light-dark(#fff,#170c0b);--gold:#d1b079;--red:#5e2d34;--paper:#fffdf9}
 body{font-size:17px}
 h1,h2,h3{letter-spacing:0}
 h3{font-family:var(--fb);font-weight:700;font-size:19px}
@@ -47,8 +47,8 @@ h3{font-family:var(--fb);font-weight:700;font-size:19px}
 .mhero .stats{border-color:var(--gold)}
 .mhero .stats span{color:rgba(255,255,255,.85)}
 .book{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 0 rgba(0,0,0,.18))}
-.book .w{font-family:Kalam,cursive;font-size:21px;fill:#2b1a8f}
-.book .h{font-family:Hind,sans-serif;font-size:13px;font-weight:700;fill:#a3191c;letter-spacing:.02em}
+.book .w{font-family:Kalam,cursive;font-size:21px;fill:#2e3161}
+.book .h{font-family:Hind,sans-serif;font-size:13px;font-weight:700;fill:#80453f;letter-spacing:.02em}
 .book .ent{opacity:0;animation:ink .5s ease-out forwards}
 @keyframes ink{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .realshot{margin-top:-1px}

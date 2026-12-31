@@ -4,9 +4,9 @@
 @font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F}
 /* One look for every case study, matching the home page. Loaded after each page's own layout styles.
    Used by this site and by the card-pulse and complaint-radar repositories. */
-:root,:root[data-theme]{color-scheme:light;--bg:#f7f7f5;--surface:#fff;--ink:#18181a;--muted:#5d5c58;--line:#dddcd7;--accent:#1f3fe0;--accent-soft:#e9ecfc;--signal:#8f4f00;--signal-soft:#f6eee1;--good:#1f7a45;--subtle:#efeeea;--radius:16px;--acc:var(--accent);--soft:var(--muted);--on:#fff;
+:root,:root[data-theme]{color-scheme:light;--bg:#f7f7f5;--surface:#fff;--ink:#18181a;--muted:#565550;--line:#dddcd7;--accent:#44598d;--accent-soft:#e9ecfc;--signal:#825630;--signal-soft:#f6eee1;--good:#417451;--subtle:#efeeea;--radius:16px;--acc:var(--accent);--soft:var(--muted);--on:#fff;
 --f-display:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--f-body:"Space Grotesk","Helvetica Neue",Arial,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a19;--surface:#242321;--ink:#f3f1ed;--muted:#aeaaa2;--line:#3a3835;--accent:#93a7ff;--accent-soft:#2b2f47;--signal:#f0a43a;--signal-soft:#33291a;--good:#5fd08f;--subtle:#2d2b29;--on:#14172b}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a19;--surface:#242321;--ink:#f3f1ed;--muted:#aeaaa2;--line:#3a3835;--accent:#9dabe0;--accent-soft:#2b2f47;--signal:#d7ae7d;--signal-soft:#33291a;--good:#8cc5a0;--subtle:#2d2b29;--on:#14172b}
 html{scroll-padding-top:20px}
 body{font-size:17px;line-height:1.55}
 :focus-visible{outline:3px solid var(--accent)!important;outline-offset:3px;border-radius:6px}
@@ -38,3 +38,8 @@ footer{margin-top:var(--s7)}
 @media(max-width:640px){.fold,.drawer{padding-inline:18px}.fold>summary small{display:none}.fold>summary::after{margin-left:auto}.top{gap:14px}.top a,.theme{font-size:15px}.theme{gap:7px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 16px!important}body .kpi b{font-size:1.55rem}}
 @media(prefers-reduced-motion:reduce){*,::before,::after,::details-content{transition:none!important;animation:none!important}}
 @media print{.top,.nextup,.progress{display:none}.fold::details-content,.drawer::details-content{content-visibility:visible;height:auto;opacity:1;transform:none}}
+
+/* Reading comfort: about 68 characters a line, and headings that settle in as you reach them. Nothing depends on the motion. */
+main p,main li,main dd{max-width:68ch;text-wrap:pretty}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){@media screen{main :is(h2,.kpis,.chart,table,.callout){animation:arrive linear backwards;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes arrive{from{opacity:.35}}}}}
+@media print{body{font-size:11pt}main *{animation:none!important}h2,h3{break-after:avoid}table,.callout,.chart,.kpis{break-inside:avoid}}
