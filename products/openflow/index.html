@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenFlow · free voice typing for any app</title>
+<link rel="canonical" href="https://abhinav-tarkar.github.io/products/openflow/">
+<meta property="og:url" content="https://abhinav-tarkar.github.io/products/openflow/">
+<meta property="og:image:alt" content="OpenFlow screenshot">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenFlow","description":"OpenFlow is a free, self-hosted, open-source (MIT) voice dictation and command engine. Hold a key, speak, and clean text appears at your cursor in any app. Faster-Whisper, vLLM or Ollama, Qwen2.5. Tested with 200 people speaking at once.","url":"https://abhinav-tarkar.github.io/products/openflow/","image":"https://abhinav-tarkar.github.io/products/openflow/img/demo.jpg","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Abhinav Kumar Tarkar","url":"https://abhinav-tarkar.github.io/"}}</script>
 <meta name="description" content="OpenFlow is a free, self-hosted, open-source (MIT) voice dictation and command engine. Hold a key, speak, and clean text appears at your cursor in any app. Faster-Whisper, vLLM or Ollama, Qwen2.5. Tested with 200 people speaking at once.">
 <meta property="og:title" content="OpenFlow · free voice typing for any app">
 <meta property="og:description" content="Hold a key, speak, and clean text appears at your cursor. Self-hosted, no paid APIs, MIT licensed.">
 <meta property="og:image" content="https://abhinav-tarkar.github.io/products/openflow/img/demo.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:'Unbounded';font-style:normal;font-display:swap;font-weight:200 900;src:url(../fonts/unbounded-latin-wght-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(../fonts/inter-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="stylesheet" href="../kit.css">
 <link rel="stylesheet" href="theme.css">
 <style>
@@ -74,10 +77,10 @@
 </div></section>
 <section class="band tint" id="start"><div class="wrap">
   <div class="sh"><h2>Get started</h2><p>Start the backend, then the desktop client. Python 3.10–3.12 on Windows, macOS or Linux (X11).</p></div>
-  <div class="tabs" data-tabs><div role="tablist" aria-label="Ways to start"><button role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0" type="button">Laptop (CPU)</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" type="button">GPU server</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" type="button">Desktop client</button></div><div role="tabpanel" id="p0" aria-labelledby="t0"><ol class="steps"><li>Clone and copy the example settings.</li><li>Start the CPU profile. It pulls a small model once.</li><li>Good for 1–4 people, about 1–3 s per sentence.</li></ol><div class="cb"><span class="lbl">Terminal</span><pre>git clone https://github.com/abhinav-tarkar/openflow.git &amp;&amp; cd openflow
+  <div class="tabs" data-tabs><div role="tablist" aria-label="Ways to start"><button role="tab" id="t0" aria-controls="p0" aria-selected="true" tabindex="0" type="button">Laptop (CPU)</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" type="button">GPU server</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" type="button">Desktop client</button></div><div role="tabpanel" id="p0" aria-labelledby="t0"><ol class="steps"><li>Clone and copy the example settings.</li><li>Start the CPU profile. It pulls a small model once.</li><li>Good for 1–4 people, about 1–3 s per sentence.</li></ol><div class="cb"><span class="lbl">Terminal</span><pre tabindex="0">git clone https://github.com/abhinav-tarkar/openflow.git &amp;&amp; cd openflow
 cp .env.example .env
-docker compose --profile cpu up -d --build</pre></div></div><div role="tabpanel" id="p1" aria-labelledby="t1" hidden><ol class="steps"><li>Needs one NVIDIA GPU with 24 GB, Linux or WSL2, Docker and the NVIDIA toolkit.</li><li>The first start downloads about 7 GB of models.</li><li>Check it with the health endpoint.</li></ol><div class="cb"><span class="lbl">Terminal</span><pre>docker compose --profile gpu up -d --build
-curl localhost:8000/health</pre></div></div><div role="tabpanel" id="p2" aria-labelledby="t2" hidden><ol class="steps"><li>Create a Python environment and install the client.</li><li>Copy the example config and set your server address.</li><li>Run it, then hold Ctrl + Space and talk.</li></ol><div class="cb"><span class="lbl">Terminal</span><pre>cd client
+docker compose --profile cpu up -d --build</pre></div></div><div role="tabpanel" id="p1" aria-labelledby="t1" hidden><ol class="steps"><li>Needs one NVIDIA GPU with 24 GB, Linux or WSL2, Docker and the NVIDIA toolkit.</li><li>The first start downloads about 7 GB of models.</li><li>Check it with the health endpoint.</li></ol><div class="cb"><span class="lbl">Terminal</span><pre tabindex="0">docker compose --profile gpu up -d --build
+curl localhost:8000/health</pre></div></div><div role="tabpanel" id="p2" aria-labelledby="t2" hidden><ol class="steps"><li>Create a Python environment and install the client.</li><li>Copy the example config and set your server address.</li><li>Run it, then hold Ctrl + Space and talk.</li></ol><div class="cb"><span class="lbl">Terminal</span><pre tabindex="0">cd client
 python -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -r requirements.txt
 mkdir -p ~/.openflow &amp;&amp; cp config.example.json ~/.openflow/config.json

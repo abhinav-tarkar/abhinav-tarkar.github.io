@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenFlow live demo</title>
+<link rel="canonical" href="https://abhinav-tarkar.github.io/projects/openflow/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OpenFlow live demo">
+<meta property="og:description" content="Interactive demo of OpenFlow, a free and open-source voice typing tool: hold a key, speak, and clean text appears at your cursor.">
+<meta property="og:url" content="https://abhinav-tarkar.github.io/projects/openflow/demo.html">
+<meta property="og:image" content="https://abhinav-tarkar.github.io/products/openflow/img/demo.jpg">
+<meta property="og:image:alt" content="OpenFlow demo: spoken words turned into clean text">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Interactive demo of OpenFlow, a free and open-source voice typing tool: hold a key, speak, and clean text appears at your cursor.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>@font-face{font-family:'Space Grotesk';font-style:normal;font-display:swap;font-weight:300 700;src:url(../../products/fonts/space-grotesk-latin-wght-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-display:swap;font-weight:100 900;src:url(../../products/fonts/inter-latin-wght-normal.woff2) format('woff2')}@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:100 800;src:url(../../products/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2')}</style>
 <style>
 /* VOICE: confident product demo, plain words, nothing decorative.
    IDEA: a real desktop with the OpenFlow pill floating over it; you drive it.
@@ -62,7 +69,7 @@ background:#16181d;color:#e8e8e8;border-radius:999px;padding:0 16px;height:46px;
 .sc[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset}
 .tag{display:inline-block;font:600 12px Inter;padding:2px 8px;border-radius:99px;background:var(--mist);color:var(--ink);margin-bottom:4px}
 .said{background:var(--mist);border-radius:10px;padding:12px;font-size:15px;min-height:64px}
-.said .w{opacity:.35;transition:opacity .15s}.said .w.on{opacity:1}
+.said .w{opacity:.74;transition:opacity .15s}.said .w.on{opacity:1}
 .talk{border:0;border-radius:14px;min-height:64px;background:#0b0b10;color:#fff;font:600 17px "Space Grotesk",sans-serif;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 :root[data-theme=dark] .talk{background:#e8f3ec;color:#0b0b10}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .talk{background:#e8f3ec;color:#0b0b10}}
@@ -127,10 +134,10 @@ pre{background:var(--mist);border-radius:8px;padding:10px 12px;margin:6px 0 0}
     <div>
       <h2>Run the real one</h2>
       <ol>
-        <li>Get the code and start the backend on a GPU box (or <code>--profile cpu</code> on a laptop).<pre><code>git clone https://github.com/abhinav-tarkar/openflow.git
+        <li>Get the code and start the backend on a GPU box (or <code>--profile cpu</code> on a laptop).<pre tabindex="0"><code>git clone https://github.com/abhinav-tarkar/openflow.git
 cd openflow
 docker compose --profile gpu up -d --build</code></pre></li>
-        <li>Install and start the desktop client.<pre><code>cd client && pip install -r requirements.txt
+        <li>Install and start the desktop client.<pre tabindex="0"><code>cd client && pip install -r requirements.txt
 python app.py</code></pre></li>
         <li>Hold <b>Ctrl+Space</b> in any app and speak. Select text first to edit it instead.</li>
       </ol>
@@ -188,7 +195,7 @@ function renderApp(){
   const sel=s.sel&&!selGone?`<mark>${esc(s.sel)}</mark>`:'';
   const caret=state==='streaming'||state==='idle'||state==='done'?'<span class="caret"></span>':'';
   el.innerHTML=(a.head?`<div class="chan">${esc(a.head)}</div>`:'')+`<div class="hist">${hist}</div>`+
-    `<div class="compose ${a.kind}" aria-label="Text field in ${a.name}">${esc(s.pre)}${sel}${esc(typed)}${caret}</div>`;
+    `<div class="compose ${a.kind}" role="group" aria-label="Text field in ${a.name}">${esc(s.pre)}${sel}${esc(typed)}${caret}</div>`;
 }
 function renderAll(){renderTabs();renderScen();renderApp()}
 

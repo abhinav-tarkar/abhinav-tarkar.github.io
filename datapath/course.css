@@ -27,7 +27,7 @@ code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);color
 .side-link{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;color:#d9ddd2;text-decoration:none;font-size:14px;line-height:1.3;transition:background .2s,color .2s}
 .side-link:hover{background:rgba(255,255,255,.06)}
 .side-link.active{background:color-mix(in srgb,var(--accent) 24%,transparent);color:#f1f2ea}
-.side-num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:700;border:1.5px solid #aab3a6;color:#d9ddd2;transition:all .4s}
+.side-num{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:700;border:1.5px solid #aab3a6;color:#d9ddd2;transition:.4s;transition-property:background-color,border-color,color,box-shadow,opacity,transform}
 .side-link.done .side-num{background:var(--teal);border-color:var(--teal);color:#f1f2ea}
 .side-link.locked{opacity:.75}
 .side-foot{margin-top:22px;padding:14px 10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:14px;color:#aab3a6}
@@ -180,7 +180,7 @@ pre.code{font-family:var(--mono);background:var(--side);color:#d9ddd2;border-rad
 .pipe-track{position:absolute;left:8.33%;right:8.33%;top:32px;height:4px;background:var(--line);border-radius:4px}
 .pipe-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:4px;transition:width .8s cubic-bezier(.4,0,.2,1)}
 .pipe-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;color:var(--muted);padding:0}
-.pipe-dot{width:48px;height:48px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-weight:800;transition:all .45s cubic-bezier(.3,1.4,.5,1)}
+.pipe-dot{width:48px;height:48px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-weight:800;transition:.45s cubic-bezier(.3,1.4,.5,1);transition-property:background-color,border-color,color,box-shadow,opacity,transform}
 .pipe-node.past .pipe-dot{border-color:var(--teal);color:var(--teal)}
 .pipe-node.on .pipe-dot{border-color:var(--accent);background:var(--accent);color:var(--on);transform:scale(1.14);box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 15%,transparent)}
 .pipe-node.on{color:var(--ink)}
@@ -270,7 +270,7 @@ pre.code{font-family:var(--mono);background:var(--side);color:#d9ddd2;border-rad
 .badge{display:inline-block;font-size:10px;font-weight:800;background:var(--red);color:var(--on);padding:1px 6px;border-radius:5px;margin-left:6px;font-family:system-ui,sans-serif;animation:pop .4s both}
 .steps-list{list-style:none;padding:0;margin:0;font-size:15px}
 .steps-list li{display:flex;gap:9px;align-items:flex-start;padding:7px 0;color:var(--muted);transition:color .3s}
-.steps-list li i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:800;transition:all .3s}
+.steps-list li i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12.5px;font-weight:800;transition:.3s;transition-property:background-color,border-color,color,box-shadow,opacity,transform}
 .steps-list li.now{color:var(--ink);font-weight:650}
 .steps-list li.now i{border-color:var(--accent);color:var(--accent)}
 .steps-list li.ok{color:var(--ink)}
@@ -303,7 +303,7 @@ pre.code{font-family:var(--mono);background:var(--side);color:#d9ddd2;border-rad
 
 /* ---------- demo 7: charts ---------- */
 .chart-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
-.tab{padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14.5px;font-weight:650;color:var(--muted);transition:all .2s}
+.tab{padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14.5px;font-weight:650;color:var(--muted);transition:.2s;transition-property:background-color,border-color,color,box-shadow,opacity,transform}
 .tab:hover{border-color:var(--edge);color:var(--ink)}
 .tab.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .chart-stage{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:center}
@@ -513,7 +513,7 @@ details summary::before{content:"+ "}details[open] summary::before{content:"– 
 .ap-b.play{background:var(--accent);border-color:var(--accent);color:var(--on);min-width:100px}
 .ap-b.play:hover{background:var(--accent)}
 .ap-dots{display:flex;gap:5px;flex-wrap:wrap;margin-left:4px}
-.ap-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--tint);cursor:pointer;transition:all .3s}
+.ap-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:0;background:var(--tint);cursor:pointer;transition:.3s;transition-property:background-color,border-color,color,box-shadow,opacity,transform}
 .ap-dots button.seen{background:var(--edge)}.ap-dots button.on{background:var(--accent);width:24px;border-radius:6px}
 
 /* grid scene */
@@ -556,7 +556,7 @@ span.flash{animation:cellFlash .9s ease both}
 .fl-l line.hid{opacity:0}
 .fl-l line.act{stroke:var(--accent);stroke-dasharray:7 6;animation:dashMove .7s linear infinite}
 @keyframes dashMove{to{stroke-dashoffset:-13}}
-.fnd{position:absolute;transform:translate(-50%,-50%);min-width:68px;padding:8px 8px;border-radius:12px;background:var(--card);border:2px solid var(--line);text-align:center;box-shadow:0 2px 8px rgba(20,23,51,.06);transition:all .45s cubic-bezier(.3,1.4,.5,1);font-size:clamp(10.5px,2.4cqw,14.5px);line-height:1.25;z-index:1}
+.fnd{position:absolute;transform:translate(-50%,-50%);min-width:68px;padding:8px 8px;border-radius:12px;background:var(--card);border:2px solid var(--line);text-align:center;box-shadow:0 2px 8px rgba(20,23,51,.06);transition:.45s cubic-bezier(.3,1.4,.5,1);transition-property:background-color,border-color,color,box-shadow,opacity,transform;font-size:clamp(10.5px,2.4cqw,14.5px);line-height:1.25;z-index:1}
 .fnd b{display:block;font-weight:800}
 .fnd small{display:block;color:var(--muted);font-size:.82em;margin-top:2px}
 .fnd.hid{opacity:0;transform:translate(-50%,-50%) scale(.6);pointer-events:none}
@@ -582,7 +582,7 @@ span.flash{animation:cellFlash .9s ease both}
 /* chart scene */
 .ch{position:relative}
 .ch-t{font-weight:800;font-size:16px;min-height:0;opacity:0;transition:opacity .5s;margin-bottom:2px}.ch-t.show{opacity:1;min-height:24px}
-.ch-note{position:absolute;right:4px;top:0;max-width:56%;font-size:14px;font-weight:700;background:var(--amber-soft);color:var(--amber-ink);border:1px solid var(--amber-soft);padding:5px 9px;border-radius:9px;opacity:0;transform:translateY(-4px);transition:all .4s;z-index:2}
+.ch-note{position:absolute;right:4px;top:0;max-width:56%;font-size:14px;font-weight:700;background:var(--amber-soft);color:var(--amber-ink);border:1px solid var(--amber-soft);padding:5px 9px;border-radius:9px;opacity:0;transform:translateY(-4px);transition:.4s;transition-property:background-color,border-color,color,box-shadow,opacity,transform;z-index:2}
 .ch-note.show{opacity:1;transform:none}
 .ch-svg{width:100%;height:auto;display:block;overflow:visible}
 .ch-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:4px}.ch-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -626,7 +626,7 @@ span.flash{animation:cellFlash .9s ease both}
 
 /* cards scene */
 .cd{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:10px}
-.cdi{position:relative;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);transition:all .45s cubic-bezier(.3,1.3,.5,1)}
+.cdi{position:relative;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);transition:.45s cubic-bezier(.3,1.3,.5,1);transition-property:background-color,border-color,color,box-shadow,opacity,transform}
 .cdi.hid{opacity:0;transform:translateY(14px) scale(.96)}
 .cdi.on{border-color:var(--accent);box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 18%,transparent);transform:translateY(-3px)}
 .cdi.bad{border-color:var(--red);background:var(--red-soft)}

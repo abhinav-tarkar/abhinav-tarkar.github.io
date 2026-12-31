@@ -1,6 +1,7 @@
-"""Checks the site before it is published: no file over 5 MB, and every local link, image and script exists.
+"""Checks the site before it is published: no file over 5 MB, every local link, image and script exists,
+and every public page has its search and share details, alt text and no third-party fonts.
 Run: python scripts/check_site.py   (Python 3 standard library only; exits 1 on any problem)"""
-import pathlib, subprocess, sys
+import json, pathlib, re, subprocess, sys
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
@@ -56,6 +57,32 @@ def problem_with(page, link):
     return None if target.is_file() else "file not found"
 
 
+NEEDED = {"title": r"<title>[^<]+</title>", "description": r'name="description" content="[^"]+"', "canonical link": r'rel="canonical" href="https://',
+          "share title": r'property="og:title"', "share image": r'property="og:image"', "share image alt": r'property="og:image:alt" content="[^"]+"', "language": r"<html[^>]*\blang="}
+
+
+def page_problems(page, html):
+    """Search and share details, for pages people can land on (not redirects, not noindex pages)."""
+    found = []
+    if "fonts.googleapis.com" in html:
+        found.append("loads Google Fonts; keep the font file here instead")
+    if re.search(r'name="viewport"[^>]*(maximum-scale|user-scalable)', html):
+        found.append("stops people zooming in")
+    found += [f"image without alt text: {tag[:80]}" for tag in re.findall(r"<img\b[^>]*>", html) if "alt=" not in tag]
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        try:
+            json.loads(block)
+        except ValueError as e:
+            found.append(f"structured data is not valid JSON ({e})")
+    if 'http-equiv="refresh"' in html or 'content="noindex' in html:
+        return found
+    found += [f"no {name}" for name, pattern in NEEDED.items() if not re.search(pattern, html)]
+    canonical = re.search(r'rel="canonical" href="([^"]+)"', html)
+    if canonical and f"<loc>{canonical[1]}</loc>" not in (ROOT / "sitemap.xml").read_text(encoding="utf-8"):
+        found.append("not in sitemap.xml")
+    return found
+
+
 def main():
     listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT, check=True, capture_output=True).stdout
     files = [ROOT / f for f in listed.decode().split("\0") if f and (ROOT / f).is_file()]
@@ -63,8 +90,10 @@ def main():
     pages = [f for f in files if f.suffix == ".html"]
     checked = 0
     for page in pages:
+        html = page.read_text(encoding="utf-8")
+        problems += [f"{page.relative_to(ROOT)}: {p}" for p in page_problems(page, html)]
         parser = Links()
-        parser.feed(page.read_text(encoding="utf-8"))
+        parser.feed(html)
         if parser.base:
             problems.append(f"{page.relative_to(ROOT)}: uses <base>, which this check does not support")
             continue
