@@ -682,3 +682,4 @@ h1,h2,h3{letter-spacing:-.025em}.btn{min-height:44px;border-radius:4px}.btn.sm{m
 @media(max-width:600px){.tbl-simple{display:block;overflow-x:auto;font-size:14.5px}.tbl-simple td:first-child{white-space:normal;min-width:7.5em}}
 @media(max-width:600px){main code{overflow-wrap:anywhere;white-space:normal}pre code,.code code,.g-code code{white-space:inherit;overflow-wrap:normal}main .tag{white-space:normal}main :is(li,label,p,span){min-width:0}}
 .res>*{min-width:0}@media(max-width:600px){.res{flex-wrap:wrap}}
+@media(max-width:380px){.top-progress .bar{width:40px}.topbar{gap:8px;padding-inline:10px}}
