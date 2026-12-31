@@ -8,7 +8,8 @@ Portfolio for Associate Product Manager and Product Analyst roles in payments an
 
 ```
 index.html                  home page: HTML, CSS and vanilla JS in one file, no build step
-assets/study.css, study.js     one look for every case study, also used by the card-pulse and complaint-radar repos
+assets/study.css, study.js     layout, section guide and printing for the three case studies
+assets/charts.js            the small SVG charts in the case studies
 assets/fonts/               fonts, served from here
 assets/cards/               pictures on the project cards
 case-studies/               Credit Line on UPI, CRED, Amex India
