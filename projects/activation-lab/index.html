@@ -58,11 +58,11 @@
 
     <h2>Cohorts: do activated cards stay active?</h2>
     <p>Each row is the month a card was issued. Each column is the share of those cards that were used in their 1st, 2nd … 6th month. Later cohorts have fewer months of data, so the table is a triangle.</p>
-    <div class="tablewrap"><table class="heat" id="cohorts"></table></div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table class="heat" id="cohorts"></table></div>
     <p id="cohort-text"></p>
 
     <h2 id="ab">The A/B test: first-spend nudge</h2>
-    <div class="tablewrap"><table>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
       <thead><tr><th colspan="2">Test plan, written before the test</th></tr></thead>
       <tbody>
         <tr><td>Hypothesis</td><td>A prompt within 7 days of delivery, tied to cashback on the first three spends, raises the share of new cards used in their first 30 days.</td></tr>
@@ -76,7 +76,7 @@
     </table></div>
 
     <h3>Results</h3>
-    <div class="tablewrap"><table id="ab-table"></table></div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table id="ab-table"></table></div>
     <div class="grid2">
       <div class="panel"><h3>Activation lift, points</h3><p class="src">Nudge minus control, with 95% confidence interval</p><div class="ci" id="ci-primary"></div></div>
       <div class="panel"><h3>Late first bill, change in points</h3><p class="src">Solid line: the +0.5 point limit</p><div class="ci" id="ci-guard"></div></div>
@@ -95,8 +95,8 @@
 
 <details class="fold"><summary><h2>The SQL</h2><small>Test and cohort queries</small></summary><div>
     <p>Every number on this page comes from SQL run on SQLite. I fixed the hypothesis, the required sample size, the guardrail threshold and the decision rule before looking at any results, and specified each statistic to compute; Claude and Julius AI wrote and ran the queries to that specification. The test query:</p>
-    <details><summary>A/B test query</summary><pre id="sql-ab"></pre></details>
-    <details><summary>Cohort retention query</summary><pre id="sql-cohort"></pre></details>
+    <details><summary>A/B test query</summary><pre tabindex="0" id="sql-ab"></pre></details>
+    <details><summary>Cohort retention query</summary><pre tabindex="0" id="sql-cohort"></pre></details>
 </div></details>
 
 <details class="fold"><summary><h2>Method</h2><small>Scripts and raw data</small></summary><div>
@@ -309,6 +309,6 @@ document.querySelectorAll("[data-csv]").forEach(function(button){
 });
 </script>
 <script>(()=>{const f=document.querySelector(".b2f");if(!("IntersectionObserver"in window))return;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){f.classList.add("run");o.disconnect()}},{threshold:.4}).observe(f)})()</script>
-<script src="../../assets/study.js" defer></script>
+<script src="lab.js" defer></script>
 </body>
 </html>

@@ -43,6 +43,10 @@ header{padding:18px 0 24px;display:grid;gap:10px}header p{color:var(--soft);max-
 .schema section{padding:12px 0;border-top:1px solid var(--line)}.schema dl{margin:6px 0 0;display:grid;gap:7px}.schema dt button{color:var(--fn);padding:2px 0;text-align:left}.schema dd{margin:0;color:var(--soft);font-size:14px}
 .foot{display:flex;flex-wrap:wrap;gap:4px 30px;padding:22px 0 40px;color:var(--soft)}.foot a{min-height:44px;display:inline-flex;align-items:center}.foot p{width:100%;max-width:80ch;font-size:14.5px}
 @media(max-width:860px){.files{display:none}.pick{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.pick select{width:100%;min-height:48px;background:var(--pane);border:1px solid var(--line);padding:0 10px}.lab{grid-template-columns:minmax(0,1fr)}.ed{max-height:340px}.go output{margin:0;width:100%}.ed pre,.ed textarea{font-size:16px;padding:16px 14px}th,td{padding:7px 14px}nav{gap:0 12px;font-size:14px}body{font-size:15px}}
+/* the entrance is painted in this project's own colour, edge to edge, in both modes */
+.w>nav,main>header{--ink:#e8eff1;--soft:#a9bec6;--fn:#a9c9d6;background:#1f2f36;color:var(--ink);box-shadow:0 0 0 100vmax #1f2f36;clip-path:inset(0 -100vmax)}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+main>header{padding:26px 0 74px}.lab{margin-top:-44px;z-index:1;box-shadow:0 26px 50px -30px rgba(12,22,27,.75)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{nav,.go,.files,.pick,.schema,.ask button{display:none}.lab{display:block}.ed,.out{max-height:none;overflow:visible}body{background:#fff}}
 </style>

@@ -280,3 +280,4 @@ dialog.tour::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(3px)}
 @media(max-width:560px){.top>.wrap>.btn.sm{display:none}}
 @media(max-width:560px){.lede{display:none}.toast{left:12px;right:12px;bottom:12px;max-width:none;padding:12px 14px}.toast span{font-size:14.5px}}
 .closing.hire p{color:inherit}
+.cb .lbl{color:#b4b9c0}.foot a span,.foot span{opacity:1;color:#b9bfc2}
