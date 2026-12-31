@@ -40,3 +40,7 @@ tbody tr.pick{transition:background .15s}dialog[open]{animation:slip .28s var(--
 
 /* The page turn starts off to one side; keep that inside the page. */
 main,#view{overflow-x:clip}
+
+/* the script fills this in: hold a screen of space so the footer does not jump */
+@media screen{#view{min-height:100vh}#banner:empty{min-height:46px}}
+@media screen and (max-width:640px){#banner:empty{min-height:71px}}

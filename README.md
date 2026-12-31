@@ -16,8 +16,7 @@ case-studies/               Credit Line on UPI, CRED, Amex India
 projects/activation-lab/    A/B test on synthetic data, with its scripts
 projects/upi-credit/        UPI × Credit study (copy: its source is the upi-credit repo)
 projects/gst-credit-desk/   GST input tax credit tool
-projects/openflow/demo.html OpenFlow browser demo (older side build)
-products/<name>/            one page per product. OpenPay, OpenFlow, OpenPage Studio and Buy Me a Tofu are no longer developed
+products/<name>/            one page per product
 datapath/                   DataPath, the data analyst course
 sql/                        live SQL lab (copy: its source is the sql-workbench repo)
 data/                       every number with its source (copy: india-payments-data repo)
