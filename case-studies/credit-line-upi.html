@@ -14,189 +14,24 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://abhinav-tarkar.github.io/docs/og/credit-line-upi.jpg">
 <meta name="description" content="Why Credit Line on UPI stalled, what a bank should build instead, and two PRDs for activation and EMI repayment.">
-<style>
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}::view-transition-old(root),::view-transition-new(root){animation:none}}
-
-:root{color-scheme:light}
-/* Layout: single reading column, statement-style data panels in mono; ink + cobalt with a signal amber */
-:root{
-  --bg:#f3f5f9; --surface:#ffffff; --ink:#111a2e; --muted:#566079; --line:#d9deea;
-  --accent:#45598c; --accent-soft:#e3e8fb; --signal:#af8357; --signal-soft:#fbefd9; --good:#34755e;
-  --f-display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:4.5rem;
-  --radius:10px;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#99a6dc; --accent-soft:#1d2850; --signal:#d9b07f; --signal-soft:#3a2b12; --good:#7cbea3; color-scheme:dark } }
-:root[data-theme="dark"]{
-  --bg:#0c1220; --surface:#141c2e; --ink:#e7ebf4; --muted:#9aa5bd; --line:#26314a;
-  --accent:#99a6dc; --accent-soft:#1d2850; --signal:#d9b07f; --signal-soft:#3a2b12; --good:#7cbea3; color-scheme:dark }
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; margin:0;
-  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.wrap{max-width:1040px; margin:0 auto}
-h1,h2,h3{font-family:var(--f-display); line-height:1.12; text-wrap:balance; margin:0; letter-spacing:-.015em}
-h1{font-size:clamp(2.2rem, 5.5vw, 3.6rem); font-weight:700}
-h2{font-size:clamp(1.6rem, 3.4vw, 2.2rem); font-weight:650}
-h3{font-size:1.25rem; font-weight:650}
-p{margin:0; max-width:65ch}
-a{color:var(--accent); text-underline-offset:3px}
-a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
-.eyebrow{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
-.muted{color:var(--muted)}
-section{padding-block:var(--s8) 0}
-.sec-head{display:grid; gap:var(--s3); margin-bottom:var(--s6)}
-.chip{display:inline-flex; align-items:center; gap:.35em; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.04em;
-  padding:.2rem .55rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:var(--surface); white-space:nowrap}
-.chip.work{border-color:transparent; background:var(--accent-soft); color:var(--accent)}
-.chip.learn{border-color:transparent; background:var(--signal-soft); color:var(--signal)}
-.btn{display:inline-flex; align-items:center; gap:.4rem; font:600 .92rem var(--f-body); padding:.6rem 1rem; border-radius:8px;
-  border:1px solid var(--accent); background:var(--accent); color:var(--bg); text-decoration:none; cursor:pointer}
-.btn.ghost{background:transparent; color:var(--accent)}
-.btn:hover{filter:brightness(1.08)}
-.chart{width:100%; height:auto; display:block}
-.chart text{fill:var(--muted); font-family:var(--f-mono); font-size:11px}
-.chart .grid{stroke:var(--line); stroke-width:1}
-.src{font-size:.8rem; color:var(--muted)}
-footer{padding-block:var(--s7); margin-top:var(--s8); border-top:1px solid var(--line); color:var(--muted); font-size:.85rem}
-@media (prefers-reduced-motion: no-preference){ .rise{animation:rise .6s ease-out both} @keyframes rise{from{transform:translateY(8px)}to{transform:none}} }
-
-:root{padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
-.back{display:inline-block; padding-block:var(--s5); color:var(--muted); text-decoration:none; font-size:.92rem}
-.back:hover{color:var(--ink)}
-.drawer{margin-top:var(--s6);border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 24px}.drawer summary{cursor:pointer;padding:18px 0;font-size:1.35rem;font-weight:650}.drawer h3{margin:22px 0 10px}.drawer>p{margin:20px 0 22px}.drawer::details-content{opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,content-visibility .25s allow-discrete}.drawer[open]::details-content{opacity:1;transform:none}@starting-style{.drawer[open]::details-content{opacity:0;transform:translateY(-8px)}}@media(prefers-reduced-motion:reduce){.drawer::details-content{transition:none}}
-.sum .b2f{margin-top:22px}
-.b2f{--f:var(--acc,#44598d);display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr);margin:0;padding:0;list-style:none}.b2f li{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.35}.b2f b{display:block;margin-bottom:3px;font:500 13px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--soft,#5d5c58)}.b2f .front{border-color:var(--f);background:var(--f);color:var(--on,#fff)}.b2f .front b{color:inherit}
-.b2f .to{position:relative;align-self:center;height:12px;padding:0;border:0;border-radius:0}.b2f .to::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:var(--f);transform-origin:0 0}.b2f .to::after{content:"";position:absolute;left:12px;top:1px;width:10px;height:10px;border-radius:50%;background:var(--f)}
-@media(max-width:620px){.b2f{grid-template-columns:minmax(0,1fr)}.b2f .to{height:24px;width:12px;margin-left:22px}.b2f .to::before{left:5px;right:auto;top:0;width:2px;height:24px}.b2f .to::after{left:1px;top:7px}}
-@media(prefers-reduced-motion:no-preference){.b2f.run li:not(.to){animation:fl-in .5s var(--t,0s) cubic-bezier(.2,.8,.2,1) backwards}.b2f.run .to::before{animation:fl-x .4s var(--t) ease-out backwards}.b2f.run .to::after{animation:fl-dot .55s var(--t) cubic-bezier(.3,1.5,.5,1) backwards}.b2f li:nth-child(2){--t:.35s}.b2f li:nth-child(3){--t:.6s}.b2f li:nth-child(4){--t:.95s}.b2f li:nth-child(5){--t:1.2s}@keyframes fl-in{from{opacity:0;transform:translateY(10px)}}@keyframes fl-x{from{transform:scale(0)}}@keyframes fl-dot{from{opacity:0;transform:scale(0)}}}
-</style>
-<style id="minimal-theme">
-/* Minimal paper & ink theme shared with the home page: overrides the tokens above.
-   Same fonts, quiet lowercase labels, no entrance animation. */
-:root{--bg:#fdfdfc; --surface:#ffffff; --ink:#1a1a19; --muted:#6f6e69; --line:#e8e6e0; --accent:#465a8c; --accent-soft:#eef0fb;
-  --signal:#966942; --signal-soft:#f6eee1; --good:#417451; --radius:8px; --subtle:#f4f3ef;
-  --f-display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#9daae0; --accent-soft:#1f2233; --signal:#d7ae7d; --signal-soft:#2c2416; --good:#96cea3; --subtle:#1e1e1c} }
-:root[data-theme="dark"]{--bg:#111110; --surface:#181817; --ink:#ecebe6; --muted:#9a9993; --line:#2b2a27; --accent:#9daae0; --accent-soft:#1f2233; --signal:#d7ae7d; --signal-soft:#2c2416; --good:#96cea3; --subtle:#1e1e1c}
-body{-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-weight:600; letter-spacing:-.02em}
-.eyebrow{text-transform:lowercase; letter-spacing:0; font-family:var(--f-body); font-weight:400; color:var(--muted)}
-table th{text-transform:lowercase; letter-spacing:0}
-/* ink instead of bright blue for text, numbers and buttons (blue stays in the charts) */
-body a{color:inherit; text-decoration-color:var(--line)}
-body a:hover{text-decoration-color:currentColor}
-body .kpi b{color:var(--ink); font-weight:500}
-body .btn{background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:500}
-body .btn.ghost{background:transparent; color:var(--ink); border-color:var(--line)}
-body .btn:hover{filter:none}
-body .btn.ghost:hover{border-color:var(--ink)}
-body .chip.work{background:var(--subtle); color:var(--ink)}
-body .answer{border-left-color:var(--ink); background:transparent}
-.rise{animation:none}
-a{text-underline-offset:3px}
-</style>
-<style>
-.callout{border-left:3px solid var(--signal); background:var(--signal-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
-/* pilot P&L model */
-.model{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--s5); padding:var(--s5); border:1px solid var(--line); border-radius:var(--radius); background:var(--surface)}
-.model fieldset{border:0; padding:0; margin:0; display:grid; gap:var(--s2)}
-.model legend{font-weight:600; margin-bottom:var(--s2)}
-.model label{display:grid; grid-template-columns:1fr 8.5rem; align-items:center; gap:var(--s3); font-size:.9rem}
-.model input{font:500 .9rem var(--f-mono); padding:.35rem .5rem; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); width:100%; text-align:right}
-.model table{min-width:0}
-.model .total td{font-weight:600; border-top:2px solid var(--ink)}
-.model .neg{color:var(--signal)}
-.model .verdict{font-size:.95rem}
-.model button{justify-self:start}
-@media (max-width:760px){ .model{grid-template-columns:1fr} }
-/* wireframes */
-.wires{display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:var(--s5) var(--s4)}
-.wire{display:grid; gap:var(--s2); align-content:start}
-.phone{height:360px; border:2px solid var(--ink); border-radius:22px; padding:14px 12px; display:flex; flex-direction:column; gap:8px; background:var(--surface); font-size:11.5px; line-height:1.35}
-.phone .bar{height:6px; width:40%; margin:0 auto 4px; border-radius:3px; background:var(--line)}
-.phone .ttl{font-weight:600; font-size:12.5px}
-.phone .box{border:1px solid var(--line); border-radius:8px; padding:8px; display:grid; gap:4px}
-.phone .hl{border:1.5px solid var(--ink)}
-.phone .row{display:flex; justify-content:space-between; gap:6px}
-.phone .mono{font-size:11px}
-.phone .ln{height:6px; border-radius:3px; background:var(--line)}
-.phone .cta{margin-top:auto; text-align:center; padding:8px; border-radius:8px; background:var(--ink); color:var(--bg); font-weight:600}
-.phone .ghostcta{text-align:center; padding:7px; border-radius:8px; border:1px solid var(--line)}
-.phone .tag{display:inline-block; font-size:10px; padding:1px 6px; border-radius:999px; border:1px solid var(--ink); font-weight:600}
-.phone .pin{display:flex; gap:6px; justify-content:center; margin-top:8px}
-.phone .pin i{width:14px; height:14px; border-radius:50%; border:1.5px solid var(--ink)}
-.phone .pin i.f{background:var(--ink)}
-.phone .chk{display:flex; gap:6px; align-items:flex-start}
-.phone .chk b{flex:none; width:12px; height:12px; border:1.5px solid var(--ink); border-radius:3px; margin-top:1px}
-.wire .cap{font-size:.82rem; color:var(--muted)}
-.wire .cap b{color:var(--ink)}
-</style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='10' width='60' height='44' rx='8' fill='%2344598d'/%3E%3Crect x='2' y='18' width='60' height='11' fill='%23fff'/%3E%3Crect x='9' y='36' width='32' height='9' fill='%2344598d'/%3E%3C/svg%3E">
 <script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){return"light"}})()</script>
-<link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/study.css">
-<style>.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--s5);padding-block:var(--s6) var(--s4)}.kpi{display:grid;gap:4px;align-content:start}.kpi b{font-family:var(--f-mono);line-height:1.1}.kpi span{color:var(--muted)}</style>
 </head>
-<body>
-<div class="wrap">
-  <div class="top"><a class="me" href="../">Abhinav Tarkar</a><a href="../#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
-  
-<style>
-.phead{display:grid; gap:var(--s4); padding-block:var(--s4) var(--s6); border-bottom:1px solid var(--line)}
-.phead .lede{font-size:1.12rem; color:var(--muted)}
-.answer{border-left:3px solid var(--accent); background:var(--accent-soft); padding:var(--s4) var(--s5); border-radius:0 8px 8px 0; max-width:72ch}
-.prose{display:grid; gap:var(--s4); padding-top:var(--s5)}
-.prose h2{margin-top:var(--s6)}
-.prose ul, .prose ol{margin:0; padding-left:1.2rem; display:grid; gap:var(--s2); max-width:68ch}
-.tablewrap{overflow-x:auto}
-table{border-collapse:collapse; width:100%; font-size:.92rem; min-width:520px}
-th, td{text-align:left; padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top}
-th{font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
-td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
-.src{font-size:.82rem; color:var(--muted)}
-</style>
-<style>
-.prose h3{margin-top:var(--s4)}
-.prd{display:grid; gap:var(--s4); padding:var(--s5); border:1px solid var(--line); border-radius:var(--radius); background:var(--surface)}
-.prd .eyebrow{margin-bottom:-.5rem}
-.flowwrap{overflow-x:auto}
-.flow{width:100%; max-width:760px; min-width:620px; display:block}
-.flow text{font-family:var(--f-body); fill:var(--ink); font-size:13px}
-.flow .sub{fill:var(--muted); font-size:11.5px}
-.flow .lbl{fill:var(--muted); font-size:11.5px}
-.flow .box{fill:none; stroke:var(--muted); stroke-width:1.25}
-.flow .emi{fill:var(--accent-soft); stroke:var(--accent); stroke-width:2}
-.flow .ok{fill:none; stroke:var(--good); stroke-width:2}
-.flow .warn{fill:var(--signal-soft); stroke:var(--signal); stroke-width:2}
-.flow .edge{fill:none; stroke:var(--muted); stroke-width:1.25}
-.flow marker path{fill:var(--muted)}
-</style>
-
+<body class="pine">
+<a class="skip" href="#read">Skip to the study</a>
+<div class="cover"><div class="w">
+<div class="top"><a class="me" href="../">Abhinav Tarkar</a><a href="../#work">All projects</a><button type="button" class="theme" aria-pressed="false">Dark<span aria-hidden="true"><i></i></span></button></div>
 <header class="phead">
-  <div class="eyebrow">Case study + PRDs · Payments · Credit on UPI</div>
+  <p class="eyebrow">Case study + PRDs, Payments, Credit on UPI</p>
   <h1>Credit Line on UPI: why it stalled, and what a bank should build instead</h1>
   <p class="lede">RBI lets banks attach a pre-approved loan to a customer's UPI ID. Three years on, it carries a sliver of credit on UPI. What should a bank PM do with it?</p>
-</header>
-<style>
-.sum{display:grid;gap:var(--s3);margin-top:var(--s5);padding:var(--s5);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);scroll-margin-top:16px}
-.sum h2{margin:0;font-size:1.35rem}
-.sum dl{margin:0;display:grid;grid-template-columns:minmax(9rem,auto) minmax(0,1fr);gap:var(--s2) var(--s5)}
-.sum dt{font-weight:600}.sum dd{margin:0;max-width:68ch}
-@media (max-width:640px){.sum dl{grid-template-columns:minmax(0,1fr);gap:0}.sum dd{margin-bottom:var(--s3)}}
-</style>
 <p class="answer"><b>My answer:</b> stop selling it as a card without plastic. Launch an EMI-first credit line for the bank's own salaried customers who have no credit card, and make repayment automatic.</p>
+</header>
 <div class="kpis"><div class="kpi"><b>1–2%</b><span>of credit on UPI runs on credit lines</span></div><div class="kpi"><b>4.6%</b><span>loss limit to break even in year 1, on my assumptions</span></div><div class="kpi"><b>₹63</b><span>profit per user in year 1, on my assumptions</span></div><div class="kpi"><b>2 PRDs</b><span>with six wireframes</span></div></div>
+</div></div>
+<div class="w deck"><main id="read" class="prose">
 <section class="sum" id="summary" aria-label="One-minute summary">
 <h2>In one minute</h2>
 <dl>
@@ -208,12 +43,15 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
 </dl>
 <ol class="b2f" aria-label="From back office to front spec"><li><b>Back office</b>A phone call to turn a purchase into EMIs</li><li class="to" aria-hidden="true"></li><li><b>What I found</b>Interest pays for the line, so EMI has to be easy</li><li class="to" aria-hidden="true"></li><li class="front"><b>Front spec</b>One-tap EMI, with the cost shown first</li></ol>
 </section>
-<div class="prose">
+<figure class="fig"><figcaption><b>Of every ₹100 of credit on UPI, credit lines carry one or two</b><span>₹100 to 200 crore out of ₹10,000 crore, per NPCI's CEO in August 2024 (<a href="https://www.outlookbusiness.com/start-up/news/credit-cannibalism">Outlook Business</a>). RuPay credit cards carry the rest.</span></figcaption><div class="hundred" role="img" aria-label="100 dots for credit on UPI. One is filled and one is outlined for credit lines; the rest are RuPay credit cards."><i class=on></i><i class=maybe></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></figure>
+<h2>How it got here</h2>
+<ol class="phases" style="--n:4"><li><time>2022 to 2023</time><b>Allowed</b>RuPay credit cards go on UPI in 2022. RBI adds credit lines in September 2023.</li><li><time>2024</time><b>Live, but not priced</b>Seven banks are live by August. NPCI is still weighing an interchange of 1 to 1.2%.</li><li><time>2025</time><b>Wider, and paused</b>Small finance banks may join. One major private lender pauses its line.</li><li><time>2026</time><b>Merchant fee deferred</b>A new UPI merchant fee is set for 15 October, then put off. Credit lines are excluded either way.</li></ol>
+
   
 
-<details class="fold"><summary><h2>What happened</h2><small>Timeline, 2022 to 2026</small></summary><div>
+<details class="fold"><summary><h2 data-short="Sources">Every event, with its source</h2><small>Eight events, 2022 to 2026</small></summary><div>
   <p>UPI handled 24.51 billion transactions worth ₹29.82 lakh crore in August 2026 (<a href="https://inc42.com/?p=572596">Inc42</a>). Credit Line on UPI (CLOU) is a tiny part of that.</p>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
     <thead><tr><th>Date</th><th>Event</th></tr></thead>
     <tbody>
       <tr><td>13 Oct 2026</td><td>Two days before launch, NPCI defers the new UPI MDR until after Diwali, on a date to be announced (<a href="https://www.npci.org.in/uploads/UPI_MDR_on_Select_Merchant_Transactions_Shall_be_Implemented_Post_Diwali_4c9cdd77d5.pdf">NPCI</a>). It was still pending in December 2026 (<a href="https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/">Inc42</a>)</td></tr>
@@ -238,7 +76,7 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   <p>The opening: CLOU loses when it copies the card. It can win where a card doesn't fit: customers without a card, small tickets, and spends people want to repay in instalments.</p>
 
   <h2>Who it is for</h2>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
     <thead><tr><th>Segment</th><th>Job to be done</th><th>Why CLOU fits better than a card</th></tr></thead>
     <tbody>
       <tr><td>New-to-credit salaried customers</td><td>"Cover a mid-month shortfall without borrowing from friends."</td><td>No card application, no plastic, works in the UPI app they already use</td></tr>
@@ -248,21 +86,12 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   </table></div>
   <p class="src">Segments are hypotheses for discovery. The bank already sees these customers' salary credits, so it can pre-approve them without a new application.</p>
 
-<details class="fold"><summary><h2>Options</h2><small>Four, compared</small></summary><div>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Option</th><th>Upside</th><th>Downside</th></tr></thead>
-    <tbody>
-      <tr><td>Fold into RuPay on UPI (virtual card)</td><td>Clear rules and card economics</td><td>Excludes customers who don't qualify for or want a card</td></tr>
-      <tr><td><b>EMI-first line for own customers</b></td><td>Clear use case, interest-led revenue, uses data the bank already has</td><td>Needs strong collections and clear bureau reporting</td></tr>
-      <tr><td>Pay-later at checkout via UPI apps</td><td>Fast reach</td><td>Partner owns the relationship and part of the margin</td></tr>
-      <tr><td>Pause CLOU</td><td>No new risk</td><td>Cedes small-ticket credit to fintech lenders</td></tr>
-    </tbody>
-  </table></div>
-</div></details>
+<h2>Options</h2>
+<ul class="opts"><li class=""><h3>Fold into RuPay on UPI (virtual card)</h3><dl><div><dt>Gives</dt><dd>Clear rules and card economics</dd></div><div><dt class="cost">Costs</dt><dd>Excludes customers who don't qualify for or want a card</dd></div></dl></li><li class="pick"><h3>EMI-first line for own customers</h3><dl><div><dt>Gives</dt><dd>Clear use case, interest-led revenue, uses data the bank already has</dd></div><div><dt class="cost">Costs</dt><dd>Needs strong collections and clear bureau reporting</dd></div></dl><em>My pick</em></li><li class=""><h3>Pay-later at checkout via UPI apps</h3><dl><div><dt>Gives</dt><dd>Fast reach</dd></div><div><dt class="cost">Costs</dt><dd>Partner owns the relationship and part of the margin</dd></div></dl></li><li class=""><h3>Pause CLOU</h3><dl><div><dt>Gives</dt><dd>No new risk</dd></div><div><dt class="cost">Costs</dt><dd>Cedes small-ticket credit to fintech lenders</dd></div></dl></li></ul>
 
-  <h2>My recommendation</h2>
+  <h2 data-short="Recommendation">My recommendation</h2>
   <p>Run a 6-month pilot of the EMI-first line. It reaches customers the card business doesn't, so it adds revenue instead of moving it. Money comes from interest, not merchant fees: the planned UPI MDR wouldn't apply, and any future interchange is upside.</p>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
     <thead><tr><th>Metric</th><th>Role</th></tr></thead>
     <tbody>
       <tr><td>Monthly active credit-line users who repaid their last due on time</td><td>North star</td></tr>
@@ -273,7 +102,7 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   </table></div>
 
 
-  <h2 id="pilot-economics">Does the pilot pay for itself?</h2>
+  <h2 id="pilot-economics" data-short="Pilot economics">Does the pilot pay for itself?</h2>
   <p>A bank will ask this before anything else, so here is a simple P&amp;L per active user for a full year at pilot scale; the 6-month pilot is how you find out whether the inputs hold. Every input below is <b>my assumption, not bank data</b>. Change any of them and the numbers update. The point is to find which inputs decide the answer, so the pilot can measure those first.</p>
   <div class="model" id="pnl">
     <fieldset>
@@ -290,24 +119,26 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
       <label for="m-acq">Pre-approval and messaging per offer (₹)<input id="m-acq" type="number" value="40" min="0" step="5"></label>
       <button class="btn ghost" type="button" id="m-reset">Reset to my assumptions</button>
     </fieldset>
-    <div style="display:grid; gap:var(--s4); align-content:start">
-      <div class="tablewrap"><table>
+    <div class="out">
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
         <thead><tr><th>Per active user, per year</th><th style="text-align:right">Year 1</th><th style="text-align:right">Year 2</th></tr></thead>
         <tbody id="m-body"></tbody>
       </table></div>
       <p class="verdict" id="m-verdict" aria-live="polite"></p>
     </div>
   </div>
-  <p class="src">Year 2 drops the one-time cost of pre-approval and messaging. Interest is charged only on the EMI share; the rest is repaid in full each month at no interest. Merchant fees and interchange are left out on purpose, since the planned UPI MDR excludes credit lines and CLOU interchange isn't settled; any future interchange is upside.</p>
+<figure class="fig" id="wf"><figcaption><b>What one user earns the bank, and what they cost</b><span>Drawn from the assumptions above. Change one and the bars move.</span></figcaption><div class="pickbar" role="group" aria-label="Year"><button type="button" data-y="0" aria-pressed="true">Year 1</button><button type="button" data-y="1" aria-pressed="false">Year 2</button></div><div class="plot"></div></figure>
+  <figure class="fig" id="be"><figcaption><b>Credit losses decide whether the pilot pays</b><span>Year 1 profit per user as losses rise from 0 to 10% of the drawn balance, everything else held.</span></figcaption><div class="plot"></div><p class="say" aria-live="polite"></p></figure>
+    <p class="src">Year 2 drops the one-time cost of pre-approval and messaging. Interest is charged only on the EMI share; the rest is repaid in full each month at no interest. Merchant fees and interchange are left out on purpose, since the planned UPI MDR excludes credit lines and CLOU interchange isn't settled; any future interchange is upside.</p>
   <div class="callout"><b>What the model says.</b> At my assumptions the line roughly breaks even in year 1 and makes a modest profit in year 2. Two inputs swing the answer most: <b>credit losses</b> and the <b>share of balance on EMI</b>. So the pilot's first job is to measure those two, which is why the PRDs start new-to-credit users on small limits and make EMI conversion one tap.</div>
 
-<details class="fold"><summary><h2>PRD 1: Activation and first use</h2><small>Flow, 6 wireframes, 8 requirements</small></summary><div>
+<details class="fold"><summary><h2 data-short="PRD 1: Activation">PRD 1: Activation and first use</h2><small>Flow, 6 wireframes, 8 requirements</small></summary><div>
   <div class="prd">
-    <div class="eyebrow">Goal</div>
+    <h3 class="eyebrow">Goal</h3>
     <p>A pre-approved customer goes from seeing the offer to a first UPI payment on credit in one session, in under 5 minutes, with the cost understood up front.</p>
-    <div class="eyebrow">Problem</div>
+    <h3 class="eyebrow">Problem</h3>
     <p>Today CLOU sits inside UPI apps as a free, unexplained option. Customers don't know it exists, what it costs, or how it differs from their bank balance.</p>
-    <div class="eyebrow">User flow</div>
+    <h3 class="eyebrow">User flow</h3>
     <ol>
       <li>Pre-approved offer in the bank's app, with the limit and cost in one line.</li>
       <li>One-screen key fact statement: interest, fees and an EMI example in rupees.</li>
@@ -316,9 +147,9 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
       <li>The line appears in UPI apps, clearly labelled "Credit line", with the bank account as default.</li>
       <li>After paying: amount used, limit left and due date.</li>
     </ol>
-    <div class="eyebrow">Wireframes</div>
+    <h3 class="eyebrow">Wireframes</h3>
     <p class="src">Low-fidelity screens for the flow above, each tied to the requirement it covers. Amounts are examples.</p>
-    <div class="wires" role="list">
+    <div class="wires" role="list" tabindex="0" aria-label="Six wireframes, scroll sideways">
       <div class="wire" role="listitem">
         <div class="phone" aria-label="Wireframe: offer in bank app"><div class="bar"></div>
           <div class="ttl">Good morning, Neha</div>
@@ -381,8 +212,8 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
         <div class="cap"><b>6 · Receipt</b> Limit used, limit left and due date after every payment (A6), with a path to EMIs (PRD 2).</div>
       </div>
     </div>
-    <div class="eyebrow">Requirements</div>
-    <div class="tablewrap"><table>
+    <h3 class="eyebrow">Requirements</h3>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
       <thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
       <tbody>
         <tr><td>A1</td><td>Show the offer only to customers who pass pre-approval rules</td><td>Must</td></tr>
@@ -395,8 +226,9 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
         <tr><td>A8</td><td>Limit increase offer after 3 on-time repayments</td><td>Could</td></tr>
       </tbody>
     </table></div>
-    <div class="eyebrow">Success metrics (proposed pilot targets)</div>
-    <div class="tablewrap"><table>
+    <h3 class="eyebrow">Success metrics (proposed pilot targets)</h3>
+    <figure class="fig" data-chart="rows"><figcaption><b>What the pilot targets add up to</b><span>50,000 customers offered, from the model above, then the two targets below. Targets, not results.</span></figcaption><div class="plot"></div><p class="say" aria-live="polite"></p><script type="application/json">{"x": ["Offered the credit line", "Activate it (15%)", "Pay with it within 7 days (60%)"], "v": [50000, 7500, 4500], "label": ["50,000", "7,500", "4,500"], "start": 2, "say": ["Only customers who pass the pre-approval rules see the offer.", "At the 15% target, 7,500 customers activate.", "At the 60% target, 4,500 make a first payment within a week: 9 in every 100 offered."]}</script><details class="nums"><summary>Show the numbers</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Numbers"><table><thead><tr><th>Step</th><th>Customers</th></tr></thead><tbody><tr><td class="">Offered</td><td class="num">50,000</td></tr><tr><td class="">Activated</td><td class="num">7,500</td></tr><tr><td class="">First spend in 7 days</td><td class="num">4,500</td></tr></tbody></table></div></details></figure>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
       <thead><tr><th>Metric</th><th>Target</th></tr></thead>
       <tbody>
         <tr><td>Offer-to-activation rate</td><td class="num">15%</td></tr>
@@ -407,13 +239,13 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   </div>
 </div></details>
 
-<details class="fold"><summary><h2>PRD 2: EMI conversion and repayment</h2><small>Flow, 8 requirements, targets</small></summary><div>
+<details class="fold"><summary><h2 data-short="PRD 2: Repayment">PRD 2: EMI conversion and repayment</h2><small>Flow, 8 requirements, targets</small></summary><div>
   <div class="prd">
-    <div class="eyebrow">Goal</div>
+    <h3 class="eyebrow">Goal</h3>
     <p>Every spend is repaid on time, in full or as EMIs the customer chose, with auto-debit doing the work.</p>
-    <div class="eyebrow">Problem</div>
+    <h3 class="eyebrow">Problem</h3>
     <p>At Axis Bank I took about 50 client calls a day on card EMIs and new credit cards. Converting a purchase to EMI often needed a call or a manual request. If CLOU copies that, it loses its main reason to exist.</p>
-    <div class="flowwrap"><svg class="flow" viewBox="0 0 760 270" role="img" aria-label="Every spend is repaid by auto-debit, in full or as EMIs">
+    <div class="flowwrap" tabindex="0" role="region" aria-label="Repayment flow, scrolls sideways"><svg class="flow" viewBox="0 0 760 270" role="img" aria-label="Every spend is repaid by auto-debit, in full or as EMIs">
       <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
       <text x="24" y="30" style="font-size:15px;font-weight:600">Every spend is repaid by auto-debit, in full or as EMIs</text>
       <g class="edge" marker-end="url(#arr)">
@@ -424,14 +256,17 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
       <rect class="box" x="24" y="62" width="150" height="56" rx="8"/><text x="99" y="86" text-anchor="middle" font-weight="600">UPI spend</text><text class="sub" x="99" y="104" text-anchor="middle">on the credit line</text>
       <rect class="box" x="208" y="62" width="150" height="56" rx="8"/><text x="283" y="86" text-anchor="middle" font-weight="600">Monthly statement</text><text class="sub" x="283" y="104" text-anchor="middle">spends + EMI dues</text>
       <rect class="box" x="392" y="62" width="150" height="56" rx="8"/><text x="467" y="86" text-anchor="middle" font-weight="600">Auto-debit</text><text class="sub" x="467" y="104" text-anchor="middle">on the due date</text>
-      <rect class="ok" x="576" y="62" width="150" height="56" rx="8"/><text x="651" y="86" text-anchor="middle" font-weight="600">Paid</text><text class="sub" x="651" y="104" text-anchor="middle">limit restored</text>
+      <rect class="ok" x="576" y="62" width="150" height="56" rx="8"/><text x="651" y="86" class="onok" text-anchor="middle" font-weight="600">Paid</text><text class="sub onok" x="651" y="104" text-anchor="middle">limit restored</text>
       <rect class="emi" x="24" y="192" width="150" height="56" rx="8"/><text x="99" y="216" text-anchor="middle" font-weight="600">Convert to EMI</text><text class="sub" x="99" y="234" text-anchor="middle">within 30 days</text>
       <rect class="box" x="392" y="192" width="150" height="56" rx="8"/><text x="467" y="216" text-anchor="middle" font-weight="600">Debit fails</text><text class="sub" x="467" y="234" text-anchor="middle">reminders sent</text>
       <rect class="warn" x="576" y="192" width="150" height="56" rx="8"/><text x="651" y="216" text-anchor="middle" font-weight="600">Past due</text><text class="sub" x="651" y="234" text-anchor="middle">after 3 days</text>
       <text class="lbl" x="107" y="159">optional</text><text class="lbl" x="220" y="212" text-anchor="middle">EMIs billed</text><text class="lbl" x="475" y="159">low balance</text>
     </svg></div>
-    <div class="eyebrow">Requirements</div>
-    <div class="tablewrap"><table>
+    <h3 class="eyebrow">When the customer hears from us</h3>
+    <ol class="phases" style="--n:5"><li><time>Up to 30 days after paying</time><b>Convert to EMI</b>One tap, for any spend of ₹2,000 or more (E1, E3)</li><li><time>5 days before</time><b>First reminder</b>Amount and date (E5)</li><li><time>1 day before</time><b>Second reminder</b>Time to add money to the account (E5)</li><li><time>Due date</time><b>Auto-debit runs</b>With a reminder on the day (E4, E5)</li><li><time>3 days after</time><b>Only now past due</b>Late fees can start (E6)</li></ol>
+    <figure class="fig" data-chart="columns"><figcaption><b>A longer EMI feels lighter and costs more</b><span>A ₹6,000 spend at 22% a year on a reducing balance, before any fee. Requirement E2 puts both numbers on the screen.</span></figcaption><div class="plot"></div><p class="say" aria-live="polite"></p><script type="application/json">{"x": ["3 months", "6 months", "9 months", "12 months"], "sets": [{"name": "Monthly amount", "v": [2074, 1065, 729, 562], "label": ["₹2,074", "₹1,065", "₹729", "₹562"], "say": ["3 months: ₹2,074 a month, ₹221 interest in total.", "6 months: ₹1,065 a month, ₹391 interest in total.", "9 months: ₹729 a month, ₹563 interest in total.", "12 months: ₹562 a month, ₹739 interest in total."]}, {"name": "Total interest", "v": [221, 391, 563, 739], "label": ["₹221", "₹391", "₹563", "₹739"], "say": ["3 months: ₹221 interest in total, ₹2,074 a month.", "6 months: ₹391 interest in total, ₹1,065 a month.", "9 months: ₹563 interest in total, ₹729 a month.", "12 months: ₹739 interest in total, ₹562 a month."]}]}</script><details class="nums"><summary>Show the numbers</summary><div class="tablewrap" tabindex="0" role="region" aria-label="Numbers"><table><thead><tr><th>Tenure</th><th>Monthly</th><th>Total interest</th></tr></thead><tbody><tr><td class="">3 months</td><td class="num">₹2,074</td><td class="num">₹221</td></tr><tr><td class="">6 months</td><td class="num">₹1,065</td><td class="num">₹391</td></tr><tr><td class="">9 months</td><td class="num">₹729</td><td class="num">₹563</td></tr><tr><td class="">12 months</td><td class="num">₹562</td><td class="num">₹739</td></tr></tbody></table></div></details></figure>
+    <h3 class="eyebrow">Requirements</h3>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
       <thead><tr><th>ID</th><th>Requirement</th><th>Priority</th></tr></thead>
       <tbody>
         <tr><td>E1</td><td>Any spend of ₹2,000 or more can be converted to EMI within 30 days</td><td>Must</td></tr>
@@ -444,8 +279,8 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
         <tr><td>E8</td><td>Ops view of failed conversions and failed debits, with reason codes</td><td>Should</td></tr>
       </tbody>
     </table></div>
-    <div class="eyebrow">Success metrics (proposed pilot targets)</div>
-    <div class="tablewrap"><table>
+    <h3 class="eyebrow">Success metrics (proposed pilot targets)</h3>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
       <thead><tr><th>Metric</th><th>Target</th></tr></thead>
       <tbody>
         <tr><td>Value converted to EMI / value of eligible spends</td><td class="num">20%</td></tr>
@@ -475,7 +310,7 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   </details>
 
 <details class="fold"><summary><h2>Risks</h2><small>Four, with mitigations</small></summary><div>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
     <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
     <tbody>
       <tr><td>RBI classifies CLOU differently from the bank's assumption</td><td>Compliance sign-off before launch; fee rules kept configurable</td></tr>
@@ -486,12 +321,10 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   </table></div>
   <p class="src">This case study uses public reporting only and is my own analysis. Pilot targets are proposals to validate, not industry benchmarks. It does not reflect any bank's or NPCI's plans.</p>
 </div></details>
-
-  </div>
-
-  <nav class="nextup" aria-label="More projects"><div><span>Next project</span><a href="https://abhinav-tarkar.github.io/card-pulse/">Card Pulse</a></div><a href="../#work">All projects</a></nav>
-  <footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample and public data only.</p></footer>
-</div>
+</main></div>
+<div class="w"><nav class="nextup" aria-label="More projects"><div><span>Next project</span><a href="https://abhinav-tarkar.github.io/card-pulse/">Card Pulse</a></div><a href="../#work">All projects</a></nav>
+<footer><p>Built by Abhinav Kumar Tarkar as a portfolio project. Sample and public data only.</p></footer></div>
+<script src="../assets/charts.js"></script>
 <script>
 (function(){
   var ids=["offers","act","bal","emi","rate","fee","cof","loss","serv","acq"];
@@ -515,9 +348,21 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; text-align:
   document.getElementById("m-reset").addEventListener("click",function(){ids.forEach(function(k){document.getElementById("m-"+k).value=defaults[k];}); calc();});
   calc();
 })();
+
+/* the two charts under the model redraw with it */
+(function(){
+  var $=function(s){return document.querySelector(s)},v=function(k){var el=document.getElementById("m-"+k),x=parseFloat(el.value);if(!isFinite(x))x=parseFloat(el.defaultValue);if(el.min!=="")x=Math.max(x,+el.min);if(el.max!=="")x=Math.min(x,+el.max);return x},year=0;
+  function draw(){
+    var bal=v("bal"),i=bal*v("emi")/100*v("rate")/100,fee=v("fee"),cof=bal*v("cof")/100,loss=bal*v("loss")/100,serv=v("serv")*12,acq=v("acq")/(Math.max(v("act"),.1)/100),one=year?0:acq;
+    var rows=[["Interest on EMI balance",i],["EMI processing fees",fee],["Cost of funds",-cof],["Credit losses",-loss],["Servicing and tech",-serv]];if(!year)rows.push(["Pre-approval, one time",-acq]);
+    Charts.waterfall($("#wf .plot"),null,rows,i+fee-cof-loss-serv-one);
+    Charts.breakeven($("#be .plot"),$("#be .say"),function(l){return i+fee-cof-serv-acq-bal*l/100},bal>0?(i+fee-cof-serv-acq)/bal*100:0,v("loss"));
+  }
+  document.getElementById("pnl").addEventListener("input",draw);document.getElementById("pnl").addEventListener("change",draw);document.getElementById("m-reset").addEventListener("click",draw);
+  document.querySelectorAll("#wf [data-y]").forEach(function(b){b.addEventListener("click",function(){year=+b.dataset.y;document.querySelectorAll("#wf [data-y]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()})});
+  var w=0;new ResizeObserver(function(e){var n=Math.round(e[0].contentRect.width);if(n&&n!==w){w=n;draw()}}).observe($("#wf"));
+})();
 </script>
-<script>(()=>{const o=()=>{const d=document.getElementById("next");if(location.hash==="#next"&&d)d.open=true};o();addEventListener("hashchange",o)})()</script>
-<script>(()=>{const f=document.querySelector(".b2f");if(!("IntersectionObserver"in window))return;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){f.classList.add("run");o.disconnect()}},{threshold:.4}).observe(f)})()</script>
-<script src="../assets/study.js" defer></script>
+<script src="../assets/study.js"></script>
 </body>
 </html>
