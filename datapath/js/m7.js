@@ -75,7 +75,7 @@ topics:[
 
 {t:'Colour, attention and accessibility', at:'Guide the eye on purpose',
  plain:'Our eyes notice colour, size and position before we even start reading. Use those “pre-attentive” signals to point at the insight, and make sure everyone can see it.',
- anim:{type:'chart',kind:'bar',cats:['North','South','East','West'],vals:[360,548,448,520],colors:['#e5484d','#2f80ed','#f2a516','#1f9d55'],yl:'₹ thousands',
+ anim:{type:'chart',kind:'bar',cats:['North','South','East','West'],vals:[360,548,448,520],colors:['var(--red)','var(--s1)','var(--amber)','var(--green)'],yl:'₹ thousands',
   steps:[
    {say:'Revenue by region with a different colour for every bar: a very common default. What should you look at? Nothing stands out because everything does.'},
    {colors:null,gray:true,say:'Strip the colour. Grey bars are calm and easy to compare.'},

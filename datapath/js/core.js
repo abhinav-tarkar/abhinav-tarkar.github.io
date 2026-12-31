@@ -251,7 +251,7 @@ function demoClean(root){
     rowEls=init.map((r,ri)=>{const d=document.createElement('div');d.className='tr';d.innerHTML=r.map((v,ci)=>{let c='c'+ci+(ci===4?' r':'');if(v==='')c+=' miss';else if(issues.some(x=>x[0]===ri&&x[1]===ci))c+=' issue';return`<span class="${c}">${v===''?'NaN':esc(v)}</span>`;}).join('');tb.appendChild(d);return d;});
     rowEls[3].classList.add('dup-cand');
   }
-  function reset(){run++;idx=0;left=TOTAL;busy=false;build();setQ();note.innerHTML='Spot the problems highlighted in <b style="color:#b7791f">amber</b> and <b style="color:var(--red)">red</b>, then run the cleaning steps one by one.';code.textContent='# cleaning code appears here';lis.forEach((l,i)=>l.className=i===0?'now':'');nextB.textContent='Run step 1';nextB.disabled=false;}
+  function reset(){run++;idx=0;left=TOTAL;busy=false;build();setQ();note.innerHTML='Spot the problems highlighted in <b style="color:var(--amber-ink)">amber</b> and <b style="color:var(--red)">red</b>, then run the cleaning steps one by one.';code.textContent='# cleaning code appears here';lis.forEach((l,i)=>l.className=i===0?'now':'');nextB.textContent='Run step 1';nextB.disabled=false;}
   async function next(){
     if(busy||idx>=steps.length)return;busy=true;nextB.disabled=true;
     const my=run,alive=()=>my===run&&root.isConnected,s=steps[idx];
@@ -303,7 +303,7 @@ function demoCharts(root){
   const X0=42,X1=345,Y0=185,Y1=18;
   const axis=(max,ticks)=>ticks.map(t=>{const y=Y0-(t/max)*(Y0-Y1);return`<line x1="${X0}" x2="${X1}" y1="${y}" y2="${y}" class="grid-l"/><text x="${X0-8}" y="${y+4}" class="ax" text-anchor="end">${t}</text>`;}).join('')+`<line x1="${X0}" x2="${X1}" y1="${Y0}" y2="${Y0}" class="axl"/>`;
   function bar(){const d=[['Phones',72],['Laptops',48],['Tablets',30],['Watches',22]],max=80,w=(X1-X0)/d.length;
-    return axis(max,[0,20,40,60,80])+d.map(([k,v],i)=>{const h=v/max*(Y0-Y1),x=X0+i*w+w*.2,bw=w*.6;return`<rect class="bar" x="${x}" y="${Y0-h}" width="${bw}" height="${h}" rx="5" style="fill:${i===0?'var(--accent)':'#b3afef'};animation-delay:${i*.12}s"/><text x="${x+bw/2}" y="${Y0-h-6}" class="val" text-anchor="middle" style="animation-delay:${.6+i*.12}s">${v}</text><text x="${x+bw/2}" y="${Y0+15}" class="ax" text-anchor="middle">${k}</text>`;}).join('');}
+    return axis(max,[0,20,40,60,80])+d.map(([k,v],i)=>{const h=v/max*(Y0-Y1),x=X0+i*w+w*.2,bw=w*.6;return`<rect class="bar" x="${x}" y="${Y0-h}" width="${bw}" height="${h}" rx="5" style="fill:${i===0?'var(--accent)':'var(--edge)'};animation-delay:${i*.12}s"/><text x="${x+bw/2}" y="${Y0-h-6}" class="val" text-anchor="middle" style="animation-delay:${.6+i*.12}s">${v}</text><text x="${x+bw/2}" y="${Y0+15}" class="ax" text-anchor="middle">${k}</text>`;}).join('');}
   function line(){const m=['Jan','Feb','Mar','Apr','May','Jun'],v=[32,45,38,56,61,74],max=80,st=(X1-X0-24)/(m.length-1);
     const p=v.map((y,i)=>[X0+12+i*st,Y0-y/max*(Y0-Y1)]),d='M'+p.map(q=>q.join(',')).join(' L');
     return axis(max,[0,20,40,60,80])+`<path class="area" d="${d} L${p[5][0]},${Y0} L${p[0][0]},${Y0} Z"/><path class="ln" d="${d}"/>`+p.map((q,i)=>`<circle class="pt" cx="${q[0]}" cy="${q[1]}" r="4.5" style="fill:#fff;stroke:var(--accent);stroke-width:2.5;animation-delay:${1+i*.08}s"/>`).join('')+m.map((k,i)=>`<text x="${p[i][0]}" y="${Y0+15}" class="ax" text-anchor="middle">${k}</text>`).join('');}
@@ -345,13 +345,13 @@ function demoCharts(root){
 function demoDash(root){
   const K=[['Revenue',1240000,v=>'$'+(v/1e6).toFixed(2)+'M','▲ 12%',[4,5,5,6,7,6,8,9]],['Orders',8432,v=>fmt(Math.round(v)),'▲ 8%',[5,6,5,7,7,8,8,9]],['Conversion',3.8,v=>v.toFixed(1)+'%','▲ 0.4 pts',[6,5,6,6,7,7,7,8]],['Avg order',147.06,v=>'$'+v.toFixed(2),'▲ 4%',[6,6,7,6,7,7,8,8]]];
   const D=[['Laptops',[60,62,61,63,60,58]],['Phones',[40,45,52,58,66,72]],['Tablets',[30,28,31,29,27,26]],['Watches',[15,18,17,20,22,21]],['Headphones',[25,24,26,25,28,27]]];
-  const cols=['#e5484d','#2f80ed','#f2a516','#1f9d55','#a64dff'];
+  const cols=['var(--red)','var(--s1)','var(--amber)','var(--green)','var(--s2)'];
   const sx=i=>44+i*50,sy=v=>170-v/80*150;
   let svg=`<rect class="bgbox" x="40" y="14" width="262" height="160"/>`;
   [0,20,40,60,80].forEach(t=>svg+=`<line class="gl" x1="40" x2="302" y1="${sy(t)}" y2="${sy(t)}"/><text class="ax" x="34" y="${sy(t)+4}" text-anchor="end">${t}</text>`);
   ['Jan','Feb','Mar','Apr','May','Jun'].forEach((m,i)=>svg+=`<text class="ax" x="${sx(i)}" y="188" text-anchor="middle">${m}</text>`);
   D.forEach(([k,v],li)=>{svg+=`<polyline class="sl l${li}" points="${v.map((y,i)=>sx(i)+','+sy(y)).join(' ')}"/>`;v.forEach((y,i)=>svg+=`<circle class="mk" cx="${sx(i)}" cy="${sy(y)}" r="3.5" style="fill:${cols[li]}"/>`);});
-  svg+=`<text class="dl" x="${sx(5)+8}" y="${sy(72)+4}" style="fill:var(--accent);font-weight:800;font-size:12px">Phones</text><text class="dl" x="${sx(5)+8}" y="${sy(58)+4}" style="fill:#7a7f96;font-weight:700;font-size:12px">Laptops</text><text class="dl" x="${sx(5)+8}" y="${sy(25)+4}" style="fill:#aab0c4;font-size:10.5px">Others</text>`;
+  svg+=`<text class="dl" x="${sx(5)+8}" y="${sy(72)+4}" style="fill:var(--accent);font-weight:800;font-size:12px">Phones</text><text class="dl" x="${sx(5)+8}" y="${sy(58)+4}" style="fill:var(--muted);font-weight:700;font-size:12px">Laptops</text><text class="dl" x="${sx(5)+8}" y="${sy(25)+4}" style="fill:var(--muted);font-size:10.5px">Others</text>`;
   svg+=`<g class="ann"><circle cx="${sx(4)}" cy="${sy(66)}" r="9" style="fill:none;stroke:var(--accent);stroke-width:2"/><text x="${sx(4)-14}" y="${sy(66)-16}" text-anchor="end" style="font-size:11px;font-weight:700;fill:var(--accent)">Overtakes in May</text></g>`;
   root.innerHTML=`<div class="kpis">${K.map((k,i)=>`<div class="kpi"><span>${k[0]}</span><b data-k="${i}">0</b><em>${k[3]}</em><svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="${k[4].map((v,j)=>(j*100/7).toFixed(1)+','+(28-v*2.7).toFixed(1)).join(' ')}"/></svg></div>`).join('')}</div>
   <div class="story"><div class="story-title"><span class="t-bad">Sales by Product (Units), January–June</span><span class="t-good">Phones overtook laptops in May</span></div>

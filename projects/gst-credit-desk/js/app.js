@@ -21,6 +21,8 @@
   const listed = () => { const q = ui.q.toLowerCase(), all = [...res.items, ...res.extras]; return all.filter(x => (!ui.why || x.status === ui.why) && (!ui.recip || x.r.recip === ui.recip) && (!q || (x.r.name + " " + (x.hit?.name || "") + " " + x.r.no + " " + x.r.gstin).toLowerCase().includes(q))).sort((a, b) => b.risk - a.risk || (a.status === "matched") - (b.status === "matched") || b.r.tax - a.r.tax); };
   function overview() {
     if (!res) return none();
+    // A filter from earlier files must not hide every document in the new ones.
+    if (ui.why && !res.causes[ui.why]) ui.why = ""; if (ui.recip && !res.recips.includes(ui.recip)) ui.recip = "";
     const t = res.totals, B = Math.max(1, Math.abs(t.claim) + Math.abs(t.risk) + Math.abs(t.no)), C = Object.entries(res.causes).filter(([k]) => k !== "matched").sort((a, b) => b[1].tax - a[1].tax), top = Math.max(1, ...C.map(c => c[1].tax)), days = E.daysBetween(res.asOf, res.due);
     return `<section class="fig band" id="figs"><div class="in"><div><div class="big lead">${rs(t.claim)}</div><p>credit you can claim now, as of ${dt(res.asOf)}</p></div><div><div class="big">${rs(t.risk)}</div><p>held back until something is fixed</p></div><div><div class="big">${days} day${days === 1 ? "" : "s"}</div><p>until GSTR-3B is due on ${dt(res.due)}</p></div></div></section>
     <section class="band"><div class="in"><h2>Where the ${rs(t.books)} of GST in your books stands</h2><div class="stack3" role="img" aria-label="Claim now ${rs(t.claim)}, held back ${rs(t.risk)}, not claimable or separate ${rs(t.no)}"><i class="c1" style="width:${Math.abs(t.claim) / B * 100}%"></i><i class="c2" style="width:${Math.abs(t.risk) / B * 100}%"></i><i class="c3" style="width:${Math.abs(t.no) / B * 100}%"></i></div><p>Claim now ${rs(t.claim)}. <span class="hold">Held back ${rs(t.risk)}.</span> Not claimable or handled separately ${rs(t.no)}.</p>
@@ -57,7 +59,7 @@
     <h3>Start again</h3><div class="row"><button data-act="sample">Load the sample</button><button data-act="wipe">Clear all data from this browser</button></div><h3>Activity log</h3><ul>${st.log.slice(-15).reverse().map(l => `<li>${esc(l.at)}: ${esc(l.text)}</li>`).join("") || "<li>No activity yet</li>"}</ul></div></section>`;
   }
   function draw() {
-    const v = view(), act = document.activeElement?.id; $("view").innerHTML = { overview, suppliers, checks, files, about: About }[v]();
+    const v = view(), act = document.activeElement?.id; $("view").innerHTML = { overview, suppliers, checks, files, about: About }[v](); $("view").classList.toggle("turn", $("view").dataset.v !== v); $("view").dataset.v = v;
     document.querySelectorAll("nav button").forEach(b => b.dataset.go === v ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
     $("banner").hidden = !st.sample; $("banner").innerHTML = st.sample ? '<div class="in"><span>You are viewing sample data. All companies and invoices are made up.</span></div>' : "";
     docs(); if (act && $(act) && act !== "view") $(act).focus({ preventScroll: true });
